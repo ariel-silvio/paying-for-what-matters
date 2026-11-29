@@ -36,20 +36,26 @@ Word budget, at about 140 words per minute:
 - Verdict: ~190 words
 - **Script total: ~570 words.** Anything longer won't fit.
 
-## 3. Brand kit: "Paying for What Matters"
+## 3. Brand: "Measured"
+
+Full brand sheet with frames and the LinkedIn sketch: [`brand/index.html`](../brand/index.html).
+The idea comes from Murphy's line in the case: *"speeches don't change behavior; measurement does."*
 
 | Token | Hex | Use |
 |---|---|---|
-| Navy | `#0B1F3A` | Backgrounds |
-| Gold | `#C9A227` | Rule numbers, accents, "most relevant" |
-| Ivory | `#F7F4EE` | Text on navy (80% opacity for supporting lines) |
-| Slate | `#5B6B7F` | Secondary text on light backgrounds only |
-| Alert red | `#B23A48` | "Least relevant" only |
+| Graphite | `#141417` | Background, with fine film grain |
+| Bone | `#ECE7DF` | Headlines |
+| Ash | `#A39E96` | Body text, labels |
+| Copper | `#C2814F` | **One** accent per frame: the key word, "Motion carried", most relevant |
+| Steel | `#7E828C` | Least relevant (not red, because it's still an approved rule) |
+| Hairline | `#34343B` | Ruler, ticks, dividers |
 
-- Fonts: Montserrat Bold for titles and Inter for body (Descript used Manrope Bold and DM Sans Medium because the first two weren't available).
-- Captions: Inter Medium, ivory on a 70% navy box, bottom-center, 2 lines max, current word highlighted in gold.
-- Transitions: 0.4 s fade only. No stock music unless it's licensed through Descript.
-- No company logos and no confidential company data (course rule for LinkedIn).
+- Fonts: Newsreader (serif) for headlines, regular weight, with the key word in copper italic. Archivo for body, and Archivo in small caps for labels. If Descript doesn't have them, use Libre Caslon or EB Garamond plus DM Sans.
+- Signature details: a thin ruler on the left edge, a hairline that draws under each rule followed by "Motion carried", and the vote shown on a 22-tick scale.
+- Motion: fades and line draws only, 0.4–1.1 s, easing out. One soft pen sound when a motion is carried.
+- Captions: Archivo in Bone, no box, a light shadow, 2 lines max.
+- Never: glow, gradients on text, emojis, "AI brain" stock images, money imagery, company logos or confidential data.
+- Note: the Descript template is still in the first draft look (navy and gold). It will be rebuilt in "Measured" once the team confirms.
 
 ## 4. Recording rules for presenters (send by Wednesday)
 
