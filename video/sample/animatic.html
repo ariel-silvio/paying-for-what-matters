@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animatic · Paying for What Matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* A 1920x1080 stage driven by render(t). Every element's state is a pure function of time, so frames can be captured one by one. */
+:root{--g:#141417;--raise:#1D1D22;--bone:#ECE7DF;--ash:#A39E96;--cu:#C2814F;--cu2:#DDA273;--steel:#7E828C;--hair:#34343B;
+  --serif:"Newsreader",Georgia,serif;--sans:"Archivo",Helvetica,Arial,sans-serif}
+html,body{margin:0;background:#000}
+body{display:grid;place-items:center;min-height:100vh}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--g);color:var(--bone);font-family:var(--sans);transform-origin:top left}
+#stage *{margin:0}
+.a{position:absolute}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;z-index:50;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(120% 90% at 35% 45%,transparent 55%,rgba(0,0,0,.5))}
+.lbl{font:500 22px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ash)}
+.lbl .c{color:var(--cu)}
+.disp{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1.05}
+.disp em{font-style:italic;color:var(--cu)}
+.body{font-size:32px;line-height:1.42;color:var(--ash)}
+.hair{height:2px;background:var(--cu);transform-origin:left center}
+.pres{position:absolute;top:0;bottom:0;right:0;width:46%;z-index:1;
+  background:linear-gradient(90deg,var(--g) 0%,rgba(20,20,23,0) 38%),linear-gradient(180deg,#2C2B30,#222126)}
+.pres svg{position:absolute;right:170px;bottom:0;width:430px;height:auto}
+.pres small{position:absolute;right:48px;bottom:44px;font:500 18px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6E6B66}
+.ruler{position:absolute;left:58px;top:120px;bottom:120px;width:20px;z-index:3;background:repeating-linear-gradient(to bottom,var(--hair) 0 2px,transparent 2px 26px)}
+.ruler i{position:absolute;left:0;width:30px;height:3px;background:var(--cu)}
+.scale{position:relative;height:56px}
+.scale .track{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--hair)}
+.scale .ticks{position:absolute;left:0;right:0;top:15px;height:26px;background:repeating-linear-gradient(to right,var(--hair) 0 2px,transparent 2px calc(100%/22))}
+.scale .fill{position:absolute;left:0;top:25px;height:6px}
+.scale .pin{position:absolute;top:4px;width:5px;height:48px}
+.draft{position:absolute;right:56px;top:48px;z-index:60;font:500 16px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#5d5a55}
+.lt{position:absolute;left:154px;bottom:110px;z-index:5;display:flex;flex-direction:column;gap:16px}
+.lt .n{font:400 46px/1 var(--serif)}
+.lt .hair{width:200px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Scene 1: cold open -->
+  <div id="s1">
+    <p class="a lbl" id="s1l" style="left:154px;top:200px">Grand Central Terminal <span class="c">·</span> October 2016</p>
+    <p class="a disp" id="s1q1" style="left:154px;top:330px;font-size:96px">“Speeches don’t change behavior.</p>
+    <p class="a disp" id="s1q2" style="left:154px;top:440px;font-size:96px"><em>Measurement does.</em>”</p>
+    <div class="a hair" id="s1h" style="left:154px;top:620px;width:120px"></div>
+    <p class="a lbl" id="s1a" style="left:154px;top:660px">Clarke Murphy · CEO, Russell Reynolds Associates</p>
+  </div>
+
+  <!-- Shared presenter + ruler -->
+  <div class="pres" id="pres"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#3A383D"/><path d="M8 110c0-28 18-46 42-46s42 18 42 46z" fill="#3A383D"/></svg><small id="presTag">Speaker A</small></div>
+  <div class="ruler" id="ruler"><i id="rmark"></i></div>
+
+  <!-- Scene 2: title -->
+  <div id="s2">
+    <p class="a lbl" id="s2l" style="left:154px;top:170px">Board meeting <span class="c">·</span> Item 01</p>
+    <p class="a disp" id="s2t" style="left:154px;top:250px;font-size:132px;z-index:4">Paying for<br><em>What Matters</em></p>
+    <div class="a hair" id="s2h" style="left:154px;top:560px;width:560px;z-index:4"></div>
+    <p class="a body" id="s2s" style="left:154px;top:590px;width:700px;z-index:4">The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era</p>
+    <div class="lt" id="s2lt"><p class="n">[Presenter name]</p><div class="hair"></div><p class="lbl">Speaker A <span class="c">·</span> Group 3, The Storytellers</p></div>
+  </div>
+
+  <!-- Scene 3: resolutions -->
+  <div id="s3">
+    <p class="a lbl" id="s3l" style="left:154px;top:170px">Resolution <span class="c" id="s3n">01</span> / 05</p>
+    <p class="a disp" id="s3t" style="left:154px;top:250px;width:880px;font-size:86px;z-index:4"></p>
+    <p class="a body" id="s3s" style="left:154px;top:490px;width:760px;z-index:4"></p>
+    <div class="a hair" id="s3h" style="left:154px;top:660px;width:560px;z-index:4"></div>
+    <p class="a lbl" id="s3c" style="left:154px;top:696px;color:var(--cu);z-index:4">Motion carried</p>
+    <div class="lt" id="s3lt" style="bottom:auto;top:900px"><p class="lbl">Speaker B <span class="c">·</span> Group 1, The Architects</p></div>
+  </div>
+
+  <!-- Scene 4: verdict -->
+  <div id="s4">
+    <p class="a lbl" id="s4l" style="left:154px;top:170px">Record of the vote <span class="c">·</span> 22 members</p>
+    <div class="a" id="s4r1" style="left:154px;right:154px;top:310px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px"><p class="disp" style="font-size:60px"><span style="color:var(--cu)">02</span>&nbsp; Reward the <em>judgement</em></p><p class="lbl" id="s4c1" style="color:var(--cu)">22 / 22 · Most relevant</p></div>
+      <div class="scale"><div class="track"></div><div class="ticks"></div><div class="fill" id="s4f1" style="background:var(--cu)"></div><div class="pin" id="s4p1" style="background:var(--cu)"></div></div>
+    </div>
+    <div class="a" id="s4r2" style="left:154px;right:154px;top:580px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px"><p class="disp" style="font-size:60px;color:var(--ash)"><span>05</span>&nbsp; Explain it, then watch for gaming</p><p class="lbl" id="s4c2">09 / 22 · Least urgent</p></div>
+      <div class="scale"><div class="track"></div><div class="ticks"></div><div class="fill" id="s4f2" style="background:var(--steel)"></div><div class="pin" id="s4p2" style="background:var(--steel)"></div></div>
+    </div>
+    <p class="a lbl" id="s4lt" style="left:154px;top:900px">Speaker C <span class="c">·</span> Group 2, The Challengers</p>
+  </div>
+
+  <!-- Scene 5: close -->
+  <div id="s5" style="position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 60%,#232227,#141417)">
+    <svg class="a" id="s5chair" viewBox="0 0 120 120" aria-hidden="true" style="left:50%;top:150px;width:300px;margin-left:-150px"><rect x="30" y="8" width="60" height="62" rx="10" fill="#2E2D32"/><rect x="22" y="66" width="76" height="16" rx="6" fill="#36353A"/><rect x="56" y="82" width="8" height="24" fill="#2A292E"/><rect x="36" y="104" width="48" height="5" rx="2.5" fill="#2A292E"/></svg>
+    <p class="a disp" id="s5q" style="left:0;right:0;top:560px;text-align:center;font-size:84px">Which rule would <em>your CEO</em> reject?</p>
+    <p class="a lbl" id="s5c" style="left:0;right:0;top:740px;text-align:center">EMBA 2025 S1 cohort <span class="c">·</span> Produced by Group 4, The Change Makers</p>
+  </div>
+
+  <div class="draft">Draft animatic · placeholder text</div>
+  <div class="vig"></div><div class="grain"></div>
+  <div class="a" id="black" style="inset:0;background:#000;z-index:70;opacity:0"></div>
+</div>
+
+<script>
+const DURATION = 31;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);            // ease-out cubic
+const ramp = (t, a, d) => ease((t - a) / d);                    // 0 -> 1 from a over d seconds
+const win = (t, a, b, f = 0.5) => Math.min(ramp(t, a, f), 1 - ramp(t, b - f, f)); // fade in at a, out by b
+function fadeUp(el, v, dy = 18) { el.style.opacity = v; el.style.transform = `translateY(${(1 - v) * dy}px)`; }
+function show(el, v) { el.style.opacity = v; }
+function draw(el, v) { el.style.transform = `scaleX(${v})`; }
+
+const RES = [
+  { n: '01', h: 'Pay the team before the star.', s: 'Rewards that only follow the person who “got the call” build lone wolves.' },
+  { n: '02', h: 'Reward the <em>judgement</em>, not just the output.', s: 'When AI does the work, people are paid for the calls only they can make.' },
+  { n: '05', h: 'Explain it face to face, then watch for gaming.', s: 'A pay change sticks when people hear it from a leader, not a memo.' },
+];
+const S3 = 9.5, RD = 3.15;
+
+function render(t) {
+  // Scene 1: 0 – 4.5
+  const o1 = 1 - ramp(t, 4.0, 0.5);
+  $('s1').style.opacity = o1;
+  fadeUp($('s1l'), ramp(t, 0.2, 0.6));
+  fadeUp($('s1q1'), ramp(t, 0.6, 0.8));
+  fadeUp($('s1q2'), ramp(t, 1.6, 0.8));
+  draw($('s1h'), ramp(t, 2.4, 0.9));
+  fadeUp($('s1a'), ramp(t, 2.9, 0.6), 10);
+
+  // Presenter area and ruler: 4.5 – 19
+  const presOn = win(t, 4.5, 19.0, 0.8);
+  show($('pres'), presOn); show($('ruler'), win(t, 4.6, 25.5, 0.6));
+  $('presTag').textContent = t < S3 ? 'Speaker A' : 'Speaker B';
+  $('rmark').style.top = `${clamp((t - 4.5) / 21) * 100}%`;
+
+  // Scene 2: 4.5 – 9.5
+  $('s2').style.opacity = win(t, 4.5, 9.5, 0.5);
+  fadeUp($('s2l'), ramp(t, 4.8, 0.6));
+  fadeUp($('s2t'), ramp(t, 5.0, 0.9), 24);
+  draw($('s2h'), ramp(t, 5.8, 0.9));
+  fadeUp($('s2s'), ramp(t, 6.2, 0.7));
+  show($('s2lt'), win(t, 6.8, 9.3, 0.5));
+  draw($('s2lt').querySelector('.hair'), ramp(t, 6.9, 0.7));
+
+  // Scene 3: 9.5 – 19
+  const k = Math.max(0, Math.min(RES.length - 1, Math.floor((t - S3) / RD)));
+  const s = S3 + k * RD, r = RES[k];
+  $('s3').style.opacity = (t >= S3 - 0.01 && t < S3 + RES.length * RD) ? 1 : 0;
+  if ($('s3t').dataset.k !== String(k)) { $('s3t').innerHTML = r.h; $('s3s').textContent = r.s; $('s3n').textContent = r.n; $('s3t').dataset.k = k; }
+  const out = 1 - ramp(t, s + RD - 0.3, 0.3);
+  fadeUp($('s3l'), Math.min(ramp(t, s, 0.4), out));
+  fadeUp($('s3t'), Math.min(ramp(t, s + 0.05, 0.55), out), 22);
+  fadeUp($('s3s'), Math.min(ramp(t, s + 0.4, 0.5), out));
+  draw($('s3h'), Math.min(ramp(t, s + 1.5, 0.8), out));
+  show($('s3c'), Math.min(ramp(t, s + 2.1, 0.35), out));
+  show($('s3lt'), win(t, S3 + 0.3, S3 + RD - 0.2, 0.4));
+
+  // Scene 4: 19 – 25.5
+  $('s4').style.opacity = win(t, 19.0, 25.5, 0.5);
+  fadeUp($('s4l'), ramp(t, 19.2, 0.6));
+  fadeUp($('s4r1'), ramp(t, 19.6, 0.6));
+  const f1 = ramp(t, 20.0, 1.2) * 100;
+  $('s4f1').style.width = f1 + '%'; $('s4p1').style.left = `calc(${f1}% - 5px)`; show($('s4c1'), ramp(t, 21.0, 0.4));
+  fadeUp($('s4r2'), ramp(t, 21.6, 0.6));
+  const f2 = ramp(t, 22.0, 1.0) * 40.9;
+  $('s4f2').style.width = f2 + '%'; $('s4p2').style.left = `calc(${f2}% - 2px)`; show($('s4c2'), ramp(t, 22.8, 0.4));
+  show($('s4lt'), win(t, 19.8, 25.2, 0.5));
+
+  // Scene 5: 25.5 – 31
+  $('s5').style.opacity = ramp(t, 25.3, 0.6);
+  show($('s5chair'), ramp(t, 25.6, 1.0) * 0.85);
+  fadeUp($('s5q'), ramp(t, 26.6, 0.9), 20);
+  fadeUp($('s5c'), ramp(t, 28.0, 0.6), 10);
+  show($('black'), ramp(t, 30.2, 0.8));
+}
+window.render = render; window.DURATION = DURATION;
+
+// Live preview: loops in the browser, scaled to fit. ?t=12 freezes a frame; ?capture=1 leaves control to the recorder.
+const q = new URLSearchParams(location.search);
+function fit() { const z = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = q.has('capture') ? 'none' : `scale(${z})`;
+  document.body.style.minHeight = q.has('capture') ? '0' : '100vh'; $('stage').style.marginBottom = q.has('capture') ? '0' : `${1080 * z - 1080}px`; $('stage').style.marginRight = q.has('capture') ? '0' : `${1920 * z - 1920}px`; }
+addEventListener('resize', fit); fit();
+if (q.has('t')) render(+q.get('t'));
+else if (!q.has('capture')) { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % (DURATION + 1)); requestAnimationFrame(loop); })(); }
+else render(0);
+</script>
+</body>
+</html>

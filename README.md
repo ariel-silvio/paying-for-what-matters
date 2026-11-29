@@ -12,6 +12,7 @@ The EMBA 2025 S1 cohort's compensation playbook for the AI era. This repository 
 | [`video/speaker-briefs.html`](video/speaker-briefs.html) | **Speaker briefs**: time box, word budget, structure and boundaries per speaker |
 | [`brand/index.html`](brand/index.html) | **Brand sheet "Measured"**: video frames, design rules, LinkedIn post sketch |
 | [`brand/BRAND.md`](brand/BRAND.md) | **Brand kit as Markdown**: every rule in one file, to add to any AI tool as context |
+| [`video/sample/animatic_v1.mp4`](video/sample/animatic_v1.mp4) · [live](video/sample/animatic.html) | **Sample video**: 31-second draft animatic of the plan, placeholder text |
 | [`video/PRODUCTION_KIT.md`](video/PRODUCTION_KIT.md) | Production kit for Group 4: brief, timeline, brand tokens, edit workflow |
 
 All rule texts and vote counts are placeholders until the Pay Council agrees them.
