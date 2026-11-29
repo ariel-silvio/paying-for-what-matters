@@ -12,6 +12,7 @@ The EMBA 2025 S1 cohort's compensation playbook for the AI era. This repository 
 | [Upload folder (Google Drive)](https://drive.google.com/drive/folders/1pWo10mcLSqflylJ5LF-ZsIpAKtoZRLfV?usp=drive_link) | **Upload your recordings.** Request access first, and Group 4 approves it |
 | [`video/teleprompter/index.html`](video/teleprompter/index.html) | **Teleprompter** for Speakers A, B and C, one clip at a time. Paste your final script into it |
 | [`video/speaker-briefs.html`](video/speaker-briefs.html) | **Speaker briefs**: time box, word budget, structure and boundaries per speaker |
+| [`video/scripter-handoff.html`](video/scripter-handoff.html) · [`.md`](video/SCRIPTER_HANDOFF.md) | **Scripter handoff for AI tools**: load it, fill in the inputs, get all 9 clips in teleprompter format |
 | [`brand/index.html`](brand/index.html) | **Brand sheet "Measured"**: video frames, design rules, LinkedIn post sketch |
 | [`brand/BRAND.md`](brand/BRAND.md) | **Brand kit as Markdown**: every rule in one file, to add to any AI tool as context |
 | [Watch on Descript](https://share.descript.com/view/F4Camk6RZS5) · [`animatic_v1.mp4`](video/sample/animatic_v1.mp4) · [live](video/sample/animatic.html) | **Sample video**: 31-second draft animatic of the plan, placeholder text |

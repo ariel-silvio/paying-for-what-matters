@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scripter Handoff · Paying for What Matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F1EB; --fg:#17171A; --muted:#625E58; --line:#D9D3C8; --panel:#FBFAF7; --cu:#9A5B2E; --wash:#EFE9DF;
+  --ground:#141417; --bone:#ECE7DF; --ash:#A39E96; --cu-v:#C2814F;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#121215;--fg:#ECE7DF;--muted:#A39E96;--line:#2C2C33;--panel:#1A1A1F;--cu:#D39563;--wash:#1E1D22;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+.in{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--ground);color:var(--bone);padding-block:2.6rem 2.4rem}
+.back{display:inline-block;color:var(--ash);text-decoration:none;font-size:.85rem;margin-bottom:1.4rem}
+.back:hover{color:var(--cu-v)}
+.lbl{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ash);margin:0 0 14px}
+.lbl i{font-style:normal;color:var(--cu-v)}
+h1{font:400 clamp(2rem,5.6vw,3.2rem)/1.04 var(--serif);margin:0 0 12px;letter-spacing:-.012em}
+h1 em{color:var(--cu-v)}
+.hero p.lede{margin:0;color:var(--ash);max-width:62ch}
+main{padding-block:2.2rem 4rem}
+.dl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--cu);margin-bottom:2.4rem}
+.dl-txt{display:flex;flex-direction:column;gap:4px;flex:1 1 300px;min-width:0}
+.dl-txt b{font:400 1.25rem/1.2 var(--serif)}
+.dl-txt span{color:var(--muted);font-size:.92rem}
+.dl-act{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:500 .9rem/1 var(--sans);padding:11px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);text-decoration:none;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--cu)}
+.btn.primary{background:var(--cu);border-color:var(--cu);color:var(--panel)}
+.msg{flex-basis:100%;margin:0;font-size:.85rem;color:var(--muted);min-height:1em}
+h2{font:400 1.7rem/1.15 var(--serif);margin:0 0 14px}
+h2 em{color:var(--cu)}
+.k{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin:0 0 10px}
+section{padding-block:1.8rem;border-top:1px solid var(--line)}
+p{margin:0 0 .8rem;max-width:70ch}
+b{font-weight:600}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font:600 .8rem/1.9 var(--sans);letter-spacing:.1em;color:var(--cu)}
+ol.steps b{display:block;font:500 1.08rem/1.35 var(--serif)}
+ol.steps span{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:680px){.cols{grid-template-columns:1fr}}
+.cols h3{font:500 1.1rem/1.25 var(--serif);margin:0 0 .5rem}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin-bottom:.4rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{font:600 .68rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+td:nth-child(3),td:nth-child(4){font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--wash);padding:1px 6px}
+pre{background:var(--ground);color:var(--bone);padding:16px 18px;overflow-x:auto;font:400 .85rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 0 1rem}
+pre .c{color:var(--cu-v)}
+.note{background:var(--panel);border-left:2px solid var(--cu);padding:14px 16px}
+.note p:last-child{margin:0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <a class="back" href="../index.html">← All materials</a>
+    <p class="lbl">For the Scripter <i>·</i> Group 4</p>
+    <h1>Scripter <em>Handoff</em></h1>
+    <p class="lede">One file for your AI tool. Load it, fill in the agreed title, rules and verdict, and it writes all nine clips within the time boxes, in the exact format the teleprompter and the graphics need.</p>
+  </div>
+</header>
+
+<main class="in">
+  <div class="dl" role="group" aria-label="Download the handoff file">
+    <div class="dl-txt"><b>SCRIPTER_HANDOFF.md</b><span>Concept, inputs, 9 clips with word budgets, on-screen text rules, hard rules, output format, self-checks and follow-up prompts.</span></div>
+    <div class="dl-act"><a class="btn primary" href="SCRIPTER_HANDOFF.md" download="Scripter-handoff.md">Download</a><button class="btn" type="button" id="copy">Copy text</button><a class="btn" href="SCRIPTER_HANDOFF.md" target="_blank" rel="noopener">View</a></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </div>
+
+  <section style="border-top:0;padding-top:0">
+    <p class="k">How to use it</p>
+    <h2>Five <em>steps</em></h2>
+    <ol class="steps">
+      <li><div><b>Load two files into your AI tool</b><span>This handoff, plus the <a href="../brand/BRAND.md" target="_blank" rel="noopener">brand kit</a> for on-screen wording. Attach them, or paste the text.</span></div></li>
+      <li><div><b>Fill in the inputs</b><span>The exact guide title and the 5 rules as agreed (Thursday 12:00), then the verdict from Group 2 (Thursday evening). You can draft A and B before the verdict arrives.</span></div></li>
+      <li><div><b>Ask for the draft</b><span><code>Write the script following this handoff. Version v1.</code> The AI returns a summary table, nine clip blocks and its own checks.</span></div></li>
+      <li><div><b>Check it like a human</b><span>Read every clip aloud with a stopwatch. Send the shortened headlines to the Pay Council delegate to confirm with Group 2.</span></div></li>
+      <li><div><b>Hand it on</b><span>Save the master script with its version number. Paste each TELEPROMPTER block into the <a href="teleprompter/index.html" target="_blank" rel="noopener">teleprompter</a>, and send the on-screen text table to the editor.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="k">What goes in, what comes out</p>
+    <div class="cols">
+      <div>
+        <h3>You give the AI</h3>
+        <ul>
+          <li>The guide title, exactly as agreed</li>
+          <li>The 5 Golden Rules, as agreed</li>
+          <li>The verdict: most and least relevant rule, and why</li>
+          <li>Optional: anonymous examples from the cohort's sectors</li>
+          <li>A version number</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The AI gives you</h3>
+        <ul>
+          <li>A summary table: words per clip against the maximum</li>
+          <li>9 clips, each with a paste-ready teleprompter block</li>
+          <li>On-screen headline (max 8 words) and support line (max 15) per rule</li>
+          <li>Shortened headlines flagged <b>NEEDS APPROVAL</b></li>
+          <li>Self-checks: counts, lanes, no confidential data</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="k">The nine clips</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Clip</th><th>Speaker</th><th>Time</th><th>Max words</th></tr></thead>
+      <tbody>
+        <tr><td><code>A_open</code></td><td>A · Group 3 · opens the meeting</td><td>23 s</td><td>50</td></tr>
+        <tr><td><code>B_res1</code> … <code>B_res5</code></td><td>B · Group 1 · one resolution each</td><td>28 s each</td><td>60 each</td></tr>
+        <tr><td><code>C_intro</code></td><td>C · Group 2 · "The board voted…"</td><td>10 s</td><td>25</td></tr>
+        <tr><td><code>C_most</code></td><td>C · most relevant, and why</td><td>30 s</td><td>70</td></tr>
+        <tr><td><code>C_least</code></td><td>C · least urgent, and why</td><td>30 s</td><td>70</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="k">What a clip looks like</p>
+    <pre>### B_res3 · Speaker B · 28 s · max 60 words
+ON-SCREEN
+HEADLINE: Reward the <span class="c">*judgement*</span>, not just the output.
+SUPPORT:  When AI does the work, people are paid for the calls only they can make.
+
+TELEPROMPTER (paste as is)
+Resolution three: reward the judgement, not just the output.
+
+[why paragraph]
+
+<span class="c">[LENS]</span> [Monday-morning sentence]
+
+WORDS: 57 / 60</pre>
+    <div class="note"><p><b>The one decision to make early:</b> the Pay Council agrees the rules as full sentences, but the screen fits about 8 words. The AI proposes a short form that keeps the meaning and flags it <b>NEEDS APPROVAL</b>. The Pay Council delegate confirms the short forms with Group 2 before anyone records.</p></div>
+  </section>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click',async function(){var m=document.getElementById('msg');try{var t=await (await fetch('SCRIPTER_HANDOFF.md')).text();await navigator.clipboard.writeText(t);m.textContent='Copied. Paste it into your AI tool.';}catch(e){m.textContent='Copy did not work here. Use Download or View instead.';}});
+</script>
+</body>
+</html>
