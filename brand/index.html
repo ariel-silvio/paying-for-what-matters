@@ -86,6 +86,16 @@ td:first-child{color:var(--muted)}
   .draw{transform-origin:left center;animation:draw 1.1s cubic-bezier(.22,.61,.36,1) .3s both}
   @keyframes draw{from{transform:scaleX(0)}}
 }
+
+.dl{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--accent)}
+.dl-txt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
+.dl-txt b{font:400 1.2rem/1.2 var(--serif)}
+.dl-txt span{color:var(--muted);font-size:.9rem;max-width:62ch}
+.dl-act{display:flex;flex-wrap:wrap;gap:8px}
+.dl-btn{font:500 .88rem/1 var(--ui);padding:10px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);text-decoration:none;cursor:pointer}
+.dl-btn:hover,.dl-btn:focus-visible{border-color:var(--accent)}
+.dl-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.dl-msg{flex-basis:100%;margin:0;font-size:.85rem;color:var(--muted);min-height:1em}
 </style>
 </head>
 <body>
@@ -96,6 +106,11 @@ td:first-child{color:var(--muted)}
   <p class="eyebrow">Option C, refined · Class video brand</p>
   <h1>Measured. <em>Because measurement</em> changes behaviour.</h1>
   <p class="lede">This is Option C with everything that looked like a generic tech template taken out. The look now comes from Murphy's line in the case: <i>"speeches don't change behavior; measurement does."</i> A thin ruler, precise hairlines and a vote shown as a measured scale carry the "AI era" idea. Gadget graphics, glow and dot grids are gone. The type is editorial, the colour is warm, and copper is the one human accent.</p>
+  <div class="dl" role="group" aria-label="Brand kit for AI tools">
+    <div class="dl-txt"><b>Brand kit for AI tools</b><span>One Markdown file with every rule: colours, fonts, layout, components, motion, copy and a ready-made prompt. Add it to ChatGPT, Claude, Gemini, Canva or Gamma as context.</span></div>
+    <div class="dl-act"><a class="dl-btn primary" href="BRAND.md" download="Measured-brand-kit.md">Download BRAND.md</a><button class="dl-btn" type="button" id="copyMd">Copy text</button><a class="dl-btn" href="BRAND.md" target="_blank" rel="noopener">View</a></div>
+    <p class="dl-msg" id="copyMsg" aria-live="polite"></p>
+  </div>
 </header>
 
 <section>
@@ -302,5 +317,8 @@ td:first-child{color:var(--muted)}
 </section>
 </div>
 
+<script>
+document.getElementById('copyMd').addEventListener('click',async function(){var m=document.getElementById('copyMsg');try{var t=await (await fetch('BRAND.md')).text();await navigator.clipboard.writeText(t);m.textContent='Copied. Paste it into your AI tool as context.';}catch(e){m.textContent='Copy did not work here. Use Download or View instead.';}});
+</script>
 </body>
 </html>
