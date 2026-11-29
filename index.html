@@ -49,25 +49,67 @@ ol.items::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:
 .note b{color:var(--fg)}
 :focus-visible{outline:2px solid var(--cu);outline-offset:3px}
 @media (max-width:520px){.item{grid-template-columns:1fr}.who{order:-1}}
+
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.item h3{display:flex;align-items:center;gap:12px}
+.item h3 .ico{color:var(--cu);width:26px;height:26px}
+.item p,.item .go{padding-left:38px}
+.go a{display:inline-flex;align-items:center;gap:6px}
+.go .ico{width:14px;height:14px;stroke-width:1.8;color:var(--cu)}
+.reel{margin:0 0 2.4rem}
+.reel figure{margin:0;background:var(--ground);border:1px solid var(--line)}
+.reel video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;background:#141417}
+.reel figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;padding:12px 14px;color:var(--ash);font-size:.88rem}
+.reel figcaption b{color:var(--bone);font-weight:500}
+.reel figcaption .go{padding:0}
+.reel figcaption .go a{color:var(--bone)}
+@media (max-width:520px){.item p,.item .go{padding-left:0}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-announce" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5Z"/><path d="M6.5 8h2M6.5 11h2M15.5 8h2M15.5 11h2"/></symbol>
+    <symbol id="i-prompter" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M7 8h10M7 12h6"/><path d="M12 16v4M8 20h8"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M7 18h-.5A4.5 4.5 0 0 1 6 9.05 6 6 0 0 1 17.65 8 4.5 4.5 0 0 1 17.5 18H17"/><path d="M12 12v8M9 15l3-3 3 3"/></symbol>
+    <symbol id="i-briefs" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 7h5M16 11h5M17.5 15H21"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M13 17h8M17 13v8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9.5v5l4.5-2.5Z"/></symbol>
+    <symbol id="i-kit" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.5 1.5L13 8.5M8.5 15.5l1.5 1.5 3-3"/><path d="M15 10h1.5M15 15.5h1.5"/></symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 3-3 4-6 4H8"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4"/><path d="M13 4h7v7M20 4l-9 9"/></symbol>
+  </defs>
+</svg>
 <header class="hero">
   <div class="in">
     <p class="lbl">EMBA 2025 S1 <i>·</i> Class video and LinkedIn <i>·</i> Group 4, The Change Makers</p>
     <h1>Paying for <em>What Matters</em></h1>
     <p class="lede">Everything for the class video and the LinkedIn post in one place. New here? Start with the course announcement. Presenting? Read the Presenter Guide. Making visuals? Open the brand sheet.</p>
     <div class="hair"></div>
+    <p class="lede" style="font-size:.85rem;display:flex;gap:16px;flex-wrap:wrap"><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" style="width:14px;height:14px;color:var(--cu-v)" aria-hidden="true"><use href="#i-down"/></svg>downloads a file</span><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico" style="width:14px;height:14px;color:var(--cu-v)" aria-hidden="true"><use href="#i-out"/></svg>opens in a new tab</span></p>
   </div>
 </header>
 
 <main class="in">
+  <section class="reel" aria-label="The plan in 31 seconds">
+    <h2>The plan in 31 seconds</h2>
+    <figure>
+      <video controls playsinline preload="metadata" poster="video/sample/animatic_poster.jpg">
+        <source src="video/sample/animatic_v1.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="video/sample/animatic_v1.mp4" download>Download the MP4</a>.
+      </video>
+      <figcaption><span><b>Draft animatic</b> · placeholder text and presenters</span><span class="go"><a href="https://share.descript.com/view/F4Camk6RZS5" target="_blank" rel="noopener">Watch on Descript<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a href="video/sample/animatic_v1.mp4" download>Download<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></span></figcaption>
+    </figure>
+  </section>
+
   <h2>The assignment</h2>
   <ol class="items">
     <li class="item start">
-      <h3><a href="announcement.html">Course announcement</a></h3><span class="who">Everyone · start here</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-announce"/></svg><a href="announcement.html">Course announcement</a></h3><span class="who">Everyone · start here</span>
       <p>The professor's brief: the Russell Reynolds story, the cohort's mission, what each of the four groups writes and produces, the week, what we deliver on Friday, and the note on grading.</p>
       <div class="go"><a href="announcement.html">Read the announcement</a><a href="announcement.html#groups">The four groups</a><a href="announcement.html#deliver">What we deliver</a></div>
     </li>
@@ -76,22 +118,22 @@ ol.items::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:
   <h2>For presenters · Groups 1, 2 and 3</h2>
   <ol class="items">
     <li class="item">
-      <h3><a href="video/presenter-guide/presenter-guide.html">Presenter Guide</a></h3><span class="who">Read first</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-guide"/></svg><a href="video/presenter-guide/presenter-guide.html">Presenter Guide</a></h3><span class="who">Read first</span>
       <p>The board-meeting idea, the rules for all speakers, your part with its time box and word budget, and how to record on iPhone and Android. Six short sections, about ten minutes.</p>
-      <div class="go"><a href="video/presenter-guide/presenter-guide.html">Read online</a><a href="video/presenter-guide/Presenter_Guide.pdf">Download the PDF</a></div>
+      <div class="go"><a href="video/presenter-guide/presenter-guide.html">Read online</a><a href="video/presenter-guide/Presenter_Guide.pdf" download>Download the PDF<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></div>
     </li>
     <li class="item">
-      <h3><a href="video/teleprompter/index.html" target="_blank" rel="noopener">Teleprompter</a></h3><span class="who">When you record</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-prompter"/></svg><a href="video/teleprompter/index.html" target="_blank" rel="noopener">Teleprompter</a></h3><span class="who">When you record</span>
       <p>One clip at a time, with a time-box check. Paste your final lines, put the screen right behind your phone, and read the lit phrase. Copper lines go to the lens.</p>
-      <div class="go"><a href="video/teleprompter/index.html" target="_blank" rel="noopener">Open the teleprompter</a></div>
+      <div class="go"><a href="video/teleprompter/index.html" target="_blank" rel="noopener">Open the teleprompter<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
     </li>
     <li class="item">
-      <h3><a href="https://drive.google.com/drive/folders/1pWo10mcLSqflylJ5LF-ZsIpAKtoZRLfV?usp=drive_link" target="_blank" rel="noopener">Upload your recordings</a></h3><span class="who">Presenters · Google Drive</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><a href="https://drive.google.com/drive/folders/1pWo10mcLSqflylJ5LF-ZsIpAKtoZRLfV?usp=drive_link" target="_blank" rel="noopener">Upload your recordings</a></h3><span class="who">Presenters · Google Drive</span>
       <p>The Group 4 folder for your clips. The first time you open it, click <b>Request access</b>. Group 4 approves it, and then you can upload. Original files only, named like <code>B_res3_take2.mp4</code>. Never WhatsApp copies.</p>
-      <div class="go"><a href="https://drive.google.com/drive/folders/1pWo10mcLSqflylJ5LF-ZsIpAKtoZRLfV?usp=drive_link" target="_blank" rel="noopener">Open the upload folder</a><a href="video/presenter-guide/presenter-guide.html#phone">How to send the file</a></div>
+      <div class="go"><a href="https://drive.google.com/drive/folders/1pWo10mcLSqflylJ5LF-ZsIpAKtoZRLfV?usp=drive_link" target="_blank" rel="noopener">Open the upload folder<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a href="video/presenter-guide/presenter-guide.html#phone">How to send the file</a></div>
     </li>
     <li class="item">
-      <h3><a href="video/speaker-briefs.html">Speaker briefs</a></h3><span class="who">Presenters · Scripter</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-briefs"/></svg><a href="video/speaker-briefs.html">Speaker briefs</a></h3><span class="who">Presenters · Scripter</span>
       <p>Speakers A, B and C in detail: what each one does, what each one must not do, and the slots the script fills.</p>
       <div class="go"><a href="video/speaker-briefs.html">Open the briefs</a></div>
     </li>
@@ -100,28 +142,28 @@ ol.items::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:
   <h2>For visuals · Video and LinkedIn</h2>
   <ol class="items">
     <li class="item">
-      <h3><a href="brand/index.html">Brand sheet "Measured"</a></h3><span class="who">Group 3 · Group 4</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-brand"/></svg><a href="brand/index.html">Brand sheet "Measured"</a></h3><span class="who">Group 3 · Group 4</span>
       <p>Six video frames from the cold open to the empty chair, the palette and fonts, the rules that keep it consistent, and the LinkedIn post and infographic sketch.</p>
-      <div class="go"><a href="brand/index.html">Open the brand sheet</a><a href="brand/index.html#linkedin">Jump to the LinkedIn sketch</a><a href="brand/BRAND.md" download="Measured-brand-kit.md">Download brand kit (.md) for AI tools</a></div>
+      <div class="go"><a href="brand/index.html">Open the brand sheet</a><a href="brand/index.html#linkedin">Jump to the LinkedIn sketch</a><a href="brand/BRAND.md" download="Measured-brand-kit.md">Download brand kit (.md) for AI tools<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></div>
     </li>
   </ol>
 
   <h2>For the production team · Group 4</h2>
   <ol class="items">
     <li class="item">
-      <h3><a href="https://share.descript.com/view/F4Camk6RZS5">Sample video (draft animatic)</a></h3><span class="who">Preview · 31 s</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><a href="https://share.descript.com/view/F4Camk6RZS5" target="_blank" rel="noopener">Sample video (draft animatic)</a></h3><span class="who">Preview · 31 s</span>
       <p>A 31-second preview of the plan in the "Measured" style: cold open, title, three resolutions with "Motion carried", the vote and the empty chair. Placeholder text and presenters.</p>
-      <div class="go"><a href="https://share.descript.com/view/F4Camk6RZS5">Watch on Descript</a><a href="video/sample/animatic_v1.mp4">Download the MP4</a><a href="video/sample/animatic.html">Live animated version</a></div>
+      <div class="go"><a href="https://share.descript.com/view/F4Camk6RZS5" target="_blank" rel="noopener">Watch on Descript<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><a href="video/sample/animatic_v1.mp4" download>Download the MP4<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a><a href="video/sample/animatic.html">Live animated version</a></div>
     </li>
     <li class="item">
-      <h3><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/main/video/PRODUCTION_KIT.md">Production kit</a></h3><span class="who">Group 4</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-kit"/></svg><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/main/video/PRODUCTION_KIT.md" target="_blank" rel="noopener">Production kit</a></h3><span class="who">Group 4</span>
       <p>The brief, the 5-minute timeline, the brand tokens, the recording rules and the edit workflow from raw clips to the final video.</p>
-      <div class="go"><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/main/video/PRODUCTION_KIT.md">Read on GitHub</a></div>
+      <div class="go"><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/main/video/PRODUCTION_KIT.md" target="_blank" rel="noopener">Read on GitHub<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
     </li>
     <li class="item">
-      <h3><a href="https://github.com/ariel-silvio/paying-for-what-matters/tree/main">GitHub repository</a></h3><span class="who">Everyone</span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-repo"/></svg><a href="https://github.com/ariel-silvio/paying-for-what-matters/tree/main" target="_blank" rel="noopener">GitHub repository</a></h3><span class="who">Everyone</span>
       <p>All the files above, plus the sources for the guide and the teleprompter.</p>
-      <div class="go"><a href="https://github.com/ariel-silvio/paying-for-what-matters/tree/main">Open the repository</a></div>
+      <div class="go"><a href="https://github.com/ariel-silvio/paying-for-what-matters/tree/main" target="_blank" rel="noopener">Open the repository<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a></div>
     </li>
   </ol>
 
