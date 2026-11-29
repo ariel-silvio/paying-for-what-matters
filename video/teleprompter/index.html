@@ -77,6 +77,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mi
 .hide-ui .remind{opacity:.75}
 .remind.on{color:var(--cu-hi);opacity:1!important}
 .side-right .remind{left:auto;right:max(40px,env(safe-area-inset-right,0px))}
+.intro{position:fixed;z-index:7;top:calc(82px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 32px));
+  max-height:calc(100% - 82px - 200px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:160px;overflow:auto;
+  background:var(--raise);border:1px solid var(--hair);border-top:2px solid var(--cu);padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.intro[hidden]{display:none}
+.intro .k{font:500 10.5px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.intro h2{margin:0 0 14px;font:400 24px/1.15 var(--display)}
+.intro h2 em{color:var(--cu-hi)}
+.intro ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;counter-reset:s}
+.intro li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px;font-size:15px;line-height:1.45;counter-increment:s}
+.intro li::before{content:counter(s,decimal-leading-zero);font:500 11px/1.9 var(--body);letter-spacing:.12em;color:var(--cu)}
+.intro li b{font-weight:600}
+.intro li.blink{color:var(--cu-hi)}
+.intro .keys{font-size:12px;color:var(--dim);margin:0 0 16px;line-height:1.7}
+.intro .keys kbd{font-family:var(--body);border:1px solid var(--hair);padding:0 5px;color:var(--text)}
+.intro .row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.intro label{font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim);cursor:pointer}
+.intro input[type=checkbox]{accent-color:var(--cu);width:16px;height:16px}
 .top .remind-top{font:500 10.5px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--cu-hi)}
 
 .editor{position:fixed;inset:0;z-index:20;background:rgba(20,20,23,.95);display:flex;align-items:center;justify-content:center;
@@ -139,6 +156,23 @@ select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min
   <div class="clock"><span class="now" id="now">0:00</span><span class="est" id="est"></span><span class="chip" id="fit">in range</span><span class="remind-top">Remember to blink and breathe</span></div>
 </header>
 
+<section class="intro" id="intro" role="dialog" aria-labelledby="introTitle" hidden>
+  <p class="k">Before you record</p>
+  <h2 id="introTitle">How to use the <em>teleprompter</em></h2>
+  <ol>
+    <li><span>Put this screen <b>right behind the phone</b>, at lens height. Pick the <b>text side nearest the lens</b> (bottom bar).</span></li>
+    <li><span><b>Choose your clip</b> in the list, then <b>Paste script</b> to replace the placeholder with your final lines.</span></li>
+    <li><span>Press <b>Start</b>. Read only the lit phrase. It changes in place, so your eyes stay near the lens.</span></li>
+    <li><span><b>Copper</b> phrases go straight to the lens, to the CEO. When you see <b>Hold</b>, keep looking at the lens for 2 seconds.</span></li>
+    <li class="blink"><span><b>Remember to blink and breathe.</b> People reading a script often stop blinking, and it shows on camera. Breathe at every paragraph break, when "Blink · Breathe" lights up.</span></li>
+  </ol>
+  <p class="keys"><kbd>Space</kbd> start/pause · <kbd>←</kbd><kbd>→</kbd> phrase · <kbd>↑</kbd><kbd>↓</kbd> pace · <kbd>R</kbd> restart · <kbd>M</kbd> mirror · <kbd>F</kbd> full screen · tap the text to pause</p>
+  <div class="row">
+    <label for="introNever"><input type="checkbox" id="introNever"> Don't show this again</label>
+    <button class="btn primary" id="introOk">Got it</button>
+  </div>
+</section>
+
 <nav class="bar" aria-label="Teleprompter controls">
   <div class="grp">
     <select id="who" aria-label="Clip"></select>
@@ -157,8 +191,9 @@ select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min
     <button class="btn" id="mirror" aria-pressed="false">Mirror</button>
     <button class="btn" id="full">Full screen</button>
     <button class="btn" id="edit">Paste script</button>
+    <button class="btn" id="help" aria-controls="intro">How to use</button>
   </div>
-  <p class="help">Put this screen <b>right behind the phone</b>, at lens height, and pick the text side nearest the lens. Read the lit phrase. It changes in place, so your eyes stay still. <b>Copper</b> phrases go to the lens, to the CEO. When you see <b>Hold</b>, keep looking at the lens for 2 seconds. <b>Remember to blink and breathe.</b> People reading a script often stop blinking, and it shows on camera. Blink normally, and take a breath at every paragraph break, when "Blink · Breathe" lights up.
+  <p class="help" hidden>Put this screen <b>right behind the phone</b>, at lens height, and pick the text side nearest the lens. Read the lit phrase. It changes in place, so your eyes stay still. <b>Copper</b> phrases go to the lens, to the CEO. When you see <b>Hold</b>, keep looking at the lens for 2 seconds. <b>Remember to blink and breathe.</b> People reading a script often stop blinking, and it shows on camera. Blink normally, and take a breath at every paragraph break, when "Blink · Breathe" lights up.
     <kbd>Space</kbd> start/pause · <kbd>←</kbd><kbd>→</kbd> phrase · <kbd>↑</kbd><kbd>↓</kbd> pace · <kbd>R</kbd> restart · <kbd>M</kbd> mirror · <kbd>F</kbd> full screen · tap the text to pause.</p>
 </nav>
 
@@ -286,6 +321,7 @@ function clock() { if (!playing) return; elapsed = (performance.now() - t0) / 10
   $('mini').classList.toggle('over', elapsed > CLIPS[who].target + 1); requestAnimationFrame(clock); }
 async function play() {
   if (playing) return stop();
+  $('intro').hidden = true;
   if (i >= ph.length) { i = 0; elapsed = 0; render(); }
   if (i === 0 && elapsed === 0) { for (const n of [3, 2, 1]) { $('count').hidden = false; $('count').innerHTML = n + '<small>Blink · Breathe</small>'; await new Promise((r) => setTimeout(r, 700)); } $('count').hidden = true; }
   playing = true; $('play').textContent = 'Pause'; document.body.classList.add('hide-ui'); t0 = performance.now() - elapsed * 1000; clock(); tick();
@@ -330,6 +366,11 @@ document.addEventListener('keydown', (e) => {
 });
 addEventListener('hashchange', () => { const k = CLIPS.findIndex((c) => c.id === location.hash.slice(1)); if (k >= 0 && k !== who) load(k); });
 addEventListener('resize', () => requestAnimationFrame(render));
+$('intro').hidden = !!store.get('introHide', false);
+$('introNever').checked = !!store.get('introHide', false);
+$('introOk').onclick = () => { store.set('introHide', $('introNever').checked); $('intro').hidden = true; };
+$('introNever').onchange = (e) => store.set('introHide', e.target.checked);
+$('help').onclick = () => { stop(); $('introNever').checked = !!store.get('introHide', false); $('intro').hidden = !$('intro').hidden; };
 load(who); apply();
 document.fonts?.ready.then(() => render());
 </script>
