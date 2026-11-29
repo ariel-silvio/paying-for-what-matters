@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Board Meeting Branding Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Layout: a brand sheet for Option C "Measured", with six real 16:9 frames in story order, then the rules that keep it consistent. */
+:root{
+  --bg:#F2F1EE; --fg:#17171A; --muted:#5F5E66; --line:#D8D6D0; --panel:#FFFFFF; --accent:#9A5B2E;
+  --ui:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  /* video tokens (fixed look, both themes) */
+  --v-ground:#141417; --v-raise:#1D1D22; --v-bone:#ECE7DF; --v-dim:#A39E96; --v-copper:#C2814F; --v-steel:#7E828C; --v-hair:#34343B;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F0F11;--fg:#ECE7DF;--muted:#9C978F;--line:#2A2A30;--panel:#18181C;--accent:#D0915F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F0F11;--fg:#ECE7DF;--muted:#9C978F;--line:#2A2A30;--panel:#18181C;--accent:#D0915F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 .72rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 clamp(2rem,4.4vw,3.2rem)/1.05 var(--serif);margin:10px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{color:var(--accent)}
+.lede{margin:0;color:var(--muted);max-width:66ch;font-size:1.02rem}
+h2{font:400 1.7rem/1.15 var(--serif);margin:0 0 6px}
+section{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.sub{color:var(--muted);margin:0 0 20px;max-width:70ch}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+@media (max-width:720px){.frames{grid-template-columns:1fr}}
+figure{margin:0;min-width:0}
+figcaption{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+figcaption b{color:var(--fg);font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media (max-width:860px){.rules{grid-template-columns:1fr}}
+.rules h3{font:600 .72rem/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.rules ul{margin:0;padding-left:18px}.rules li{margin-bottom:6px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.sw div{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sw i{display:block;height:44px;border-radius:3px;border:1px solid var(--line);margin-bottom:6px}
+.sw b{display:block;color:var(--fg);font-weight:600}
+.spec{font-size:.92rem}
+.cmp{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;white-space:nowrap}
+td:first-child{color:var(--muted)}
+.note{margin-top:28px;color:var(--muted);font-size:.9rem;max-width:72ch}
+
+/* ================= Video frames ================= */
+.f{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;border-radius:3px;container-type:inline-size;
+   background:var(--v-ground);color:var(--v-bone);font-family:var(--ui)}
+.f *{margin:0}
+/* film grain: keeps flat digital colour from looking synthetic */
+.f::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* soft vignette */
+.f::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(120% 90% at 35% 45%,transparent 55%,rgba(0,0,0,.45))}
+.ab{position:absolute;z-index:3}
+.lbl{font:500 1.35cqw/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--v-dim)}
+.lbl .c{color:var(--v-copper)}
+.disp{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1.04}
+.disp em{font-style:italic;color:var(--v-copper)}
+.body{font-size:1.75cqw;line-height:1.45;color:var(--v-dim)}
+/* measurement ruler on the left edge (the "measurement does" motif) */
+.ruler{position:absolute;z-index:3;left:3.2cqw;top:7cqw;bottom:7cqw;width:1.2cqw;
+  background:repeating-linear-gradient(to bottom,var(--v-hair) 0 .12cqw,transparent .12cqw 1.6cqw)}
+.ruler::after{content:"";position:absolute;left:0;width:1.6cqw;height:.18cqw;background:var(--v-copper);top:var(--mark,40%)}
+.hair{position:absolute;z-index:3;height:.14cqw;background:var(--v-copper)}
+/* presenter area: full-bleed right side, faded into the ground */
+.pres{position:absolute;z-index:1;top:0;bottom:0;right:0;width:46%;
+  background:linear-gradient(90deg,var(--v-ground) 0%,rgba(20,20,23,0) 38%),linear-gradient(180deg,#2B2A2E,#232227)}
+.pres span{position:absolute;right:4cqw;bottom:4cqw;font:500 1.2cqw/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#6E6B66}
+.pres svg{position:absolute;right:9cqw;bottom:0;width:22cqw;height:auto;opacity:.5}
+/* scale for the vote */
+.scale{position:relative;height:3.2cqw}
+.scale .track{position:absolute;left:0;right:0;top:50%;height:.12cqw;background:var(--v-hair)}
+.scale .ticks{position:absolute;left:0;right:0;top:calc(50% - .7cqw);height:1.4cqw;
+  background:repeating-linear-gradient(to right,var(--v-hair) 0 .12cqw,transparent .12cqw calc(100%/22))}
+.scale .fill{position:absolute;left:0;top:calc(50% - .09cqw);height:.3cqw}
+.scale .pin{position:absolute;top:calc(50% - 1.3cqw);width:.3cqw;height:2.6cqw}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+@media (prefers-reduced-motion:no-preference){
+  .draw{transform-origin:left center;animation:draw 1.1s cubic-bezier(.22,.61,.36,1) .3s both}
+  @keyframes draw{from{transform:scaleX(0)}}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Option C, refined · Class video brand</p>
+  <h1>Measured. <em>Because measurement</em> changes behaviour.</h1>
+  <p class="lede">This is Option C with everything that looked like a generic tech template taken out. The look now comes from Murphy's line in the case: <i>"speeches don't change behavior; measurement does."</i> A thin ruler, precise hairlines and a vote shown as a measured scale carry the "AI era" idea. Gadget graphics, glow and dot grids are gone. The type is editorial, the colour is warm, and copper is the one human accent.</p>
+</header>
+
+<section>
+  <h2>The six frames, in order</h2>
+  <p class="sub">Shown at the real proportions of a 16:9 frame. The rule text and vote counts are placeholders until the Pay Council agrees them on Thursday.</p>
+  <div class="frames">
+
+    <!-- 1 Cold open -->
+    <figure><div class="f">
+      <p class="ab lbl" style="left:8cqw;top:8cqw">Grand Central Terminal <span class="c">·</span> October 2016</p>
+      <p class="ab disp" style="left:8cqw;top:19cqw;width:70cqw;font-size:5.4cqw">“Speeches don’t change behavior.<br><em>Measurement does.</em>”</p>
+      <div class="ab hair draw" style="left:8cqw;top:39cqw;width:6cqw"></div>
+      <p class="ab lbl" style="left:8cqw;top:42cqw">Clarke Murphy · CEO, Russell Reynolds Associates</p>
+    </div><figcaption><b>Cold open</b><span class="num">0:00 – 0:12</span></figcaption></figure>
+
+    <!-- 2 Title -->
+    <figure><div class="f">
+      <div class="pres"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#3A383D"/><path d="M8 110c0-28 18-46 42-46s42 18 42 46z" fill="#3A383D"/></svg><span>Speaker A</span></div>
+      <div class="ruler" style="--mark:18%"></div>
+      <p class="ab lbl" style="left:8cqw;top:9cqw">Board meeting <span class="c">·</span> Item 01</p>
+      <p class="ab disp" style="left:8cqw;top:16cqw;width:46cqw;font-size:6.4cqw">Paying for<br><em>What Matters</em></p>
+      <div class="ab hair draw" style="left:8cqw;top:35cqw;width:30cqw"></div>
+      <p class="ab body" style="left:8cqw;top:37.5cqw;width:38cqw">The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era</p>
+    </div><figcaption><b>Title</b><span class="num">0:12 – 0:35</span></figcaption></figure>
+
+    <!-- 3 Resolution -->
+    <figure><div class="f">
+      <div class="pres"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#3A383D"/><path d="M8 110c0-28 18-46 42-46s42 18 42 46z" fill="#3A383D"/></svg><span>Speaker B</span></div>
+      <div class="ruler" style="--mark:52%"></div>
+      <p class="ab lbl num" style="left:8cqw;top:9cqw">Resolution <span class="c">03</span> / 05</p>
+      <p class="ab disp" style="left:8cqw;top:15cqw;width:44cqw;font-size:4.4cqw">Reward the <em>judgement</em>, not just the output.</p>
+      <p class="ab body" style="left:8cqw;top:32cqw;width:38cqw">When AI does the work, people are paid for the calls only they can make.</p>
+      <div class="ab hair draw" style="left:8cqw;top:44.5cqw;width:30cqw"></div>
+      <p class="ab lbl" style="left:8cqw;top:46.6cqw;color:var(--v-copper)">Motion carried</p>
+    </div><figcaption><b>Golden Rule · ×5</b><span class="num">0:35 – 3:20</span></figcaption></figure>
+
+    <!-- 4 Verdict -->
+    <figure><div class="f">
+      <p class="ab lbl" style="left:8cqw;top:8cqw">Record of the vote <span class="c">·</span> 22 members</p>
+      <div class="ab" style="left:8cqw;right:8cqw;top:16cqw;display:grid;gap:5cqw">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;margin-bottom:1.2cqw">
+            <p class="disp" style="font-size:3cqw"><span class="num" style="color:var(--v-copper)">03</span> &nbsp;Reward the <em>judgement</em></p>
+            <p class="lbl num" style="color:var(--v-copper)">22 / 22 · Most relevant</p>
+          </div>
+          <div class="scale"><div class="track"></div><div class="ticks"></div><div class="fill draw" style="width:100%;background:var(--v-copper)"></div><div class="pin" style="left:calc(100% - .3cqw);background:var(--v-copper)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;margin-bottom:1.2cqw">
+            <p class="disp" style="font-size:3cqw;color:var(--v-dim)"><span class="num">05</span> &nbsp;Publish the formula</p>
+            <p class="lbl num">09 / 22 · Least urgent</p>
+          </div>
+          <div class="scale"><div class="track"></div><div class="ticks"></div><div class="fill draw" style="width:40.9%;background:var(--v-steel)"></div><div class="pin" style="left:40.9%;background:var(--v-steel)"></div></div>
+        </div>
+      </div>
+    </div><figcaption><b>Verdict · Speaker C</b><span class="num">3:20 – 4:45</span></figcaption></figure>
+
+    <!-- 5 Lower third -->
+    <figure><div class="f" style="background:linear-gradient(180deg,#2E2D31,#211F24)">
+      <svg class="ab" viewBox="0 0 100 110" aria-hidden="true" style="left:50%;transform:translateX(-50%);bottom:0;width:30cqw;opacity:.45"><circle cx="50" cy="34" r="20" fill="#3E3C41"/><path d="M8 110c0-28 18-46 42-46s42 18 42 46z" fill="#3E3C41"/></svg>
+      <div class="ab" style="left:0;right:0;bottom:0;height:22cqw;background:linear-gradient(0deg,rgba(14,14,16,.85),transparent)"></div>
+      <p class="ab disp" style="left:8cqw;bottom:9.4cqw;font-size:3cqw">[Presenter name]</p>
+      <div class="ab hair draw" style="left:8cqw;bottom:8cqw;width:14cqw"></div>
+      <p class="ab lbl" style="left:8cqw;bottom:5.4cqw">Group 1 <span class="c">·</span> The Architects</p>
+    </div><figcaption><b>Lower third · on first appearance</b><span>4 s</span></figcaption></figure>
+
+    <!-- 6 Close -->
+    <figure><div class="f" style="background:radial-gradient(80% 70% at 50% 60%,#232227,#141417)">
+      <svg class="ab" viewBox="0 0 120 120" aria-hidden="true" style="left:50%;transform:translateX(-50%);top:9cqw;width:16cqw;opacity:.7"><rect x="30" y="8" width="60" height="62" rx="10" fill="#2E2D32"/><rect x="22" y="66" width="76" height="16" rx="6" fill="#36353A"/><rect x="56" y="82" width="8" height="24" fill="#2A292E"/><rect x="36" y="104" width="48" height="5" rx="2.5" fill="#2A292E"/></svg>
+      <p class="ab disp" style="left:0;right:0;top:33cqw;text-align:center;font-size:4cqw">Which rule would <em>your CEO</em> reject?</p>
+      <p class="ab lbl" style="left:0;right:0;top:44cqw;text-align:center">EMBA 2025 S1 cohort <span class="c">·</span> Produced by Group 4, The Change Makers</p>
+    </div><figcaption><b>Close · the empty chair</b><span class="num">4:45 – 4:58</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>What changed from the first draft of C</h2>
+  <div class="cmp"><table>
+    <thead><tr><th>Element</th><th>Before</th><th>Now</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Background</td><td>Cool graphite with a dot grid</td><td>Warm graphite with fine film grain and a soft vignette</td><td>Dot grids and flat cool greys are the most common AI or tech template look. Grain makes it look like it was filmed.</td></tr>
+      <tr><td>Headline font</td><td>Space Grotesk</td><td>Newsreader, an editorial serif, with copper italic for the key word</td><td>Reads like a financial newspaper or board paper, not a software launch. The italic keyword sounds like a human voice.</td></tr>
+      <tr><td>Labels</td><td>Pill-shaped chips</td><td>Small capitals with wide spacing, no boxes</td><td>Pills are UI furniture. Small caps are how printed minutes and reports label things.</td></tr>
+      <tr><td>Approval</td><td>Copper "Approved" chip</td><td>A copper hairline draws under the rule, then <b>"Motion carried"</b></td><td>"Carried" is the real phrase used in board minutes. A draw-on line is quieter and more confident than a stamp.</td></tr>
+      <tr><td>Vote</td><td>Segmented progress bar</td><td>A measured scale with 22 ticks, one per member, and a marker</td><td>Puts the "measurement does" idea into the graphic. The least relevant rule is in steel, not red, because it's still an approved rule.</td></tr>
+      <tr><td>Presenter</td><td>Rounded box</td><td>Full-height on the right, fading into the background</td><td>Feels filmed, not pasted into a slide. It also hides the edges if the background removal isn't perfect.</td></tr>
+      <tr><td>Signature detail</td><td>None</td><td>A thin ruler on the left edge, with a copper mark that moves down as the meeting progresses</td><td>A quiet progress bar for the whole video that only this subject would have.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Rules that keep it consistent</h2>
+  <div class="rules">
+    <div>
+      <h3>Palette</h3>
+      <div class="sw">
+        <div><i style="background:#141417"></i><b>Graphite</b>#141417 · background</div>
+        <div><i style="background:#ECE7DF"></i><b>Bone</b>#ECE7DF · headlines</div>
+        <div><i style="background:#A39E96"></i><b>Ash</b>#A39E96 · body, labels</div>
+        <div><i style="background:#C2814F"></i><b>Copper</b>#C2814F · one per frame</div>
+        <div><i style="background:#7E828C"></i><b>Steel</b>#7E828C · least relevant</div>
+        <div><i style="background:#34343B"></i><b>Hairline</b>#34343B · ruler, ticks</div>
+      </div>
+    </div>
+    <div class="spec">
+      <h3>Type</h3>
+      <p style="font:400 1.5rem/1.1 var(--serif);margin:0 0 4px">Newsreader <em style="color:var(--accent)">Italic</em></p>
+      <p style="margin:0 0 10px;color:var(--muted)">Headlines only. Regular weight, never bold. Italic in copper for one key word.</p>
+      <p style="font:600 .8rem/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;margin:0 0 4px">Archivo small caps</p>
+      <p style="margin:0 0 10px;color:var(--muted)">Labels, lower-third roles, vote counts. Archivo Regular for body and captions.</p>
+      <p style="margin:0;color:var(--muted)">Check that both fonts are in Descript's font list. If not, the fallbacks are Libre Caslon or EB Garamond for headlines and DM Sans for the rest.</p>
+    </div>
+    <div class="spec">
+      <h3>Discipline</h3>
+      <ul>
+        <li><b>One copper moment per frame.</b> If two things are copper, one of them is wrong.</li>
+        <li><b>One left edge.</b> All text sits on the 8% margin line.</li>
+        <li><b>Motion:</b> fades and line draws only, 0.4–1.1 s, easing out. No bounce, zoom or spin.</li>
+        <li><b>Sound:</b> one soft paper-and-pen sound when a motion is carried. No whooshes.</li>
+        <li><b>Captions:</b> Archivo in Bone, no box, a light shadow, 2 lines max, no word highlighting.</li>
+        <li><b>Never:</b> glow, gradients on text, emojis, stock "AI brain" images, money imagery.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Group 3 can reuse this palette and type for the portrait LinkedIn infographic: Bone on Graphite, five rules down a measured ruler, with the most relevant marked in copper. That way the video and the post look like one piece.</p>
+</section>
+
+<section id="linkedin">
+<style>
+.li-grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:900px){.li-grid{grid-template-columns:1fr}}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.post-h{display:flex;gap:10px;align-items:center;padding:14px 16px 8px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--line);flex:none}
+.post-h b{display:block;font-size:.92rem}.post-h span{font-size:.78rem;color:var(--muted)}
+.cap{padding:4px 16px 14px;font-size:.92rem;line-height:1.5}
+.cap p{margin:0 0 10px}
+.cap .tags{color:var(--accent)}
+.post-f{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:10px;font-size:.82rem;color:var(--muted)}
+.ig{position:relative;aspect-ratio:4/5;max-width:100%;container-type:inline-size;overflow:hidden;background:var(--v-ground);color:var(--v-bone);font-family:var(--ui)}
+.ig *{margin:0}
+.ig-in{position:absolute;inset:0;padding:7cqw 8cqw;display:flex;flex-direction:column}
+.ig::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.ig .lb{font:500 2.1cqw/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--v-dim)}
+.ig .lb .c{color:var(--v-copper)}
+.ig .t{font:400 8.6cqw/1.02 var(--serif);letter-spacing:-.015em}
+.ig .t em{font-style:italic;color:var(--v-copper)}
+.ig .st{font-size:2.8cqw;line-height:1.4;color:var(--v-dim)}
+.ig .list{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding-left:7cqw;margin:3cqw 0}
+.ig .list::before{content:"";position:absolute;left:0;top:1cqw;bottom:1cqw;width:.25cqw;background:var(--v-hair)}
+.ig .r{position:relative;display:grid;grid-template-columns:7cqw minmax(0,1fr);gap:1cqw;align-items:baseline}
+.ig .r::before{content:"";position:absolute;left:-7cqw;top:2.2cqw;width:3.4cqw;height:.25cqw;background:var(--v-hair)}
+.ig .r .n{font:500 2.4cqw/1 var(--ui);letter-spacing:.12em;color:var(--v-dim);font-variant-numeric:tabular-nums}
+.ig .r p{font:400 3.8cqw/1.18 var(--serif)}
+.ig .r small{display:block;font:500 1.9cqw/1.2 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--v-copper);margin-top:1.4cqw}
+.ig .r.top::before{background:var(--v-copper);width:5cqw;height:.4cqw}
+.ig .r.top .n{color:var(--v-copper)}
+.ig .r.top p em{font-style:italic;color:var(--v-copper)}
+.ig .foot{border-top:.25cqw solid var(--v-hair);padding-top:3.4cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:4cqw}
+.ig .foot p.q{font:400 italic 4cqw/1.15 var(--serif);max-width:58cqw}
+.notes ol{margin:0;padding-left:20px}.notes li{margin-bottom:8px}
+</style>
+  <h2>LinkedIn post sketch</h2>
+  <p class="sub">Portrait 4:5 (1080 × 1350 px), the format the course asks Group 3 for. The rules are samples taken from the four chapter questions until the Pay Council agrees the real ones on Thursday.</p>
+  <div class="li-grid">
+    <article class="post" aria-label="LinkedIn post mock-up">
+      <div class="post-h"><div class="av"></div><div><b>[Cohort member name]</b><span>Executive MBA · 2 h</span></div></div>
+      <div class="cap">
+        <p>In 2016, a top Managing Director swore at his CEO in a bar at Grand Central and walked out. The reason: a change to how bonuses were paid.</p>
+        <p>This week, our EMBA cohort, executives from very different companies and sectors, wrote the playbook we wish that CEO had had. Five rules for paying people in the AI era.</p>
+        <p>The one we voted most relevant, unanimously: <b>reward the judgement, not just the output.</b> When AI does more of the work, what's left to pay for is the decisions only people can make.</p>
+        <p>Full guide and article below. One question for you:<br><b>which of these rules would your CEO reject?</b></p>
+        <p class="tags">#Compensation #Leadership #FutureOfWork #EMBA</p>
+      </div>
+      <div class="ig">
+        <div class="ig-in">
+        <p class="lb">Board resolution <span class="c">·</span> EMBA 2025 S1</p>
+        <p class="t" style="margin-top:4cqw">Paying for<br><em>What Matters</em></p>
+        <p class="st" style="margin-top:2.4cqw;max-width:70cqw">The cohort's compensation playbook for the AI era</p>
+        <div class="list">
+          <div class="r"><span class="n">01</span><p>Pay the team before the star.</p></div>
+          <div class="r top"><span class="n">02</span><p>Reward the <em>judgement</em>, not just the output.<small>Most relevant · 22 / 22</small></p></div>
+          <div class="r"><span class="n">03</span><p>Make the formula visible. Keep the final call human.</p></div>
+          <div class="r"><span class="n">04</span><p>Name who loses before the change, not after.</p></div>
+          <div class="r"><span class="n">05</span><p>Explain it face to face, then watch for gaming.</p></div>
+        </div>
+        <div class="foot"><p class="q">Which rule would your CEO reject?</p><p class="lb" style="text-align:right;line-height:1.5">Motion<br>carried</p></div>
+      </div></div>
+      <div class="post-f"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+    </article>
+    <div class="notes spec">
+      <h3 class="eyebrow" style="margin:0 0 12px">How the post works</h3>
+      <ol>
+        <li><b>The hook is the story, not the guide.</b> The Grand Central walkout is the first line because it's what stops the scroll. The guide comes second.</li>
+        <li><b>One rule is named in the text.</b> The most relevant one, matching the video's verdict, so the post and video tell the same story.</li>
+        <li><b>It ends on the class question.</b> "Which rule would your CEO reject?" invites comments and is the exact question for our next live session.</li>
+        <li><b>Same visual system as the video.</b> The ruler becomes the spine of the list, there's one copper rule, and the serif headline matches. A viewer who sees both recognises them as one piece.</li>
+        <li><b>Safe to share.</b> No company names, no pay figures, no logos. That follows the course rule on confidential information.</li>
+      </ol>
+      <p style="color:var(--muted);margin-top:16px">The caption is about 110 words. The course also asks for a separate 300–400 word article with the main lesson, three of the rules and a question to readers. That's Group 3's piece, and it should use this caption's opening and closing lines so the two match.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+</body>
+</html>
