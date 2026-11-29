@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Assignment · Paying for What Matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F1EB; --fg:#17171A; --muted:#625E58; --line:#D9D3C8; --panel:#FBFAF7; --cu:#9A5B2E; --wash:#EFE9DF;
+  --ground:#141417; --bone:#ECE7DF; --ash:#A39E96; --cu-v:#C2814F;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#121215;--fg:#ECE7DF;--muted:#A39E96;--line:#2C2C33;--panel:#1A1A1F;--cu:#D39563;--wash:#1E1D22;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.62}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+.in{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--ground);color:var(--bone);padding-block:2.6rem 2.4rem}
+.back{display:inline-block;color:var(--ash);text-decoration:none;font-size:.85rem;margin-bottom:1.4rem}
+.back:hover{color:var(--cu-v)}
+.lbl{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ash);margin:0 0 14px}
+.lbl i{font-style:normal;color:var(--cu-v)}
+h1{font:400 clamp(2rem,5.6vw,3.2rem)/1.04 var(--serif);margin:0 0 12px;letter-spacing:-.012em;text-wrap:balance}
+h1 em{color:var(--cu-v)}
+.hero p.lede{margin:0;color:var(--ash);max-width:62ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.toc a{color:var(--bone);text-decoration:none;border:1px solid #34343B;padding:6px 12px;font-size:.85rem}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--cu-v)}
+main{padding-block:2.2rem 4rem}
+section{padding-block:1.8rem;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.k{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cu);margin:0 0 10px}
+h2{font:400 1.8rem/1.15 var(--serif);margin:0 0 12px}
+h3{font:500 1.15rem/1.25 var(--serif);margin:0 0 .4rem}
+p{margin:0 0 .8rem;max-width:70ch}
+b{font-weight:600}
+ol,ul{margin:0 0 1rem;padding-left:22px}
+li{margin-bottom:.45rem}
+.quote{font:400 1.25rem/1.45 var(--serif);border-left:2px solid var(--cu);padding:4px 0 4px 18px;margin:1rem 0}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1rem}
+@media (max-width:680px){.groups{grid-template-columns:1fr}}
+.grp{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.grp.us{border-color:var(--cu)}
+.grp .tag{font:600 .66rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--cu)}
+.grp h3{margin:.45rem 0 .6rem}
+.grp p{font-size:.95rem;margin-bottom:.55rem}
+.grp p:last-child{margin-bottom:0}
+.grp .us-tag{float:right;font:600 .62rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--panel);background:var(--cu);padding:4px 7px}
+.week{overflow-x:auto;margin:.6rem 0 1rem}
+.week table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem}
+.week th,.week td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.week th{font:600 .7rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--fg)}
+.week td b{font-variant-numeric:tabular-nums}
+.deliver{counter-reset:d;list-style:none;padding:0;display:grid;gap:.6rem}
+.deliver li{counter-increment:d;display:grid;grid-template-columns:34px minmax(0,1fr);margin:0}
+.deliver li::before{content:counter(d,decimal-leading-zero);font:600 .75rem/1.9 var(--sans);letter-spacing:.1em;color:var(--cu)}
+.deliver ul{margin:.4rem 0 0;padding-left:18px}
+.note{background:var(--panel);border-left:2px solid var(--cu);padding:14px 16px}
+.note p:last-child{margin:0}
+.src{font-size:.85rem;color:var(--muted);margin-top:2rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <a class="back" href="index.html">← All materials</a>
+    <p class="lbl">Course announcement <i>·</i> Compensation asynchronous session</p>
+    <h1>Our compensation <em>asynchronous session</em></h1>
+    <p class="lede">The professor's brief for the week. Next week we work without meeting, but very much together. Read it to check everything is clear before Monday.</p>
+    <nav class="toc" aria-label="Sections"><a href="#story">The story</a><a href="#mission">Your mission</a><a href="#groups">The four groups</a><a href="#write">How to write</a><a href="#week">The week</a><a href="#deliver">What we deliver</a><a href="#grading">Grading</a></nav>
+  </div>
+</header>
+
+<main class="in">
+  <section id="story">
+    <p class="k">The story</p>
+    <h2>Russell Reynolds, October 2016</h2>
+    <p>Use what happened at Russell Reynolds (the practical case in the syllabus) as your starting point. In October 2016, Clarke Murphy, CEO of the executive search firm Russell Reynolds, sat at a bar in Grand Central Station and watched one of his top-performing Managing Directors swear at him and storm out. The reason was a proposed change to how bonuses were paid.</p>
+    <p class="quote">Murphy had spent four years giving speeches about collaboration and had concluded that "speeches don't change behavior; measurement does."</p>
+    <p>So he decided to change the pay system. The question was whether his firm would survive the change.</p>
+  </section>
+
+  <section id="mission">
+    <p class="k">Your mission</p>
+    <h2>The cohort's playbook</h2>
+    <p>Together, as the <b>EMBA 2025 S1 cohort</b>, you will write <b>Paying for What Matters: The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era</b>: a practical playbook, built from your experience in very different companies, that any leader could use tomorrow when designing or changing how people are paid. This is your cohort's legacy.</p>
+    <p>This is not a case write-up. It is a guide for the real world, written by executives who have lived these problems.</p>
+    <p><b>Required reading:</b> the Russell Reynolds case (A). The other articles in the folder are optional.</p>
+  </section>
+
+  <section id="groups">
+    <p class="k">Your role · each group has two jobs</p>
+    <h2>The four groups</h2>
+    <p>Each group writes one chapter of the guide and has a role in producing the final 5-minute video.</p>
+    <div class="groups">
+      <div class="grp">
+        <span class="tag">Group 1</span><h3>The Architects</h3>
+        <p><b>Chapter: What should we reward?</b> Individual or team results? Outcomes, or the behaviours used to reach them? How do you avoid a culture where only the person who brings in the client gets the credit ("Who got the call")? And as AI takes on more of the work, what should we reward: the output, or the human judgement behind it?</p>
+        <p><b>Production role: Guide Editors.</b> On Thursday afternoon you assemble the final guide: the four chapters plus the Golden Rules, as one clean document.</p>
+      </div>
+      <div class="grp">
+        <span class="tag">Group 2</span><h3>The Challengers</h3>
+        <p><b>Chapter: Stars and fairness.</b> How do you keep your top performers without creating lone wolves? Who wins and who loses when pay changes, and how do you handle the losers? When AI multiplies what some people can achieve, how do you keep pay fair between those who use it well and those who don't?</p>
+        <p><b>Production role: Consensus Keepers.</b> On Wednesday afternoon you open and run the <b>Pay Council</b>, where the four groups agree the Golden Rules and the title of the guide. Your job is to make sure the whole class reaches a real consensus by Thursday at 12:00, not just a list. Once the rules are agreed, you also prepare the video's verdict (which rule is the most relevant and which the least, and why) and hand it to Group 4 by Thursday evening.</p>
+      </div>
+      <div class="grp">
+        <span class="tag">Group 3</span><h3>The Storytellers</h3>
+        <p><b>Chapter: Formula or judgement? Secret or transparent?</b> How much discretion should leaders keep over bonuses? What should people know about how pay is decided, and about what others earn? Could AI make pay decisions more objective and transparent, and where should a human always have the final say?</p>
+        <p><b>Production role: LinkedIn Team.</b> You create the infographic and the short article that present the guide to the world.</p>
+      </div>
+      <div class="grp us">
+        <span class="us-tag">Us</span><span class="tag">Group 4</span><h3>The Change Makers</h3>
+        <p><b>Chapter: Making a pay change stick.</b> How do you communicate it, handle the difficult conversations, prevent people from gaming the new system, and keep the best people on board? How can AI help you explain the change and spot people gaming the system, and what should never be left to it?</p>
+        <p><b>Production role: Video Producers.</b> You script, record and edit the class video. You stay behind the camera, and the presenters come from Groups 1, 2 and 3.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="write">
+    <p class="k">How to write your chapter</p>
+    <h2>Pragmatic, and diverse</h2>
+    <p>Keep it pragmatic: build it on what you learn from the case and on your own experience. You all come from different companies and sectors, so let the chapter reflect that diversity. <b>One page with 4–5 rules.</b></p>
+  </section>
+
+  <section id="week">
+    <p class="k">The week</p>
+    <h2>Monday to Friday</h2>
+    <div class="week"><table>
+      <thead><tr><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead>
+      <tbody><tr>
+        <td><b>Kick-off.</b> Read the case. Each group names a coordinator and posts their name in the thread.</td>
+        <td><b>Write.</b> Each group drafts its chapter: 4–5 rules.</td>
+        <td><b>12:00</b> Each group posts its chapter in the forum.<br><br><b>pm</b> Pay Council opens (led by Group 2): one delegate per group.</td>
+        <td><b>12:00</b> The Golden Rules and the guide's title are agreed.<br><br><b>pm</b> Production: Group 1 the guide, Group 3 the LinkedIn assets, Group 4 the video.</td>
+        <td><b>23:59 CET</b> Final delivery in the forum.</td>
+      </tr></tbody>
+    </table></div>
+    <p>The professor is available throughout the week. In particular, on Wednesday morning he reviews the chapters and gives feedback, and on Thursday he follows the Pay Council to help make sure we reach real alignment. Every day he also shares a few small insights in the forum.</p>
+  </section>
+
+  <section id="deliver">
+    <p class="k">What we deliver on Friday</p>
+    <h2>The deliverables</h2>
+    <ol class="deliver">
+      <li><span><b>The Guide:</b> four short chapters plus the Golden Rules (Group 1).</span></li>
+      <li><span><b>A 5-minute video for the class</b>, with <b>3 presenters: one from Group 1, one from Group 2 and one from Group 3</b> (produced by Group 4):
+        <ul><li>The inspirational title of our guide and LinkedIn article (30 seconds)</li><li>Our Golden Rules (3 minutes)</li><li>Our verdict: of the Golden Rules, which one we see as the most relevant and which one the least, and why (1.5 minutes)</li></ul></span></li>
+      <li><span><b>A LinkedIn infographic</b> in portrait format, with the guide's title and the Golden Rules (Group 3).</span></li>
+      <li><span><b>A LinkedIn article of 300–400 words</b> to go with the infographic, presenting the main lesson, 3 of the rules and a question to readers (Group 3).</span></li>
+    </ol>
+    <p>Posting on LinkedIn is voluntary. If you do post, share only the guide and your learning, never confidential information about your companies.</p>
+    <p class="quote">In our next live session we will watch your video together and discuss one question: "Which of your Golden Rules would your CEO reject, and why?"</p>
+    <p>What matters is the quality of your thinking and how well you reach agreement as one class. Enjoy it, and if anything is unclear, post your question in the announcement thread.</p>
+  </section>
+
+  <section id="grading">
+    <p class="k">An important note on grading</p>
+    <div class="note"><p>The syllabus says that the Group Presentation accounts for 40% of the grade. It should say <b>30%</b>. The remaining <b>10%</b> comes from the two asynchronous sessions in the syllabus, Session 4 and Session 10.</p></div>
+    <p class="src">Transcribed from the course announcement on the learning platform, reformatted for this site. If anything differs, the original announcement is what counts.</p>
+  </section>
+</main>
+</body>
+</html>
