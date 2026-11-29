@@ -1,0 +1,324 @@
+<title>Board Meeting Teleprompter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Layout: one graphite stage; a fixed reading line; one phrase lit at a time on the lens side; a measuring ruler on the far edge shows progress. */
+:root{
+  --stage:#141417; --raise:#1D1D22; --text:#ECE7DF; --dim:#A39E96; --hair:#34343B;
+  --cu:#C2814F; --cu-hi:#DDA273; --ok:#9DBB9F; --warn:#E3A85C;
+  --display:"Newsreader",Georgia,"Times New Roman",serif; --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --size:56px; --line:28%;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--stage);color:var(--text);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cu-hi);outline-offset:2px}
+
+/* film grain, same as the video frames */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;
+  padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(var(--stage) 70%,transparent);transition:opacity .4s}
+.who{display:flex;flex-direction:column;gap:4px;min-width:0}
+.who span{font:500 10.5px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.who span i{font-style:normal;color:var(--cu)}
+.who b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1}
+.clock{margin-left:auto;display:flex;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}
+.clock .now{font-size:28px;font-weight:500}
+.clock .est{font-size:12px;color:var(--dim)}
+.chip{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor}
+.chip.ok{color:var(--ok)} .chip.bad{color:var(--warn)}
+
+.stage{position:fixed;inset:0;overflow:hidden;cursor:pointer;z-index:2;
+  padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
+.stage.mirror .rail{transform:scaleX(-1)}
+.rail{position:absolute;inset:0;display:flex;padding-inline:inherit}
+.rail.left{justify-content:flex-start} .rail.center{justify-content:center} .rail.right{justify-content:flex-end}
+.col{position:relative;width:min(calc(var(--size)*11),100%);height:100%}
+.mark{position:absolute;left:-16px;top:var(--line);width:2px;height:calc(var(--size)*1.25);transform:translateY(-50%);background:var(--cu)}
+.rail.right .mark{left:auto;right:-16px}
+.track{position:absolute;inset:0 0 auto 0;top:var(--line);transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+.ph{font-family:var(--display);font-size:var(--size);line-height:1.25;font-weight:400;letter-spacing:-.005em;opacity:0;transition:opacity .25s,color .25s;
+  height:calc(var(--size)*1.25);white-space:nowrap;transform:translateY(-50%)}
+.ph.near{opacity:.2} .ph.cur{opacity:1}
+.ph.lens{color:var(--cu-hi)}
+.ph.lens.cur{text-decoration:underline;text-decoration-color:var(--cu);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.ph.gap{height:calc(var(--size)*.6)}
+.ph.hold{font-family:var(--body);font-size:calc(var(--size)*.38);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.cue{position:absolute;top:calc(var(--line) - var(--size)*1.6);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cu-hi);opacity:0;transition:opacity .25s}
+.cue.on{opacity:1}
+
+/* measuring ruler = progress (the brand's signature) */
+.ruler{position:fixed;z-index:3;top:calc(90px + env(safe-area-inset-top,0px));bottom:calc(120px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));width:10px;
+  background:repeating-linear-gradient(to bottom,var(--hair) 0 1px,transparent 1px 14px);transition:top .4s,bottom .4s}
+.ruler i{position:absolute;right:0;width:14px;height:2px;background:var(--cu);top:0;transition:top .3s linear}
+.side-right .ruler{right:auto;left:max(14px,env(safe-area-inset-left,0px))}
+.side-right .ruler i{right:auto;left:0}
+.hide-ui .ruler{top:calc(24px + env(safe-area-inset-top,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+
+.mini{position:fixed;z-index:4;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:max(36px,env(safe-area-inset-right,0px));
+  font-variant-numeric:tabular-nums;font-size:20px;color:var(--dim);letter-spacing:.04em;opacity:0;transition:opacity .4s;pointer-events:none}
+.mini b{color:var(--text);font-weight:500}
+.mini.over b{color:var(--warn)}
+.side-right .mini{right:auto;left:max(36px,env(safe-area-inset-left,0px))}
+.hide-ui .mini{opacity:1}
+.count{position:fixed;inset:0;z-index:6;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-size:min(30vw,220px);color:var(--cu);pointer-events:none}
+.count[hidden]{display:none}
+
+.editor{position:fixed;inset:0;z-index:20;background:rgba(20,20,23,.95);display:flex;align-items:center;justify-content:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.editor[hidden]{display:none}
+.ed{width:min(760px,100%);display:flex;flex-direction:column;gap:12px;max-height:100%}
+.ed h2{margin:0;font-family:var(--display);font-weight:400;font-size:26px}
+.ed p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+.ed textarea{width:100%;min-height:46vh;resize:vertical;background:var(--raise);color:var(--text);border:1px solid var(--hair);padding:14px;font:16px/1.6 var(--body)}
+.ed .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ed .wc{margin-left:auto;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.edited{font:500 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--cu-hi);border:1px solid var(--cu);padding:3px 7px;margin-left:10px;vertical-align:4px}
+
+.bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  padding-block:12px calc(14px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(transparent,var(--stage) 30%);transition:opacity .4s}
+.hide-ui .bar,.hide-ui .top{opacity:0;pointer-events:none}
+.grp{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.btn{border:1px solid var(--hair);background:var(--raise);padding:8px 12px;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--cu);border-color:var(--cu);color:#141417;font-weight:600;min-width:92px}
+.btn:hover{border-color:var(--cu)}
+label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px}
+label output{color:var(--text);font-variant-numeric:tabular-nums;min-width:3ch;letter-spacing:0}
+input[type=range]{accent-color:var(--cu);width:110px}
+select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min-height:40px;max-width:100%}
+.help{flex-basis:100%;font-size:12px;color:var(--dim);line-height:1.55;margin:0}
+.help kbd{font-family:var(--body);border:1px solid var(--hair);padding:0 5px;color:var(--text)}
+@media (max-height:520px){.help{display:none}.bar{gap:6px 10px;padding-block:6px calc(8px + env(safe-area-inset-bottom,0px))}.btn,select{min-height:34px;padding:5px 9px}.top{padding-block:calc(6px + env(safe-area-inset-top,0px)) 6px}}
+@media (max-width:640px){input[type=range]{width:84px}.clock .now{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.track,.ph,.cue,.ruler i{transition:none}}
+</style>
+
+<div class="stage" id="stage" aria-live="polite">
+  <div class="rail left" id="rail">
+    <div class="col">
+      <div class="mark"></div>
+      <div class="cue" id="cue">To the lens →</div>
+      <div class="track" id="track"></div>
+    </div>
+  </div>
+</div>
+<div class="ruler" aria-hidden="true"><i id="rulerMark"></i></div>
+<div class="count" id="count" hidden></div>
+
+<div class="editor" id="editor" hidden role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <div class="ed">
+    <h2 id="edTitle">Paste your script</h2>
+    <p>Replace the placeholder with your final lines for this clip. Leave an empty line between paragraphs. Put <b>[LENS]</b> before a sentence you say straight to the CEO, or <b>[LENS to end]</b> to stay on the lens until the end.
+      Your text stays only while this tab is open. Reopen the page and the placeholder comes back.</p>
+    <textarea id="edText" aria-label="Script for this clip"></textarea>
+    <div class="row"><button class="btn primary" id="edApply">Use this text</button><button class="btn" id="edReset">Back to placeholder</button><button class="btn" id="edCancel">Cancel</button><span class="wc" id="edWc"></span></div>
+  </div>
+</div>
+<div class="mini" id="mini" aria-live="off"><b id="miniNow">0:00</b> / <span id="miniTot">0:00</span></div>
+
+<header class="top">
+  <div class="who"><span id="chap">Speaker A · Group 3</span><b><span id="name">Open the meeting</span><span class="edited" id="editedChip" hidden>your text</span></b></div>
+  <div class="clock"><span class="now" id="now">0:00</span><span class="est" id="est"></span><span class="chip" id="fit">in range</span></div>
+</header>
+
+<nav class="bar" aria-label="Teleprompter controls">
+  <div class="grp">
+    <select id="who" aria-label="Clip"></select>
+    <button class="btn primary" id="play">Start</button>
+    <button class="btn" id="back" aria-label="Previous phrase">←</button>
+    <button class="btn" id="fwd" aria-label="Next phrase">→</button>
+    <button class="btn" id="restart">Restart</button>
+  </div>
+  <div class="grp">
+    <label for="wpm">Pace <output id="wpmv">140</output></label><input type="range" id="wpm" min="100" max="180" step="5" value="140">
+    <label for="size">Size <output id="sizev">56</output></label><input type="range" id="size" min="32" max="96" step="2" value="56">
+    <label for="line">Height <output id="linev">28</output></label><input type="range" id="line" min="10" max="70" step="1" value="28">
+  </div>
+  <div class="grp">
+    <select id="side" aria-label="Text side"><option value="left">Text on left edge</option><option value="center">Text centred</option><option value="right">Text on right edge</option></select>
+    <button class="btn" id="mirror" aria-pressed="false">Mirror</button>
+    <button class="btn" id="full">Full screen</button>
+    <button class="btn" id="edit">Paste script</button>
+  </div>
+  <p class="help">Put this screen <b>right behind the phone</b>, at lens height, and pick the text side nearest the lens. Read the lit phrase. It changes in place, so your eyes stay still. <b>Copper</b> phrases go to the lens, to the CEO. When you see <b>Hold</b>, keep looking at the lens for 2 seconds.
+    <kbd>Space</kbd> start/pause · <kbd>←</kbd><kbd>→</kbd> phrase · <kbd>↑</kbd><kbd>↓</kbd> pace · <kbd>R</kbd> restart · <kbd>M</kbd> mirror · <kbd>F</kbd> full screen · tap the text to pause.</p>
+</nav>
+
+<script>
+/* ---- placeholder script: generic "bla" text sized to each clip's word budget ---- */
+function blas(n, seed) {
+  const out = []; let k = seed || 0;
+  for (let w = 0; w < n; w++) {
+    k++;
+    let word = (w === 0 || /[.]$/.test(out[out.length - 1] || '')) ? 'Bla' : 'bla';
+    if (w === n - 1) word += '.';
+    else if (k % 11 === 0) word += '.';
+    else if (k % 5 === 0) word += ',';
+    out.push(word);
+  }
+  return out.join(' ');
+}
+const P = (lead, n, seed) => (lead ? lead + ' ' : '') + (n ? blas(n, seed) : '');
+const CLIPS = [
+  { id: 'a-open',   spk: 'A', grp: 'Group 3 · The Storytellers', title: 'Open the meeting', file: 'A_open', target: 23,
+    paras: [P('Why pay matters now:', 13, 1), P('Who we are:', 13, 3), P('**[LENS]** We ask the board to approve', 6, 4) + ' [the guide title].'] },
+  ...[1, 2, 3, 4, 5].map((n) => ({ id: 'b-res' + n, spk: 'B', grp: 'Group 1 · The Architects', title: 'Resolution ' + n, file: 'B_res' + n, target: 28,
+    paras: [`Resolution ${['one','two','three','four','five'][n - 1]}: [rule headline].`, P('Why it matters:', 27, n), P('**[LENS]** On Monday morning, a leader', 23, n + 2)] })),
+  { id: 'c-intro', spk: 'C', grp: 'Group 2 · The Challengers', title: 'The vote', file: 'C_intro', target: 10,
+    paras: ['The board voted. Five resolutions passed.', P('**[LENS]** But they are not equal.', 9, 2)] },
+  { id: 'c-most', spk: 'C', grp: 'Group 2 · The Challengers', title: 'Most relevant', file: 'C_most', target: 30,
+    paras: ['The most relevant: Resolution [N], [headline].', P('Why:', 36, 5), P('**[LENS]** Without it,', 22, 7)] },
+  { id: 'c-least', spk: 'C', grp: 'Group 2 · The Challengers', title: 'Least urgent', file: 'C_least', target: 30,
+    paras: ['The least urgent: Resolution [N], [headline].', P('Why it can wait:', 36, 6), P('**[LENS]** It still matters when', 20, 8)] },
+];
+
+const $ = (id) => document.getElementById(id);
+const sess = { get(k) { try { return sessionStorage.getItem('mtp-edit-' + k); } catch { return null; } },
+               set(k, v) { try { v === null ? sessionStorage.removeItem('mtp-edit-' + k) : sessionStorage.setItem('mtp-edit-' + k, v); } catch {} } };
+const store = { get(k, d) { try { const v = localStorage.getItem('mtp-' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                set(k, v) { try { localStorage.setItem('mtp-' + k, JSON.stringify(v)); } catch {} } };
+const toPlain = (paras) => paras.join('\n\n').replace(/\*\*\[LENS, from here to the end\]\*\*/g, '[LENS to end]').replace(/\*\*\[LENS\]\*\*/g, '[LENS]');
+const fromPlain = (txt) => txt.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  .map((p) => p.replace(/\[LENS to end\]/gi, '**[LENS, from here to the end]**').replace(/\[LENS\]/gi, '**[LENS]**'));
+const wordCount = (t) => t.replace(/\[LENS( to end)?\]/gi, ' ').split(/\s+/).filter(Boolean).length;
+
+/* ---- phrases: about 22 characters, broken at punctuation, never ending on a small word ---- */
+const SMALL = new Set('a an the to of in on at for with and or but if as by from into than that this these those its it is are was be been has have will would can our their her his she he we you they your my not no so'.split(' '));
+function phrasesOf(paras) {
+  const out = []; let lensRest = false;
+  paras.forEach((p) => {
+    let lensSentence = false, startLens = false, cur = [];
+    const toks = p.replace(/\*\*\[LENS, from here to the end\]\*\*/g, ' ⟦LENSALL⟧ ').replace(/\*\*\[LENS\]\*\*/g, ' ⟦LENS⟧ ').split(/\s+/).filter(Boolean);
+    const isEnd = (w) => /[.!?…]["”’)\]]*$/.test(w), isSoft = (w) => /[,;:]["”’)\]]*$/.test(w);
+    const flush = (endSent) => { if (!cur.length) return;
+      out.push({ text: cur.join(' '), words: cur.length, endSent, endPara: false, lens: lensSentence || lensRest, lensStart: startLens });
+      cur = []; startLens = false; };
+    toks.forEach((w, i) => {
+      if (w === '⟦LENS⟧') { flush(false); lensSentence = true; startLens = true; return; }
+      if (w === '⟦LENSALL⟧') { flush(false); lensRest = true; startLens = true; return; }
+      cur.push(w);
+      if (isEnd(w)) { flush(true); if (!lensRest) lensSentence = lensSentence && false; return; }
+      const rest = toks.slice(i + 1); const toEnd = rest.findIndex(isEnd) + 1;
+      const chars = cur.join(' ').length, bare = w.toLowerCase().replace(/[^a-z&]/g, '');
+      if (toEnd > 0 && toEnd <= 1 && chars + rest[0].length < 34) return;
+      if (isSoft(w) && cur.length >= 2) return flush(false);
+      if (chars >= 22 && cur.length >= 2 && !SMALL.has(bare)) flush(false);
+      else if (chars >= 34) flush(false);
+    });
+    flush(true);
+    if (out.length) out[out.length - 1].endPara = true;
+  });
+  const weights = out.map((x) => x.words + (x.endSent ? 0.7 : 0.15) + (x.endPara ? 0.9 : 0));
+  const sumW = weights.reduce((a, b) => a + b, 0), words = out.reduce((a, x) => a + x.words, 0);
+  out.forEach((x, n) => { x.share = weights[n] / sumW; }); out.words = words;
+  return out;
+}
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/* ---- state ---- */
+let who = CLIPS.findIndex((c) => c.id === (location.hash || '').slice(1)); if (who < 0) who = Math.min(store.get('who', 0), CLIPS.length - 1);
+let ph = [], i = 0, playing = false, timer = null, t0 = 0, elapsed = 0, wake = null;
+const S = { wpm: store.get('wpm', 140), size: store.get('size', 56), line: store.get('line', 28), side: store.get('side', 'left'), mirror: store.get('mirror', false) };
+
+let lastSpk = '';
+CLIPS.forEach((c, k) => {
+  if (c.spk !== lastSpk) { const g = document.createElement('optgroup'); g.label = `Speaker ${c.spk} · ${c.grp}`; $('who').append(g); lastSpk = c.spk; }
+  const o = document.createElement('option'); o.value = k; o.textContent = `${c.file} · ${c.title}`; $('who').lastElementChild.append(o);
+});
+
+function load(k) {
+  who = k; store.set('who', k); $('who').value = k;
+  const c = CLIPS[k];
+  $('name').textContent = c.title; $('chap').innerHTML = `Speaker ${c.spk} <i>·</i> ${c.grp} <i>·</i> ${c.file}`;
+  if (location.hash.slice(1) !== c.id) history.replaceState(null, '', '#' + c.id);
+  const ed = sess.get(c.id); $('editedChip').hidden = !ed;
+  ph = phrasesOf(ed ? fromPlain(ed) : c.paras);
+  const tr = $('track'); tr.innerHTML = '';
+  ph.forEach((x, n) => { const d = document.createElement('div'); d.className = 'ph' + (x.lens ? ' lens' : ''); d.textContent = x.text; tr.append(d);
+    if (x.endPara && n < ph.length - 1) { const g = document.createElement('div'); g.className = 'ph gap'; tr.append(g); } });
+  const g = document.createElement('div'); g.className = 'ph gap'; tr.append(g);
+  const h = document.createElement('div'); h.className = 'ph hold'; h.textContent = 'Hold · look at the lens · 2 s'; tr.append(h);
+  stop(); i = 0; elapsed = 0; render(); estimate();
+}
+const total = () => ph.words * 60 / S.wpm;
+function estimate() {
+  const tot = total(), tgt = CLIPS[who].target;
+  $('est').textContent = `of about ${fmt(tot)} · target ${fmt(tgt)} at ${S.wpm} wpm`; $('miniTot').textContent = fmt(tgt);
+  const ok = tot >= tgt * 0.8 && tot <= tgt + 1;
+  $('fit').className = 'chip ' + (ok ? 'ok' : 'bad');
+  $('fit').textContent = ok ? 'fits the time box' : (tot > tgt ? 'too long: cut words' : 'short: fine, or slow down');
+}
+function els() { return [...$('track').querySelectorAll('.ph:not(.gap)')]; }
+function render() {
+  const list = els(); const last = list.length - 1;
+  list.forEach((el, n) => { el.classList.toggle('cur', n === i); el.classList.toggle('near', n === i - 1 || n === i + 1); });
+  const el = list[i]; if (el) $('track').style.transform = `translateY(${-el.offsetTop}px)`;
+  const nx = ph[i + 1]; $('cue').classList.toggle('on', !!(nx && nx.lensStart && !(ph[i] && ph[i].lens)));
+  $('now').textContent = fmt(elapsed); $('miniNow').textContent = fmt(elapsed);
+  $('rulerMark').style.top = `calc(${last > 0 ? (i / last) * 100 : 0}% - 1px)`;
+}
+function tick() {
+  if (!playing) return;
+  if (i >= ph.length) { timer = setTimeout(() => { stop(); }, 2000); return; }
+  const d = ph[i].share * total() * 1000;
+  timer = setTimeout(() => { i++; render(); tick(); }, d);
+}
+function clock() { if (!playing) return; elapsed = (performance.now() - t0) / 1000; $('now').textContent = fmt(elapsed); $('miniNow').textContent = fmt(elapsed);
+  $('mini').classList.toggle('over', elapsed > CLIPS[who].target + 1); requestAnimationFrame(clock); }
+async function play() {
+  if (playing) return stop();
+  if (i >= ph.length) { i = 0; elapsed = 0; render(); }
+  if (i === 0 && elapsed === 0) { for (const n of [3, 2, 1]) { $('count').hidden = false; $('count').textContent = n; await new Promise((r) => setTimeout(r, 700)); } $('count').hidden = true; }
+  playing = true; $('play').textContent = 'Pause'; document.body.classList.add('hide-ui'); t0 = performance.now() - elapsed * 1000; clock(); tick();
+  try { wake = await navigator.wakeLock?.request('screen'); } catch {}
+}
+function stop() { playing = false; clearTimeout(timer); $('play').textContent = i === 0 && elapsed === 0 ? 'Start' : (i >= ph.length ? 'Again' : 'Resume'); document.body.classList.remove('hide-ui'); try { wake?.release(); } catch {} wake = null; }
+function step(d) { i = Math.max(0, Math.min(ph.length, i + d)); render(); if (playing) { clearTimeout(timer); tick(); } }
+function restart() { stop(); i = 0; elapsed = 0; render(); $('play').textContent = 'Start'; }
+
+function apply() {
+  const r = document.documentElement.style; r.setProperty('--size', S.size + 'px'); r.setProperty('--line', S.line + '%');
+  $('wpm').value = S.wpm; $('wpmv').textContent = S.wpm; $('size').value = S.size; $('sizev').textContent = S.size; $('line').value = S.line; $('linev').textContent = S.line;
+  $('rail').className = 'rail ' + S.side; $('side').value = S.side; document.body.classList.toggle('side-right', S.side === 'right');
+  $('stage').classList.toggle('mirror', S.mirror); $('mirror').setAttribute('aria-pressed', S.mirror);
+  Object.entries(S).forEach(([k, v]) => store.set(k, v)); estimate(); requestAnimationFrame(render);
+}
+function updWc() { const n = wordCount($('edText').value); const tgt = Math.round(CLIPS[who].target * S.wpm / 60); $('edWc').textContent = `${n} words · budget about ${tgt}`; $('edWc').style.color = n > tgt + 2 ? 'var(--warn)' : ''; }
+function openEditor() { stop(); const c = CLIPS[who]; const ed = sess.get(c.id); $('edText').value = ed ?? toPlain(c.paras); $('editor').hidden = false; updWc(); $('edText').focus(); }
+$('edText').oninput = updWc;
+$('edit').onclick = openEditor;
+$('edCancel').onclick = () => { $('editor').hidden = true; };
+$('edApply').onclick = () => { const c = CLIPS[who]; const v = $('edText').value.trim(); sess.set(c.id, v && v !== toPlain(c.paras) ? v : null); $('editor').hidden = true; load(who); };
+$('edReset').onclick = () => { sess.set(CLIPS[who].id, null); $('editor').hidden = true; load(who); };
+$('who').onchange = (e) => load(+e.target.value);
+$('play').onclick = play; $('back').onclick = () => step(-1); $('fwd').onclick = () => step(1); $('restart').onclick = restart;
+$('wpm').oninput = (e) => { S.wpm = +e.target.value; apply(); };
+$('size').oninput = (e) => { S.size = +e.target.value; apply(); };
+$('line').oninput = (e) => { S.line = +e.target.value; apply(); };
+$('side').onchange = (e) => { S.side = e.target.value; apply(); };
+$('mirror').onclick = () => { S.mirror = !S.mirror; apply(); };
+$('full').onclick = () => { try { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch?.(() => {}); } catch {} };
+$('stage').onclick = () => (playing ? stop() : play());
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('select,input,textarea') || !$('editor').hidden) { if (e.key === 'Escape') $('editor').hidden = true; return; }
+  const k = e.key;
+  if (k === ' ') { e.preventDefault(); play(); }
+  else if (k === 'ArrowRight') step(1); else if (k === 'ArrowLeft') step(-1);
+  else if (k === 'ArrowUp') { e.preventDefault(); S.wpm = Math.min(180, S.wpm + 5); apply(); }
+  else if (k === 'ArrowDown') { e.preventDefault(); S.wpm = Math.max(100, S.wpm - 5); apply(); }
+  else if (k === 'r' || k === 'R') restart(); else if (k === 'm' || k === 'M') { S.mirror = !S.mirror; apply(); }
+  else if (k === 'f' || k === 'F') $('full').click();
+});
+addEventListener('hashchange', () => { const k = CLIPS.findIndex((c) => c.id === location.hash.slice(1)); if (k >= 0 && k !== who) load(k); });
+addEventListener('resize', () => requestAnimationFrame(render));
+load(who); apply();
+document.fonts?.ready.then(() => render());
+</script>
