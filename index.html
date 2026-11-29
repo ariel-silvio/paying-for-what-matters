@@ -1,0 +1,99 @@
+<title>Paying for What Matters Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single column "board pack contents" page. A measuring ruler runs down the list, one entry per tick, with the copper mark on the starting point. */
+:root{
+  --bg:#F4F1EB; --fg:#17171A; --muted:#625E58; --line:#D9D3C8; --panel:#FBFAF7; --cu:#9A5B2E; --ground:#141417; --bone:#ECE7DF; --ash:#A39E96; --cu-v:#C2814F;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121215;--fg:#ECE7DF;--muted:#A39E96;--line:#2C2C33;--panel:#1A1A1F;--cu:#D39563;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121215;--fg:#ECE7DF;--muted:#A39E96;--line:#2C2C33;--panel:#1A1A1F;--cu:#D39563;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.55}
+.hero{background:var(--ground);color:var(--bone);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.2rem);padding-bottom:2.6rem}
+.in{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lbl{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ash);margin:0 0 14px}
+.lbl i{font-style:normal;color:var(--cu-v)}
+h1{font:400 clamp(2.2rem,6vw,3.6rem)/1.02 var(--serif);margin:0 0 14px;letter-spacing:-.012em;text-wrap:balance}
+h1 em{color:var(--cu-v)}
+.hero p.lede{margin:0;color:var(--ash);max-width:60ch}
+.hair{width:64px;height:1.5px;background:var(--cu-v);margin:22px 0}
+main{padding-block:2.6rem 4rem}
+h2{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:2.4rem 0 .6rem}
+h2:first-child{margin-top:0}
+ol.items{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+ol.items::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.item::before{content:"";position:absolute;left:-24px;top:28px;width:12px;height:1px;background:var(--line)}
+.item.start::before{background:var(--cu);height:2px;width:16px}
+.item h3{font:400 1.35rem/1.2 var(--serif);margin:0}
+.item h3 a{color:inherit;text-decoration:none}
+.item h3 a:hover,.item h3 a:focus-visible{text-decoration:underline;text-decoration-color:var(--cu);text-underline-offset:.2em}
+.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.95rem;max-width:66ch}
+.who{font:500 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cu);white-space:nowrap}
+.go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem}
+.go a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--cu);padding-bottom:1px}
+.go a:hover,.go a:focus-visible{color:var(--cu)}
+.go span{color:var(--muted)}
+.note{margin-top:2.6rem;padding:16px 18px;background:var(--panel);border-left:2px solid var(--cu);font-size:.92rem;color:var(--muted)}
+.note b{color:var(--fg)}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+@media (max-width:520px){.item{grid-template-columns:1fr}.who{order:-1}}
+</style>
+
+<header class="hero">
+  <div class="in">
+    <p class="lbl">EMBA 2025 S1 <i>·</i> Class video and LinkedIn <i>·</i> Group 4, The Change Makers</p>
+    <h1>Paying for <em>What Matters</em></h1>
+    <p class="lede">Everything for the class video and the LinkedIn post in one place. Start with the Presenter Guide if you're presenting. Start with the brand sheet if you're making visuals.</p>
+    <div class="hair"></div>
+  </div>
+</header>
+
+<main class="in">
+  <h2>For presenters · Groups 1, 2 and 3</h2>
+  <ol class="items">
+    <li class="item start">
+      <h3><a href="Presenter_Guide.pdf">Presenter Guide</a></h3><span class="who">Read first · PDF</span>
+      <p>The board-meeting idea, the rules for all speakers, your part with its time box and word budget, and how to record on iPhone and Android. Six pages, about ten minutes.</p>
+      <div class="go"><a href="Presenter_Guide.pdf">Open the PDF</a><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/claude/stoic-cori-mxin7g/video/presenter-guide/Presenter_Guide.pdf">On GitHub</a></div>
+    </li>
+    <li class="item">
+      <h3><a href="https://claude.ai/artifact/5ahJnEeZVVzQo3Cpp67FM8">Teleprompter</a></h3><span class="who">When you record</span>
+      <p>One clip at a time, with a time-box check. Paste your final lines, put the screen right behind your phone, and read the lit phrase. Copper lines go to the lens.</p>
+      <div class="go"><a href="https://claude.ai/artifact/5ahJnEeZVVzQo3Cpp67FM8">Open the teleprompter</a></div>
+    </li>
+    <li class="item">
+      <h3><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/claude/stoic-cori-mxin7g/video/SPEAKER_BRIEFS.md">Speaker briefs</a></h3><span class="who">Presenters · Scripter</span>
+      <p>Speakers A, B and C in detail: what each one does, what each one must not do, and the slots the script fills.</p>
+      <div class="go"><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/claude/stoic-cori-mxin7g/video/SPEAKER_BRIEFS.md">Read on GitHub</a></div>
+    </li>
+  </ol>
+
+  <h2>For visuals · Video and LinkedIn</h2>
+  <ol class="items">
+    <li class="item">
+      <h3><a href="https://claude.ai/artifact/1PQVCF7EVV65VrFn5xQcNi">Brand sheet "Measured"</a></h3><span class="who">Group 3 · Group 4</span>
+      <p>Six video frames from the cold open to the empty chair, the palette and fonts, the rules that keep it consistent, and the LinkedIn post and infographic sketch.</p>
+      <div class="go"><a href="https://claude.ai/artifact/1PQVCF7EVV65VrFn5xQcNi">Open the brand sheet</a><a href="https://claude.ai/artifact/1PQVCF7EVV65VrFn5xQcNi#linkedin">Jump to the LinkedIn sketch</a></div>
+    </li>
+  </ol>
+
+  <h2>For the production team · Group 4</h2>
+  <ol class="items">
+    <li class="item">
+      <h3><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/claude/stoic-cori-mxin7g/video/PRODUCTION_KIT.md">Production kit</a></h3><span class="who">Group 4</span>
+      <p>The brief, the 5-minute timeline, the brand tokens, the recording rules and the edit workflow from raw clips to the final video.</p>
+      <div class="go"><a href="https://github.com/ariel-silvio/paying-for-what-matters/blob/claude/stoic-cori-mxin7g/video/PRODUCTION_KIT.md">Read on GitHub</a></div>
+    </li>
+    <li class="item">
+      <h3><a href="https://github.com/ariel-silvio/paying-for-what-matters/tree/claude/stoic-cori-mxin7g">GitHub repository</a></h3><span class="who">Everyone</span>
+      <p>All the files above, plus the sources for the guide and the teleprompter.</p>
+      <div class="go"><a href="https://github.com/ariel-silvio/paying-for-what-matters/tree/claude/stoic-cori-mxin7g">Open the repository</a></div>
+    </li>
+  </ol>
+
+  <p class="note"><b>All rule texts and vote counts are placeholders</b> until the Pay Council agrees them. The schedule is still being worked out and isn't in these materials. Keep company names, pay figures and anything confidential out of every file.</p>
+</main>

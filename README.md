@@ -2,6 +2,8 @@
 
 The EMBA 2025 S1 cohort's compensation playbook for the AI era. This repository holds the production material for the class video and LinkedIn assets.
 
+**Start here:** [`index.html`](index.html) links everything below.
+
 | File | What it is |
 |---|---|
 | [`brand/index.html`](brand/index.html) | Brand sheet "Measured": six video frames, design rules, and the LinkedIn post sketch. Download it and open it in a browser. |
