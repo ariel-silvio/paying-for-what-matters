@@ -1,0 +1,197 @@
+{
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.6,
+   "vo": 1.05,
+   "dur": 4.8,
+   "end": 6.6,
+   "caps": [
+    [
+     1.05,
+     2.83,
+     "Presenting in our class video?"
+    ],
+    [
+     2.83,
+     5.85,
+     "Here is the Presenter Guide, in just over a minute."
+    ]
+   ]
+  },
+  {
+   "id": "idea",
+   "start": 6.6,
+   "vo": 7.05,
+   "dur": 7.18,
+   "end": 14.98,
+   "caps": [
+    [
+     7.05,
+     8.73,
+     "The video is a board meeting."
+    ],
+    [
+     8.73,
+     10.0,
+     "The camera is the CEO."
+    ],
+    [
+     10.0,
+     14.23,
+     "Look into the lens, and speak to the person who signs off the pay system."
+    ]
+   ]
+  },
+  {
+   "id": "time",
+   "start": 14.98,
+   "vo": 15.43,
+   "dur": 11.76,
+   "end": 27.94,
+   "caps": [
+    [
+     15.43,
+     17.03,
+     "Your time box is fixed."
+    ],
+    [
+     17.03,
+     19.26,
+     "Speaker A, twenty-three seconds."
+    ],
+    [
+     19.26,
+     22.53,
+     "Speaker B, twenty-eight seconds per resolution."
+    ],
+    [
+     22.53,
+     24.82,
+     "Speaker C, about seventy seconds."
+    ],
+    [
+     24.82,
+     27.19,
+     "Say the script exactly as written."
+    ]
+   ]
+  },
+  {
+   "id": "setup",
+   "start": 27.94,
+   "vo": 28.39,
+   "dur": 8.82,
+   "end": 37.96,
+   "caps": [
+    [
+     28.39,
+     32.42,
+     "Phone horizontal, at eye level, about one metre away."
+    ],
+    [
+     32.42,
+     34.24,
+     "A plain wall behind you."
+    ],
+    [
+     34.24,
+     37.21,
+     "A window in front of you, never behind."
+    ]
+   ]
+  },
+  {
+   "id": "sound",
+   "start": 37.96,
+   "vo": 38.41,
+   "dur": 8.2,
+   "end": 47.36,
+   "caps": [
+    [
+     38.41,
+     40.99,
+     "Quiet room, fan off, door closed."
+    ],
+    [
+     40.99,
+     44.11,
+     "Use a wired mic, or the phone's own mic."
+    ],
+    [
+     44.11,
+     46.61,
+     "No AirPods or Bluetooth earbuds."
+    ]
+   ]
+  },
+  {
+   "id": "settings",
+   "start": 47.36,
+   "vo": 47.81,
+   "dur": 7.08,
+   "end": 55.64,
+   "caps": [
+    [
+     47.81,
+     52.71,
+     "Set the camera to ten-eighty p, at thirty frames per second, with HDR off."
+    ],
+    [
+     52.71,
+     54.89,
+     "Then lock the focus on your face."
+    ]
+   ]
+  },
+  {
+   "id": "takes",
+   "start": 55.64,
+   "vo": 56.09,
+   "dur": 7.04,
+   "end": 63.88,
+   "caps": [
+    [
+     56.09,
+     59.01,
+     "Leave two seconds of silence before and after."
+    ],
+    [
+     59.01,
+     60.91,
+     "Record two takes of each clip."
+    ],
+    [
+     60.91,
+     63.13,
+     "And remember to blink, and breathe."
+    ]
+   ]
+  },
+  {
+   "id": "send",
+   "start": 63.88,
+   "vo": 64.33,
+   "dur": 6.77,
+   "end": 71.85,
+   "caps": [
+    [
+     64.33,
+     66.94,
+     "Upload the original file to the Group 4 folder."
+    ],
+    [
+     66.94,
+     68.21,
+     "Never through WhatsApp."
+    ],
+    [
+     68.21,
+     71.1,
+     "The full guide and the teleprompter are on our site."
+    ]
+   ]
+  }
+ ],
+ "total": 76.45
+}

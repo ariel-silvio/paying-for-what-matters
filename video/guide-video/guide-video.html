@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter Guide in 76 Seconds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* 1920x1080 stage. Scene timing comes from timeline.json (built from the real voice-over lengths). render(t) is a pure function of time so frames can be captured one by one. */
+:root{--g:#141417;--raise:#1D1D22;--bone:#ECE7DF;--ash:#A39E96;--cu:#C2814F;--steel:#7E828C;--hair:#34343B;
+  --serif:"Newsreader",Georgia,serif;--sans:"Archivo",Helvetica,Arial,sans-serif}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--g);color:var(--bone);font-family:var(--sans);transform-origin:top left}
+#stage *{margin:0}
+.scene{position:absolute;inset:0;opacity:0}
+.a{position:absolute}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;z-index:50;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(120% 90% at 35% 45%,transparent 55%,rgba(0,0,0,.5))}
+.lbl{font:500 24px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ash)}
+.lbl .c{color:var(--cu)}
+.disp{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1.05}
+.disp em{font-style:italic;color:var(--cu)}
+.body{font-size:36px;line-height:1.42;color:var(--ash)}
+.hair{height:2px;background:var(--cu);transform-origin:left center}
+.ruler{position:absolute;left:58px;top:120px;bottom:120px;width:20px;z-index:3;background:repeating-linear-gradient(to bottom,var(--hair) 0 2px,transparent 2px 26px)}
+.ruler i{position:absolute;left:0;width:30px;height:3px;background:var(--cu)}
+.ico{fill:none;stroke:var(--cu);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:70px}
+.big{font:400 128px/1 var(--serif);letter-spacing:-.02em}
+.big em{font-style:italic;color:var(--cu)}
+.row{display:flex;align-items:center;gap:34px;font:400 64px/1.1 var(--serif)}
+.row svg{width:64px;height:64px;flex:none}
+.row.no{color:var(--ash)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.tile{border-top:2px solid var(--cu);padding-top:26px}
+.tile b{display:block;font:400 92px/1 var(--serif);font-weight:400}
+.tile span{display:block;margin-top:16px}
+.cap{position:absolute;left:154px;right:154px;bottom:64px;z-index:40;text-align:center;font:500 36px/1.35 var(--sans);color:var(--bone);text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+.ai{position:absolute;right:56px;top:48px;z-index:60;font:500 16px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#6b6862}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M7 18h-.5A4.5 4.5 0 0 1 6 9.05 6 6 0 0 1 17.65 8 4.5 4.5 0 0 1 17.5 18H17"/><path d="M12 12v8M9 15l3-3 3 3"/></symbol>
+  </defs></svg>
+
+  <div class="ruler" id="ruler"><i id="rmark"></i></div>
+
+  <!-- hook -->
+  <div class="scene" data-id="hook">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:300px">Presenter Guide <span class="c">·</span> in 75 seconds</p>
+    <p class="a disp" data-in="0.4" style="left:154px;top:380px;font-size:150px">Presenting?<br><em>Watch this.</em></p>
+    <div class="a hair" data-in="1.3" data-a="draw" style="left:154px;top:720px;width:300px"></div>
+  </div>
+
+  <!-- idea -->
+  <div class="scene" data-id="idea">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:200px">01 <span class="c">·</span> The idea</p>
+    <p class="a disp" data-in="0.3" style="left:154px;top:290px;font-size:140px">The camera is<br><em>the CEO</em>.</p>
+    <div class="a hair" data-in="2.2" data-a="draw" style="left:154px;top:620px;width:420px"></div>
+    <p class="a body" data-in="2.6" style="left:154px;top:660px;width:1100px">A board meeting. Look into the lens and speak to the person who signs off the pay system.</p>
+  </div>
+
+  <!-- time -->
+  <div class="scene" data-id="time">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:200px">02 <span class="c">·</span> Your time box</p>
+    <div class="a cols" style="left:154px;right:154px;top:320px">
+      <div data-in="1.2" class="fx"><p class="big">23 s</p><p class="lbl" style="margin-top:28px">Speaker A <span class="c">·</span> opens</p></div>
+      <div data-in="3.2" class="fx"><p class="big">5 × 28 s</p><p class="lbl" style="margin-top:28px">Speaker B <span class="c">·</span> resolutions</p></div>
+      <div data-in="6.2" class="fx"><p class="big">≈70 s</p><p class="lbl" style="margin-top:28px">Speaker C <span class="c">·</span> verdict</p></div>
+    </div>
+    <p class="a disp" data-in="8.6" style="left:154px;top:640px;font-size:76px">Exact words. <em>Fixed time.</em></p>
+  </div>
+
+  <!-- setup -->
+  <div class="scene" data-id="setup">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:170px">03 <span class="c">·</span> Setup</p>
+    <svg class="a" data-in="0.3" viewBox="0 0 560 180" style="left:154px;top:250px;width:1612px;height:auto" aria-hidden="true">
+      <g font-family="Archivo, sans-serif">
+      <rect x="22" y="22" width="7" height="136" fill="#ECE7DF"/>
+      <text x="38" y="32" font-size="9" fill="#A39E96" letter-spacing="1.5">PLAIN WALL</text>
+      <circle cx="160" cy="90" r="22" fill="#ECE7DF"/>
+      <text x="146" y="132" font-size="9" fill="#ECE7DF" letter-spacing="1.5">YOU</text>
+      <line x1="188" y1="90" x2="318" y2="90" stroke="#C2814F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="212" y="80" font-size="9" fill="#C2814F">about 1 m · eye level</text>
+      <rect x="322" y="74" width="12" height="32" rx="2" fill="#ECE7DF"/>
+      <text x="306" y="124" font-size="9" fill="#ECE7DF" letter-spacing="1.5">PHONE</text>
+      <text x="296" y="137" font-size="8" fill="#A39E96">horizontal</text>
+      <rect x="508" y="22" width="9" height="136" fill="none" stroke="#C2814F"/>
+      <text x="446" y="32" font-size="9" fill="#C2814F" letter-spacing="1.5">WINDOW</text>
+      <text x="430" y="46" font-size="8" fill="#A39E96">in front of you</text>
+      <line x1="503" y1="90" x2="350" y2="90" stroke="#C2814F" stroke-width=".8" opacity=".5"/>
+      </g>
+    </svg>
+    <p class="a disp" data-in="5.0" style="left:154px;top:820px;font-size:64px">Window in front. <em>Never behind.</em></p>
+  </div>
+
+  <!-- sound -->
+  <div class="scene" data-id="sound">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:200px">04 <span class="c">·</span> Sound</p>
+    <p class="a body" data-in="0.4" style="left:154px;top:290px">Quiet room <span style="color:var(--cu)">·</span> fan off <span style="color:var(--cu)">·</span> door closed</p>
+    <div class="a row" data-in="2.6" style="left:154px;top:430px"><svg class="ico"><use href="#ok"/></svg>Wired mic, or the phone's own mic</div>
+    <div class="a row no" data-in="5.0" style="left:154px;top:570px"><svg class="ico" style="stroke:var(--steel)"><use href="#no"/></svg>No AirPods or Bluetooth earbuds</div>
+  </div>
+
+  <!-- settings -->
+  <div class="scene" data-id="settings">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:200px">05 <span class="c">·</span> Phone settings</p>
+    <div class="a tiles" style="left:154px;right:154px;top:340px">
+      <div class="tile fx" data-in="0.8"><b>1080p</b><span class="lbl">Resolution</span></div>
+      <div class="tile fx" data-in="2.0"><b>30 fps</b><span class="lbl">Frame rate</span></div>
+      <div class="tile fx" data-in="3.4"><b>HDR <em style="font-style:italic;color:var(--cu)">off</em></b><span class="lbl">Format</span></div>
+      <div class="tile fx" data-in="4.6"><b>Locked</b><span class="lbl">Focus on your face</span></div>
+    </div>
+  </div>
+
+  <!-- takes -->
+  <div class="scene" data-id="takes">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:200px">06 <span class="c">·</span> Recording</p>
+    <div class="a cols" style="left:154px;right:154px;top:300px;grid-template-columns:1fr 1fr 1fr">
+      <div data-in="0.6" class="fx"><p class="big" style="font-size:110px">2 s</p><p class="lbl" style="margin-top:24px">Silence before <span class="c">·</span> after</p></div>
+      <div data-in="2.6" class="fx"><p class="big" style="font-size:110px">2</p><p class="lbl" style="margin-top:24px">Takes per clip</p></div>
+    </div>
+    <p class="a disp" data-in="4.6" style="left:154px;top:600px;font-size:130px"><em>Blink</em> and breathe.</p>
+  </div>
+
+  <!-- send -->
+  <div class="scene" data-id="send">
+    <p class="a lbl" data-in="0.1" style="left:154px;top:200px">07 <span class="c">·</span> Send</p>
+    <div class="a row" data-in="0.4" style="left:154px;top:300px;font-size:84px"><svg class="ico" style="width:84px;height:84px"><use href="#up"/></svg>Original file → <em style="font-style:italic;color:var(--cu)">&nbsp;Group 4 folder</em></div>
+    <div class="a row no" data-in="2.8" style="left:154px;top:470px"><svg class="ico" style="stroke:var(--steel)"><use href="#no"/></svg>Never through WhatsApp</div>
+    <div class="a hair" data-in="4.2" data-a="draw" style="left:154px;top:640px;width:300px"></div>
+    <p class="a lbl" data-in="4.4" style="left:154px;top:680px;text-transform:none;letter-spacing:.04em;font-size:34px;color:var(--bone)">ariel-silvio.github.io/paying-for-what-matters</p>
+  </div>
+
+  <!-- end card -->
+  <div class="scene" data-id="end" style="background:radial-gradient(80% 70% at 50% 55%,#232227,#141417)">
+    <p class="a lbl" data-in="0.2" style="left:0;right:0;top:330px;text-align:center">EMBA 2025 S1 <span class="c">·</span> Class video</p>
+    <p class="a disp" data-in="0.4" style="left:0;right:0;top:400px;text-align:center;font-size:120px">Paying for <em>What Matters</em></p>
+    <p class="a lbl" data-in="1.0" style="left:0;right:0;top:600px;text-align:center;text-transform:none;letter-spacing:.04em;font-size:32px;color:var(--bone)">Full guide, teleprompter and upload folder: ariel-silvio.github.io/paying-for-what-matters</p>
+    <p class="a lbl" data-in="1.4" style="left:0;right:0;top:700px;text-align:center;font-size:18px">Narration: AI-generated voice (Gemini) <span class="c">·</span> Produced by Group 4, The Change Makers</p>
+  </div>
+
+  <p class="cap" id="cap"></p>
+  <div class="ai">AI voice</div>
+  <div class="vig"></div><div class="grain"></div>
+  <div class="a" id="black" style="inset:0;background:#000;z-index:70;opacity:1"></div>
+</div>
+
+<script>
+const TL = /*TIMELINE*/{"scenes": [{"id": "hook", "start": 0.6, "vo": 1.05, "dur": 4.8, "end": 6.6, "caps": [[1.05, 2.83, "Presenting in our class video?"], [2.83, 5.85, "Here is the Presenter Guide, in just over a minute."]]}, {"id": "idea", "start": 6.6, "vo": 7.05, "dur": 7.18, "end": 14.98, "caps": [[7.05, 8.73, "The video is a board meeting."], [8.73, 10.0, "The camera is the CEO."], [10.0, 14.23, "Look into the lens, and speak to the person who signs off the pay system."]]}, {"id": "time", "start": 14.98, "vo": 15.43, "dur": 11.76, "end": 27.94, "caps": [[15.43, 17.03, "Your time box is fixed."], [17.03, 19.26, "Speaker A, twenty-three seconds."], [19.26, 22.53, "Speaker B, twenty-eight seconds per resolution."], [22.53, 24.82, "Speaker C, about seventy seconds."], [24.82, 27.19, "Say the script exactly as written."]]}, {"id": "setup", "start": 27.94, "vo": 28.39, "dur": 8.82, "end": 37.96, "caps": [[28.39, 32.42, "Phone horizontal, at eye level, about one metre away."], [32.42, 34.24, "A plain wall behind you."], [34.24, 37.21, "A window in front of you, never behind."]]}, {"id": "sound", "start": 37.96, "vo": 38.41, "dur": 8.2, "end": 47.36, "caps": [[38.41, 40.99, "Quiet room, fan off, door closed."], [40.99, 44.11, "Use a wired mic, or the phone's own mic."], [44.11, 46.61, "No AirPods or Bluetooth earbuds."]]}, {"id": "settings", "start": 47.36, "vo": 47.81, "dur": 7.08, "end": 55.64, "caps": [[47.81, 52.71, "Set the camera to ten-eighty p, at thirty frames per second, with HDR off."], [52.71, 54.89, "Then lock the focus on your face."]]}, {"id": "takes", "start": 55.64, "vo": 56.09, "dur": 7.04, "end": 63.88, "caps": [[56.09, 59.01, "Leave two seconds of silence before and after."], [59.01, 60.91, "Record two takes of each clip."], [60.91, 63.13, "And remember to blink, and breathe."]]}, {"id": "send", "start": 63.88, "vo": 64.33, "dur": 6.77, "end": 71.85, "caps": [[64.33, 66.94, "Upload the original file to the Group 4 folder."], [66.94, 68.21, "Never through WhatsApp."], [68.21, 71.1, "The full guide and the teleprompter are on our site."]]}], "total": 76.45}/*END*/;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const ramp = (t, a, d) => ease((t - a) / d);
+const scenes = [...document.querySelectorAll('.scene')].map((el) => {
+  const id = el.dataset.id;
+  const s = TL.scenes.find((x) => x.id === id) || { start: TL.scenes.at(-1).end, end: TL.total, vo: TL.scenes.at(-1).end };
+  return { el, s, items: [...el.querySelectorAll('[data-in]')] };
+});
+function render(t) {
+  for (const { el, s, items } of scenes) {
+    const last = s.end >= TL.total - 0.01;
+    const vis = Math.min(ramp(t, s.start, 0.4), last ? 1 : 1 - ramp(t, s.end - 0.35, 0.35));
+    el.style.opacity = vis;
+    if (vis <= 0) continue;
+    for (const it of items) {
+      const v = ramp(t, s.start + +it.dataset.in, it.dataset.a === 'draw' ? 0.9 : 0.6);
+      if (it.dataset.a === 'draw') it.style.transform = `scaleX(${v})`;
+      else { it.style.opacity = v; it.style.transform = `translateY(${(1 - v) * 18}px)`; }
+    }
+  }
+  // captions
+  let cap = '';
+  for (const s of TL.scenes) for (const [a, b, x] of s.caps) if (t >= a && t < b + 0.15) cap = x;
+  $('cap').textContent = cap;
+  // ruler progress and visibility (hidden on the end card)
+  const lastEnd = TL.scenes.at(-1).end;
+  $('ruler').style.opacity = Math.min(ramp(t, 0.6, 0.6), 1 - ramp(t, lastEnd - 0.4, 0.4));
+  $('rmark').style.top = `${clamp(t / lastEnd) * 100}%`;
+  $('black').style.opacity = Math.max(1 - ramp(t, 0, 0.6), ramp(t, TL.total - 0.9, 0.8));
+}
+window.render = render;
+const q = new URLSearchParams(location.search);
+function fit() { if (q.has('capture')) return; const z = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${z})`; }
+addEventListener('resize', fit); fit();
+if (q.has('t')) render(+q.get('t'));
+else if (!q.has('capture')) { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % (TL.total + 1)); requestAnimationFrame(loop); })(); }
+else render(0);
+</script>
+</body>
+</html>

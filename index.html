@@ -64,6 +64,11 @@ ol.items::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:
 .reel figcaption .go{padding:0}
 .reel figcaption .go a{color:var(--bone)}
 @media (max-width:520px){.item p,.item .go{padding-left:0}}
+.mini-reel{margin:.2rem 0 .9rem 38px;max-width:520px;background:var(--ground);border:1px solid var(--line)}
+.mini-reel video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;background:#141417}
+.mini-reel p{margin:0;padding:9px 12px;color:var(--ash);font-size:.85rem}
+.mini-reel p b{color:var(--bone);font-weight:500}
+@media (max-width:520px){.mini-reel{margin-left:0}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -121,6 +126,7 @@ ol.items::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:
     <li class="item">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-guide"/></svg><a href="video/presenter-guide/presenter-guide.html">Presenter Guide</a></h3><span class="who">Read first</span>
       <p>The board-meeting idea, the rules for all speakers, your part with its time box and word budget, and how to record on iPhone and Android. Six short sections, about ten minutes.</p>
+      <div class="mini-reel"><video controls playsinline preload="metadata" poster="video/guide-video/poster.jpg"><source src="video/guide-video/presenter-guide-video.mp4" type="video/mp4"></video><p>No time to read? <b>The guide in 76 seconds</b>, with captions. AI voice.</p></div>
       <div class="go"><a href="video/presenter-guide/presenter-guide.html">Read online</a><a href="video/presenter-guide/Presenter_Guide.pdf" download>Download the PDF<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></div>
     </li>
     <li class="item">
