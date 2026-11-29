@@ -2,15 +2,21 @@
 
 The EMBA 2025 S1 cohort's compensation playbook for the AI era. This repository holds the production material for the class video and LinkedIn assets.
 
-**Start here:** [`index.html`](index.html) links everything below.
+**Website:** https://ariel-silvio.github.io/paying-for-what-matters/ (once GitHub Pages is on, see below)
 
-| File | What it is |
+| Page | What it is |
 |---|---|
-| [`brand/index.html`](brand/index.html) | Brand sheet "Measured": six video frames, design rules, and the LinkedIn post sketch. Download it and open it in a browser. |
-| [`video/presenter-guide/Presenter_Guide.pdf`](video/presenter-guide/Presenter_Guide.pdf) | **Presenter Guide (PDF)**: the presentation rules, each speaker's part, how to record on iPhone and Android |
-| [`video/teleprompter/index.html`](video/teleprompter/index.html) | Teleprompter for Speakers A, B and C, one clip at a time. Paste your final script into it |
-| [`video/PRODUCTION_KIT.md`](video/PRODUCTION_KIT.md) | Brief, 5-minute timeline, brand, presenter recording rules, edit workflow |
-| [`video/SPEAKER_BRIEFS.md`](video/SPEAKER_BRIEFS.md) | Per-speaker guidance: time box, word budget, structure, boundaries |
+| [`index.html`](index.html) | **Start here.** Links to everything below |
+| [`video/presenter-guide/presenter-guide.html`](video/presenter-guide/presenter-guide.html) · [PDF](video/presenter-guide/Presenter_Guide.pdf) | **Presenter Guide**: presentation rules, each speaker's part, how to record on iPhone and Android |
+| [`video/teleprompter/index.html`](video/teleprompter/index.html) | **Teleprompter** for Speakers A, B and C, one clip at a time. Paste your final script into it |
+| [`video/speaker-briefs.html`](video/speaker-briefs.html) | **Speaker briefs**: time box, word budget, structure and boundaries per speaker |
+| [`brand/index.html`](brand/index.html) | **Brand sheet "Measured"**: video frames, design rules, LinkedIn post sketch |
+| [`video/PRODUCTION_KIT.md`](video/PRODUCTION_KIT.md) | Production kit for Group 4: brief, timeline, brand tokens, edit workflow |
 
-All rule texts and vote counts in the sketches are placeholders until the Pay Council agrees them on Thursday.
+All rule texts and vote counts are placeholders until the Pay Council agrees them.
 No company names, pay figures or confidential information belong in this repository.
+
+## Turning on the website (one time)
+
+Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: **main**, folder **/ (root)** → Save.
+After about a minute, the pages open at the address above.
