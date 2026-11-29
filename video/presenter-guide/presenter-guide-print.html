@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<title>Presenter Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+@page{size:A4;margin:0}
+:root{--g:#141417;--bone:#ECE7DF;--ash:#A39E96;--cu:#B8743F;--cu2:#C2814F;--steel:#7E828C;--hair:#D6D0C6;--ink:#1B1B1E;--paper:#FAF8F4;--muted:#5E5A55;
+--serif:"Newsreader",Georgia,serif;--sans:"Archivo",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:9.6pt;line-height:1.48}
+.page{width:210mm;height:297mm;padding:18mm 18mm 16mm 24mm;position:relative;overflow:hidden;page-break-after:always;background:var(--paper)}
+.page:last-child{page-break-after:auto}
+/* ruler motif on the left edge */
+.page::before{content:"";position:absolute;left:9mm;top:18mm;bottom:16mm;width:3mm;background:repeating-linear-gradient(to bottom,var(--hair) 0 .3mm,transparent .3mm 4mm)}
+.page::after{content:"";position:absolute;left:9mm;width:4.5mm;height:.6mm;background:var(--cu);top:var(--mark,20%)}
+.folio{position:absolute;left:24mm;right:18mm;bottom:8mm;display:flex;justify-content:space-between;font:500 7pt/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lbl{font:600 7.4pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 3mm}
+.lbl .c{color:var(--cu)}
+h1{font:400 30pt/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 4mm}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--cu)}
+h2{font:400 19pt/1.1 var(--serif);margin:0 0 4mm}
+h3{font:500 12pt/1.2 var(--serif);margin:0 0 2mm}
+p{margin:0 0 2.6mm}
+.lede{font-size:10.6pt;color:#36332F;max-width:150mm}
+hr{border:0;border-top:.3mm solid var(--cu);width:22mm;margin:5mm 0}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin-bottom:1.4mm}
+b{font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}
+.box{border-top:.35mm solid var(--ink);padding-top:3mm}
+.box.cu{border-top-color:var(--cu)}
+.k{display:grid;grid-template-columns:30mm 1fr;gap:1.2mm 4mm;margin:0 0 3mm;font-size:9pt}
+.k dt{color:var(--muted);font-weight:500}
+.k dd{margin:0}
+.do,.dont{font-size:9pt}
+.do li::marker{content:"✓  ";color:var(--cu)}
+.dont li::marker{content:"✕  ";color:var(--steel)}
+.tag{display:inline-block;font:600 7pt/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cu);margin-bottom:2mm}
+.set{width:100%;border-collapse:collapse;font-size:8.8pt;margin-bottom:3mm}
+.set th,.set td{text-align:left;vertical-align:top;padding:1.8mm 2mm 1.8mm 0;border-bottom:.2mm solid var(--hair)}
+.set th{font:600 7.2pt/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.set td:first-child{width:30mm;color:var(--muted)}
+.path{font-family:var(--sans);font-weight:600}
+.note{background:#F1ECE3;padding:3.5mm 4mm;font-size:8.8pt;border-left:.6mm solid var(--cu)}
+.check li{list-style:none;position:relative;padding-left:7mm;margin-bottom:2mm}
+.check li::before{content:"";position:absolute;left:0;top:.6mm;width:3.6mm;height:3.6mm;border:.3mm solid var(--ink)}
+.check{padding-left:0}
+/* cover */
+.cover{background:var(--g);color:var(--bone)}
+.cover::before{background:repeating-linear-gradient(to bottom,#34343B 0 .3mm,transparent .3mm 4mm)}
+.cover .lbl{color:var(--ash)}
+.cover h1{font-size:46pt;margin-top:58mm}
+.cover h1 em{color:var(--cu2)}
+.cover .lede{color:var(--ash);font-size:12pt}
+.cover hr{border-top-color:var(--cu2)}
+.cover .folio{color:var(--ash)}
+.quote{position:absolute;left:24mm;right:18mm;bottom:30mm;font:400 italic 14pt/1.3 var(--serif);color:var(--bone)}
+.quote small{display:block;font:500 7.4pt/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ash);font-style:normal;margin-top:3mm}
+svg text{font-family:var(--sans)}
+@media screen{
+  html,body{background:#2A2A2F}
+  .screenbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:#141417;color:#ECE7DF;font:500 13px/1.3 "Archivo",sans-serif}
+  .screenbar a{color:#ECE7DF;text-decoration:none;border-bottom:1px solid #C2814F}
+  .screenbar a:hover{color:#DDA273}
+  .sheet{padding:24px 0 48px;display:flex;flex-direction:column;align-items:center;gap:24px}
+  .page{box-shadow:0 10px 40px rgba(0,0,0,.45);flex:none}
+}
+@media print{.screenbar{display:none}.sheet{padding:0;display:block}}
+</style>
+</head>
+<body>
+<div class="screenbar"><a href="presenter-guide.html">← Back to the web version</a><span>Presenter Guide · print layout (source of the PDF)</span><a href="Presenter_Guide.pdf">Download the PDF</a></div>
+<div class="sheet" id="sheet">
+
+<!-- 1 COVER -->
+<section class="page cover" style="--mark:12%">
+  <p class="lbl">EMBA 2025 S1 <span class="c" style="color:var(--cu2)">·</span> Class video <span style="color:var(--cu2)">·</span> Group 4, The Change Makers</p>
+  <h1>Presenter<br><em>Guide</em></h1>
+  <hr>
+  <p class="lede">How we present <i>Paying for What Matters</i>, and how to record your part on a phone so it looks and sounds like one film.</p>
+  <p class="lede" style="font-size:10pt;margin-top:8mm">For the three presenters from Groups 1, 2 and 3.<br>Read it once, all the way through. It takes about ten minutes.</p>
+  <p class="quote">“Speeches don’t change behavior. Measurement does.”<small>Clarke Murphy · CEO, Russell Reynolds Associates</small></p>
+  <div class="folio"><span>Presenter guide</span><span>Rules, not schedule. Dates come separately</span></div>
+</section>
+
+<!-- 2 THE IDEA + SHARED RULES -->
+<section class="page" style="--mark:28%">
+  <p class="lbl">01 <span class="c">·</span> The idea</p>
+  <h2>You are presenting to <em>the board</em>.</h2>
+  <p class="lede">The video is a board meeting. The cohort brings its playbook to the CEO and the board and asks them to approve it. <b>The camera is the CEO.</b> Every time you look into the lens, you are looking at the person who signs off the pay system.</p>
+  <div class="grid3" style="margin:6mm 0 7mm">
+    <div class="box cu"><span class="tag">Speaker A · Group 3</span><h3>Opens the meeting</h3><p>Says the guide's title and asks the board to approve it.</p></div>
+    <div class="box cu"><span class="tag">Speaker B · Group 1</span><h3>Proposes the rules</h3><p>Presents the five Golden Rules as five resolutions. Each ends with "Motion carried".</p></div>
+    <div class="box cu"><span class="tag">Speaker C · Group 2</span><h3>Calls the vote</h3><p>Gives the verdict: which rule is most relevant, which is least, and why.</p></div>
+  </div>
+  <p class="lbl">02 <span class="c">·</span> Rules for all three speakers</p>
+  <div class="grid2">
+    <div>
+      <h3>How you sound</h3>
+      <ul class="do">
+        <li>Say <b>"we"</b>: "We recommend…", "The cohort's view is…"</li>
+        <li>Sound like a calm advisor to the board, not a TED speaker.</li>
+        <li>Use plain words a CEO from any sector would understand.</li>
+        <li>Slow down slightly. Pause for one breath after each key line.</li>
+        <li>Say your script <b>exactly as written</b>. The words on screen must match what you say.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Boundaries</h3>
+      <ul class="dont">
+        <li><b>Your time box is fixed.</b> If you run long, the edit cuts your part, not someone else's.</li>
+        <li>Stay in your lane. Don't preview, repeat or rank another speaker's part.</li>
+        <li>Don't mention the other presenters ("as she said…"). Everyone records separately.</li>
+        <li>No company names, no pay figures, nothing confidential. "In a bank I worked at" is the limit.</li>
+        <li>No jokes about anyone's salary. Pay is personal for the people watching.</li>
+        <li>If a line feels wrong, tell the scriptwriter <b>before</b> you record. Don't rewrite it on camera.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>Paying for What Matters</span><span>2</span></div>
+</section>
+
+<!-- 3 YOUR PART -->
+<section class="page" style="--mark:44%">
+  <p class="lbl">03 <span class="c">·</span> Your part</p>
+  <h2>Time boxes and <em>word budgets</em></h2>
+  <p class="lede" style="margin-bottom:6mm">We speak at about 140 words a minute. These limits are what lets the whole video fit in five minutes. Before you record, read your part aloud with a stopwatch.</p>
+
+  <div class="box" style="margin-bottom:6mm">
+    <span class="tag">Speaker A · Group 3 · The Board Secretary</span>
+    <dl class="k"><dt>Length</dt><dd><b>23 seconds</b>, max 50 words · 1 clip: <span class="path">A_open</span></dd>
+    <dt>Shape</dt><dd>Why pay matters now (≈15 words) → who we are (≈15) → the ask: say the guide's title and ask the board to approve it (≈15)</dd></dl>
+    <div class="grid2"><ul class="do"><li>Say the title exactly. Pause one beat after it.</li><li>Slow and formal, like opening a real meeting.</li></ul><ul class="dont"><li>Don't preview or list the rules.</li><li>Don't mention the verdict.</li></ul></div>
+  </div>
+
+  <div class="box" style="margin-bottom:6mm">
+    <span class="tag">Speaker B · Group 1 · The Proposer</span>
+    <dl class="k"><dt>Length</dt><dd><b>5 × 28 seconds</b>, max 60 words each · 5 clips: <span class="path">B_res1 … B_res5</span></dd>
+    <dt>Shape (each)</dt><dd>"Resolution [N]: [headline]." → why it matters (≈25 words) → what a leader does on Monday morning (≈25 words)</dd></dl>
+    <div class="grid2"><ul class="do"><li>Record each resolution as its own clip, so one stumble only costs that clip.</li><li>After the last word, hold eye contact for 2 seconds. That's where "Motion carried" appears.</li></ul><ul class="dont"><li>Don't rank: no "most important" or "my favourite".</li><li>Don't refer to other resolutions ("as in Resolution 2…").</li></ul></div>
+  </div>
+
+  <div class="box">
+    <span class="tag">Speaker C · Group 2 · The Chair calling the vote</span>
+    <dl class="k"><dt>Length</dt><dd><b>About 70 seconds of speech</b>, max 165 words · 3 clips: <span class="path">C_intro · C_most · C_least</span></dd>
+    <dt>Shape</dt><dd>Intro (≈25 words) → "The most relevant: Resolution [N], [headline]" and why (≈70) → "The least relevant: Resolution [N], [headline]" and why (≈70)</dd></dl>
+    <div class="grid2"><ul class="do"><li>Refer to each rule by its number and headline only.</li><li>Call the least relevant rule "least urgent" or "depends on context". It was still approved.</li><li>Pause one beat after each headline. That's where the vote graphic plays.</li></ul><ul class="dont"><li>Don't explain the rules again.</li><li>Don't add new rules or criticise any group's chapter.</li><li>Don't ask the closing question. The final frame does that.</li></ul></div>
+  </div>
+  <div class="folio"><span>Paying for What Matters</span><span>3</span></div>
+</section>
+
+<!-- 4 RECORDING SETUP -->
+<section class="page" style="--mark:60%">
+  <p class="lbl">04 <span class="c">·</span> Recording setup</p>
+  <h2>One phone, one wall, <em>one window</em>.</h2>
+  <p class="lede">You don't need equipment. You need the same setup as the other two presenters, so the editor can put all three of you in the same boardroom.</p>
+
+  <svg viewBox="0 0 520 170" width="100%" style="margin:3mm 0 5mm" aria-label="Top-down setup diagram">
+    <rect x="0" y="0" width="520" height="170" fill="#F1ECE3"/>
+    <rect x="20" y="20" width="8" height="130" fill="#1B1B1E"/>
+    <text x="36" y="30" font-size="10" fill="#5E5A55">PLAIN WALL</text>
+    <text x="36" y="43" font-size="9" fill="#5E5A55">at least 1 m behind you</text>
+    <circle cx="150" cy="85" r="22" fill="#1B1B1E"/>
+    <text x="126" y="125" font-size="10" fill="#1B1B1E">YOU</text>
+    <line x1="176" y1="85" x2="296" y2="85" stroke="#B8743F" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="196" y="78" font-size="9" fill="#B8743F">about 1 m · lens at eye level</text>
+    <rect x="300" y="70" width="12" height="30" rx="2" fill="#1B1B1E"/>
+    <text x="284" y="118" font-size="10" fill="#1B1B1E">PHONE</text>
+    <text x="270" y="131" font-size="9" fill="#5E5A55">horizontal, on books/tripod</text>
+    <rect x="330" y="62" width="40" height="46" fill="none" stroke="#7E828C" stroke-width="1"/>
+    <text x="324" y="56" font-size="9" fill="#5E5A55">script on laptop</text>
+    <text x="324" y="122" font-size="9" fill="#5E5A55">just behind the phone</text>
+    <rect x="470" y="20" width="10" height="130" fill="#FFFFFF" stroke="#B8743F"/>
+    <text x="414" y="30" font-size="10" fill="#B8743F">WINDOW</text>
+    <text x="398" y="43" font-size="9" fill="#5E5A55">light falls on your face</text>
+    <path d="M465 85 L 330 85" stroke="#B8743F" stroke-width=".8" opacity=".5"/>
+  </svg>
+
+  <div class="grid2">
+    <div>
+      <h3>Room and light</h3>
+      <ul class="do">
+        <li>Stand or sit with a <b>plain, light wall</b> behind you, with nothing moving.</li>
+        <li><b>Face the window.</b> Never have a window or a lamp behind you.</li>
+        <li>Turn off ceiling lights if they mix with daylight. Mixed colour light looks orange and blue at once.</li>
+        <li>A room with furniture, curtains or a carpet sounds better than an empty room or a kitchen.</li>
+      </ul>
+      <h3>Sound</h3>
+      <ul class="do">
+        <li><b>Best:</b> a wired earbud mic or a clip-on mic plugged into the phone.</li>
+        <li><b>Good:</b> the phone's own mic, 1 m away, in a quiet room.</li>
+        <li>Turn off the fan, air conditioning and music. Close the door.</li>
+      </ul>
+      <ul class="dont"><li>Avoid Bluetooth earbuds (AirPods and similar). Their mic sounds thin, like a phone call.</li></ul>
+    </div>
+    <div>
+      <h3>Framing</h3>
+      <ul class="do">
+        <li>Phone <b>horizontal</b>, 16:9. Vertical video can't be used.</li>
+        <li>Lens at <b>eye level</b>. Stack books under it, so the phone isn't looking up your nose.</li>
+        <li>Frame from mid-chest up, with your eyes about a third of the way down the frame.</li>
+        <li>Stay near the centre. The editor places you on the right side of the boardroom.</li>
+        <li>Look into the <b>lens</b>, not at your own face on the screen.</li>
+      </ul>
+      <h3>What to wear</h3>
+      <ul class="do"><li>Business clothes in solid, medium colours such as navy, grey or burgundy.</li></ul>
+      <ul class="dont"><li>No green: it disappears when the background is removed.</li><li>No fine stripes or small checks: they shimmer on camera.</li><li>No pure white or black tops, and no shiny jewellery.</li></ul>
+    </div>
+  </div>
+  <div class="folio"><span>Paying for What Matters</span><span>4</span></div>
+</section>
+
+<!-- 5 PHONE SETTINGS -->
+<section class="page" style="--mark:76%">
+  <p class="lbl">05 <span class="c">·</span> Phone settings</p>
+  <h2>Set it once, <em>before</em> you record.</h2>
+  <p class="lede">Last time, phone formats like HDR and "high efficiency" video caused problems. Some files wouldn't import or looked washed out, and had to be converted. These settings avoid that. Menu names change slightly between models, so look for the closest match.</p>
+
+  <div class="grid2" style="margin-top:4mm">
+    <div>
+      <h3>iPhone</h3>
+      <table class="set">
+        <tr><th>Setting</th><th>Where and what</th></tr>
+        <tr><td>Resolution</td><td><span class="path">Settings › Camera › Record Video</span> → <b>1080p at 30 fps</b></td></tr>
+        <tr><td>HDR video</td><td>Same screen → <b>HDR Video: off</b></td></tr>
+        <tr><td>Format</td><td><span class="path">Settings › Camera › Formats</span> → <b>Most Compatible</b></td></tr>
+        <tr><td>Stabilisation</td><td>Turn <b>Action Mode off</b> (the running-figure icon in the camera)</td></tr>
+        <tr><td>Mode</td><td>Use <b>Video</b>, not Cinematic or Portrait</td></tr>
+        <tr><td>Focus and light</td><td>Tap and hold on your face until <b>AE/AF LOCK</b> appears</td></tr>
+        <tr><td>Interruptions</td><td>Turn on <b>Do Not Disturb</b> or Airplane mode while recording</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Android <span style="font:400 9pt var(--sans);color:var(--muted)">(Samsung, Pixel and others)</span></h3>
+      <table class="set">
+        <tr><th>Setting</th><th>Where and what</th></tr>
+        <tr><td>Resolution</td><td>In the Camera app, switch to Video, then the resolution icon or Settings → <b>FHD 1080p, 30 fps</b></td></tr>
+        <tr><td>HDR</td><td><span class="path">Camera settings › Advanced video options</span> → <b>HDR10+ off</b></td></tr>
+        <tr><td>Format</td><td><b>High-efficiency video (HEVC) off</b>. On Pixel: <span class="path">Settings › Video › Video codec</span> → <b>H.264</b></td></tr>
+        <tr><td>Stabilisation</td><td>Standard is fine. Turn off <b>Super Steady</b> or "Active" modes</td></tr>
+        <tr><td>Filters</td><td>Turn off beauty, face-smoothing and any filters</td></tr>
+        <tr><td>Focus and light</td><td>Tap your face, then lock (padlock icon or tap and hold)</td></tr>
+        <tr><td>Interruptions</td><td>Turn on <b>Do Not Disturb</b> or Airplane mode while recording</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:2mm">
+    <div>
+      <h3>Front or back camera?</h3>
+      <p>The <b>back camera</b> gives a better picture. Use it if someone can check the framing for you, or if you can see yourself in a mirror. On your own, the <b>front camera</b> is fine. Just look at the lens, not the screen.</p>
+      <h3>Reading the script</h3>
+      <p>Put the script in a large font on a laptop or tablet <b>right behind the phone</b>, at lens height, so your eyes stay close to the lens. A free teleprompter app also works. Rehearse it three times aloud first, so you're talking to the CEO, not reading at them.</p>
+    </div>
+    <div>
+      <h3>Sending the file: original quality only</h3>
+      <ul class="do">
+        <li><b>iPhone:</b> upload from the Google Drive or Files app (the shared folder), or AirDrop to a Mac and upload from there.</li>
+        <li><b>Android:</b> upload from the Google Drive app (the shared folder).</li>
+      </ul>
+      <ul class="dont">
+        <li><b>Never WhatsApp, Telegram or email.</b> They compress the video and the sound.</li>
+        <li>Don't trim, filter or "enhance" the clip on your phone. Send it exactly as it was recorded.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>Paying for What Matters</span><span>5</span></div>
+</section>
+
+<!-- 6 CHECKLIST + LESSONS -->
+<section class="page" style="--mark:90%">
+  <p class="lbl">06 <span class="c">·</span> Before you press record</p>
+  <h2>The <em>one-minute</em> check.</h2>
+  <div class="grid2" style="margin-top:4mm">
+    <div>
+      <ul class="check">
+        <li>Phone horizontal, lens at eye level, about 1 m away</li>
+        <li>1080p · 30 fps · HDR off · Most Compatible / H.264</li>
+        <li>Plain wall behind me, window in front of me</li>
+        <li>Focus and exposure locked on my face</li>
+        <li>Fan, air conditioning and music off. Door closed. Phone on Do Not Disturb</li>
+        <li>No green, no stripes, no logos on my clothes</li>
+        <li>Script read aloud and timed within my time box</li>
+        <li><b>10-second test clip</b> recorded and played back with headphones: I can see my eyes and hear myself clearly</li>
+      </ul>
+      <h3 style="margin-top:5mm">While recording</h3>
+      <ul class="do">
+        <li>Count <b>2 seconds of silence</b> with a neutral face before you start and after you finish.</li>
+        <li>Record <b>2 full takes</b> of each clip. If you stumble, pause, then restart the sentence. The editor can cut there.</li>
+        <li>Keep the same clothes, place and light for every clip.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Naming your files</h3>
+      <p><span class="path">&lt;Speaker&gt;_&lt;clip&gt;_take&lt;n&gt;.mp4</span> or .mov</p>
+      <table class="set">
+        <tr><td>Speaker A</td><td><span class="path">A_open_take1.mov</span></td></tr>
+        <tr><td>Speaker B</td><td><span class="path">B_res3_take2.mp4</span></td></tr>
+        <tr><td>Speaker C</td><td><span class="path">C_most_take1.mp4</span></td></tr>
+      </table>
+      <div class="note" style="margin-top:5mm">
+        <p class="lbl" style="margin-bottom:2.5mm">What we learned from the <span class="c">L'Oréal</span> video</p>
+        <ul style="margin:0">
+          <li><b>17 edit versions.</b> Most of them fixed things that should have been fixed at recording: framing, sound and file format.</li>
+          <li><b>Every speaker sounded different.</b> Different phones, rooms and mics meant cleaning up each voice separately. A quiet room and a mic 1 m away or closer fixes most of it.</li>
+          <li><b>Some files had to be converted</b> before they would import. HDR and high-efficiency formats are the usual cause, hence the settings on page 5.</li>
+          <li><b>Audio-only and compressed copies</b> (voice notes, chat apps) don't match the video quality. Send the original video file.</li>
+          <li><b>Six faces in six different rooms</b> looked like six different videos. This time, one setup for everyone means one boardroom on screen.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Questions? Ask Group 4 before you record, not after</span><span>6</span></div>
+</section>
+</div>
+<script>
+/* Fit the A4 pages to narrow screens */
+(function(){var pages=document.querySelectorAll('.page');function fit(){var w=document.documentElement.clientWidth-24,pw=794,z=Math.min(1,w/pw);pages.forEach(function(p){p.style.zoom=z;});}addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>
