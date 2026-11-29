@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Board Meeting Teleprompter</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
 <style>
@@ -131,6 +135,9 @@ select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min
 @media (max-width:640px){input[type=range]{width:84px}.clock .now{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.track,.ph,.cue,.ruler i{transition:none}}
 </style>
+<style>body{margin:0}[hidden]{display:none!important}html,body{height:100%}</style>
+</head>
+<body>
 
 <div class="stage" id="stage" aria-live="polite">
   <div class="rail left" id="rail">
@@ -384,3 +391,6 @@ $('help').onclick = () => { stop(); $('introNever').checked = !!store.get('intro
 load(who); apply();
 document.fonts?.ready.then(() => render());
 </script>
+
+</body>
+</html>
