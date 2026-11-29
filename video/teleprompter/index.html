@@ -193,7 +193,7 @@ select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min
     <button class="btn" id="edit">Paste script</button>
     <button class="btn" id="help" aria-controls="intro">How to use</button>
   </div>
-  <p class="help" hidden>Put this screen <b>right behind the phone</b>, at lens height, and pick the text side nearest the lens. Read the lit phrase. It changes in place, so your eyes stay still. <b>Copper</b> phrases go to the lens, to the CEO. When you see <b>Hold</b>, keep looking at the lens for 2 seconds. <b>Remember to blink and breathe.</b> People reading a script often stop blinking, and it shows on camera. Blink normally, and take a breath at every paragraph break, when "Blink · Breathe" lights up.
+  <p class="help" id="helpText" hidden>Put this screen <b>right behind the phone</b>, at lens height, and pick the text side nearest the lens. Read the lit phrase. It changes in place, so your eyes stay still. <b>Copper</b> phrases go to the lens, to the CEO. When you see <b>Hold</b>, keep looking at the lens for 2 seconds. <b>Remember to blink and breathe.</b> People reading a script often stop blinking, and it shows on camera. Blink normally, and take a breath at every paragraph break, when "Blink · Breathe" lights up.
     <kbd>Space</kbd> start/pause · <kbd>←</kbd><kbd>→</kbd> phrase · <kbd>↑</kbd><kbd>↓</kbd> pace · <kbd>R</kbd> restart · <kbd>M</kbd> mirror · <kbd>F</kbd> full screen · tap the text to pause.</p>
 </nav>
 
@@ -370,6 +370,9 @@ $('intro').hidden = !!store.get('introHide', false);
 $('introNever').checked = !!store.get('introHide', false);
 $('introOk').onclick = () => { store.set('introHide', $('introNever').checked); $('intro').hidden = true; };
 $('introNever').onchange = (e) => store.set('introHide', e.target.checked);
+const syncHelp = () => { $('helpText').hidden = !$('intro').hidden; };
+new MutationObserver(syncHelp).observe($('intro'), { attributes: true, attributeFilter: ['hidden'] });
+syncHelp();
 $('help').onclick = () => { stop(); $('introNever').checked = !!store.get('introHide', false); $('intro').hidden = !$('intro').hidden; };
 load(who); apply();
 document.fonts?.ready.then(() => render());
