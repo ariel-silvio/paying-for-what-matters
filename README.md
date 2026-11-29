@@ -7,7 +7,9 @@ The EMBA 2025 S1 cohort's compensation playbook for the AI era. This repository 
 | Page | What it is |
 |---|---|
 | [`index.html`](index.html) | **Start here.** Links to everything below |
+| [`announcement.html`](announcement.html) | **Course announcement**: the professor's brief for the week |
 | [`video/presenter-guide/presenter-guide.html`](video/presenter-guide/presenter-guide.html) · [PDF](video/presenter-guide/Presenter_Guide.pdf) | **Presenter Guide**: presentation rules, each speaker's part, how to record on iPhone and Android |
+| [Upload folder (Google Drive)](https://drive.google.com/drive/folders/1pWo10mcLSqflylJ5LF-ZsIpAKtoZRLfV?usp=drive_link) | **Upload your recordings.** Request access first, and Group 4 approves it |
 | [`video/teleprompter/index.html`](video/teleprompter/index.html) | **Teleprompter** for Speakers A, B and C, one clip at a time. Paste your final script into it |
 | [`video/speaker-briefs.html`](video/speaker-briefs.html) | **Speaker briefs**: time box, word budget, structure and boundaries per speaker |
 | [`brand/index.html`](brand/index.html) | **Brand sheet "Measured"**: video frames, design rules, LinkedIn post sketch |
