@@ -57,6 +57,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mi
 .ph.lens{color:var(--cu-hi)}
 .ph.lens.cur{text-decoration:underline;text-decoration-color:var(--cu);text-underline-offset:.2em;text-decoration-thickness:1.5px}
 .ph.gap{height:calc(var(--size)*.6)}
+/* breath mark between paragraphs: never lit, never part of the script, so it is not read aloud */
+.ph.gap.br{display:flex;align-items:center;font-family:var(--body);font-size:max(12px,calc(var(--size)*.24));letter-spacing:.32em;text-transform:uppercase;color:var(--dim);user-select:none}
+.ph.gap.br.show{opacity:.55}
 .ph.hold{font-family:var(--body);font-size:calc(var(--size)*.38);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 .cue{position:absolute;top:calc(var(--line) - var(--size)*1.6);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cu-hi);opacity:0;transition:opacity .25s}
 .cue.on{opacity:1}
@@ -210,7 +213,7 @@ select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min
     <button class="btn" id="help" aria-controls="intro">How to use</button>
   </div>
   <div class="help" id="helpText" hidden>
-    <p class="hrow"><span class="hk">How</span><span>Screen <b>right behind the phone</b>, at lens height</span><span>Read only the <b>lit phrase</b></span><span><b class="c">Copper</b> lines go to the lens</span><span>On <b>Hold</b>, look at the lens for 2 s</span><span class="c">Blink and breathe at every paragraph break</span></p>
+    <p class="hrow"><span class="hk">How</span><span>Screen <b>right behind the phone</b>, at lens height</span><span>Read only the <b>lit phrase</b></span><span><b class="c">Copper</b> lines go to the lens</span><span>On <b>Hold</b>, look at the lens for 2 s</span><span class="c">Blink, and breathe at each <i>· breathe ·</i> mark</span></p>
     <p class="hrow"><span class="hk">Keys</span><span><kbd>Space</kbd> start / pause</span><span><kbd>←</kbd> <kbd>→</kbd> phrase</span><span><kbd>↑</kbd> <kbd>↓</kbd> pace</span><span><kbd>R</kbd> restart</span><span><kbd>M</kbd> mirror</span><span><kbd>F</kbd> full screen</span><span>Tap the text to pause</span></p>
   </div>
 </nav>
@@ -312,7 +315,7 @@ function load(k) {
   ph = phrasesOf(ed ? fromPlain(ed) : c.paras);
   const tr = $('track'); tr.innerHTML = '';
   ph.forEach((x, n) => { const d = document.createElement('div'); d.className = 'ph' + (x.lens ? ' lens' : ''); d.textContent = x.text; tr.append(d);
-    if (x.endPara && n < ph.length - 1) { const g = document.createElement('div'); g.className = 'ph gap'; tr.append(g); } });
+    if (x.endPara && n < ph.length - 1) { const g = document.createElement('div'); g.className = 'ph gap br'; g.dataset.after = n; g.setAttribute('aria-hidden', 'true'); g.textContent = '· breathe ·'; tr.append(g); } });
   const g = document.createElement('div'); g.className = 'ph gap'; tr.append(g);
   const h = document.createElement('div'); h.className = 'ph hold'; h.textContent = 'Hold · look at the lens · 2 s'; tr.append(h);
   stop(); i = 0; elapsed = 0; render(); estimate();
@@ -329,6 +332,7 @@ function els() { return [...$('track').querySelectorAll('.ph:not(.gap)')]; }
 function render() {
   const list = els(); const last = list.length - 1;
   list.forEach((el, n) => { el.classList.toggle('cur', n === i); el.classList.toggle('near', n === i - 1 || n === i + 1); });
+  $('track').querySelectorAll('.br').forEach((g) => { const n = +g.dataset.after; g.classList.toggle('show', i === n || i === n + 1); });
   const el = list[i]; if (el) $('track').style.transform = `translateY(${-el.offsetTop}px)`;
   const nx = ph[i + 1]; $('cue').classList.toggle('on', !!(nx && nx.lensStart && !(ph[i] && ph[i].lens)));
   const pr = ph[i - 1]; $('remind').classList.toggle('on', !!(playing && pr && pr.endPara));
