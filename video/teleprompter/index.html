@@ -248,7 +248,8 @@ const CLIPS = [
   { id: 'a-test', spk: 'A', grp: 'Turky · Group 3 · The Storytellers', title: 'Test clip (setup check)', file: 'A_test', target: 14,
     paras: ["Hello, I'm Turky, from Group 3, the Storytellers.", "I'm Speaker A, and I open the board meeting.", "**[LENS]** This is my test clip: phone horizontal, eye level, window in front."] },
   { id: 'a-open',   spk: 'A', grp: 'Turky · Group 3 · The Storytellers', title: 'Open the meeting', file: 'A_open', target: 23,
-    paras: [P('Why pay matters now:', 13, 1), P('Who we are:', 13, 3), P('**[LENS]** We ask the board to approve', 6, 4) + ' [the guide title].'] },
+    ready: true,
+    paras: ["Thank you for joining us. First item on the agenda: how we pay people in the age of AI.", "Four groups. One week of debate. One playbook, written by executives who've lived these problems.", "**[LENS]** You're the CEO. We're asking for your approval."] },
   { id: 'b-test', spk: 'B', grp: 'Shahenda · Group 1 · The Architects', title: 'Test clip (setup check)', file: 'B_test', target: 14,
     paras: ["Hello, I'm Shahenda, from Group 1, the Architects.", "I'm Speaker B, and I present our five resolutions.", "**[LENS]** This is my test clip, with the same light and sound as my real takes."] },
   ...[1, 2, 3, 4, 5].map((n) => ({ id: 'b-res' + n, spk: 'B', grp: 'Shahenda · Group 1 · The Architects', title: 'Resolution ' + n, file: 'B_res' + n, target: 28,
@@ -323,7 +324,7 @@ function load(k) {
   $('name').textContent = c.title; $('chap').innerHTML = `Speaker ${c.spk} <i>·</i> ${c.grp} <i>·</i> ${c.file}`;
   if (location.hash.slice(1) !== c.id) history.replaceState(null, '', '#' + c.id);
   const ed = sess.get(c.id); $('editedChip').hidden = !ed;
-  $('pending').hidden = !!ed || /-test$/.test(c.id);
+  $('pending').hidden = !!ed || /-test$/.test(c.id) || !!c.ready;
   ph = phrasesOf(ed ? fromPlain(ed) : c.paras);
   const tr = $('track'); tr.innerHTML = '';
   ph.forEach((x, n) => { const d = document.createElement('div'); d.className = 'ph' + (x.lens ? ' lens' : ''); d.textContent = x.text; tr.append(d);

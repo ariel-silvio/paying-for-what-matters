@@ -48,7 +48,7 @@ Speaking pace: **140 words per minute**. Word counts are for spoken words only, 
 
 | Clip | Speaker | Time | Max words | Structure |
 |---|---|---|---|---|
-| `A_open` | A · Group 3 · Board Secretary | 23 s | **50** | Why pay matters now, in the AI era (≈15) → who we are: the EMBA 2025 S1 cohort, many companies and sectors (≈15) → **the ask**: say GUIDE_TITLE exactly and ask the board to approve it (≈15) |
+| `A_open` | A · Group 3 · Board Secretary | 23 s | **50** | Why pay matters now, in the AI era (≈15) → who we are: the EMBA 2025 S1 cohort, many companies and sectors (≈15) → **the ask**, to the lens: approval from the CEO. **Do not say GUIDE_TITLE or the number of rules**: the title is on screen, which keeps this clip independent of the Pay Council (≈15) |
 | `B_res1` … `B_res5` | B · Group 1 · Proposer | 28 s each | **60** each | "Resolution [one…five]: [HEADLINE]." → **why** it matters, tied to the case or the AI shift (≈25) → **what it looks like**: one concrete thing a leader does on Monday, from cohort experience, anonymous (≈25) |
 | `C_intro` | C · Group 2 · Chair | 10 s | **25** | "The board voted. Five resolutions passed. But they are not equal." (or close to it) |
 | `C_most` | C | 30 s | **70** | "The most relevant: Resolution [N], [HEADLINE]." → why. Strongest version: what goes wrong in a company that **ignores** this rule |
@@ -134,7 +134,7 @@ NOTES: [optional delivery note, e.g. "pause after the headline"]
 
 Run these checks and list the result under **CHECKS** at the end:
 1. Every clip is within its max word count, **counted, not estimated**. Show each count.
-2. A says GUIDE_TITLE exactly.
+2. A does not say the title or the number of rules.
 3. Every B headline is spoken word for word, and C repeats the same headlines word for word.
 4. No ranking in A or B. No re-explaining in C. "Least urgent" or "depends on context" in C_least, never "wrong".
 5. Exactly one `[LENS]` sentence per clip. Blank lines between paragraphs.
