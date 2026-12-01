@@ -1,0 +1,20 @@
+{
+  "draft": true,
+  "title_plain": "Paying for What Matters",
+  "title_html": "Paying for<br><em>What Matters</em>",
+  "subtitle": "The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era",
+  "members": 22,
+  "rules": [
+    {"n": "01", "headline": "Pay the team before the star.", "support": "Rewards that only follow the person who “got the call” build lone wolves."},
+    {"n": "02", "headline": "Reward the *judgement*, not just the output.", "support": "When AI does the work, people are paid for the calls only they can make."},
+    {"n": "03", "headline": "Make the formula visible. Keep the final call *human*.", "support": "People accept a system they can see, and a person they can talk to."},
+    {"n": "04", "headline": "Name who *loses* before the change, not after.", "support": "Every pay change has losers. Meet them first, in person."},
+    {"n": "05", "headline": "Explain it face to face, then watch for *gaming*.", "support": "A pay change sticks when people hear it from a leader, not a memo."}
+  ],
+  "verdict": {
+    "most":  {"rule": 2, "votes": 22, "short": "Reward the *judgement*"},
+    "least": {"rule": 5, "votes": 9,  "short": "Explain it, then watch for gaming"}
+  },
+  "close_question_html": "Which rule would <em>your CEO</em> reject?",
+  "credit": "Presented by the <span class=\"c\">EMBA 2025 S1 cohort</span>"
+}
