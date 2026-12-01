@@ -10,7 +10,7 @@ The EMBA 2025 S1 cohort's compensation playbook for the AI era. This repository 
 | [`announcement.html`](announcement.html) | **Course announcement**: the professor's brief for the week |
 | [`video/presenter-guide/presenter-guide.html`](video/presenter-guide/presenter-guide.html) · [PDF](video/presenter-guide/Presenter_Guide.pdf) | **Presenter Guide**: presentation rules, each speaker's part, how to record on iPhone and Android |
 | [Upload folder (Google Drive)](https://drive.google.com/drive/folders/1pWo10mcLSqflylJ5LF-ZsIpAKtoZRLfV?usp=drive_link) | **Upload your recordings.** Request access first, and Group 4 approves it |
-| [Watch on Descript](https://share.descript.com/view/0ESYFWR0cDV) · [`presenter-guide-video.mp4`](video/guide-video/presenter-guide-video.mp4) | **Presenter Guide in 76 seconds**: captioned video with an AI voice (Gemini) |
+| [Watch on Descript](https://share.descript.com/view/0ESYFWR0cDV) · [`presenter-guide-video.mp4`](video/guide-video/presenter-guide-video.mp4) | **Presenter Guide in 78 seconds**: captioned video with an AI voice (Gemini) |
 | [`video/teleprompter/index.html`](video/teleprompter/index.html) | **Teleprompter** for Speakers A, B and C, one clip at a time. Paste your final script into it |
 | [`video/speaker-briefs.html`](video/speaker-briefs.html) | **Speaker briefs**: time box, word budget, structure and boundaries per speaker |
 | [`video/scripter-handoff.html`](video/scripter-handoff.html) · [`.md`](video/SCRIPTER_HANDOFF.md) | **Scripter handoff for AI tools**: load it, fill in the inputs, get all 9 clips in teleprompter format |
