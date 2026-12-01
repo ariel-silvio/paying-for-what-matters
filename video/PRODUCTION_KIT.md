@@ -89,3 +89,13 @@ Lessons from the L'Oréal video (17 versions, mixed audio, re-encodes):
 A composition created through the Descript API (or an AI agent) can hold the clip on the Script track **without a visual layer in the scene**. It then publishes as black with sound. Fix: in Descript, check that the video is visible on the canvas (or ask Agent Underlord to "make the video visible full-frame in every scene"), republish, and watch the published link once before sharing it.
 
 For exports to Descript or YouTube, encode with standard HD tags: H.264 High, level 4.1, yuv420p, bt709 colour (`-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`).
+
+## 8. Descript master template
+
+- Project: **EMBA25 S1 · Paying for What Matters · MASTER (Measured template)**, https://web.descript.com/d2b72504-75e9-48ed-850d-594f434ec829 (General workspace, editable by the drive)
+- Composition **MASTER 16x9**, 4:48, ten scenes with markers: Cold open · Establishing · Title (Turky) · Resolution 1–5 (Shahenda) · Verdict (Marko) · Close
+- Media is in folders: 01 Plates, 02 Table edges, 03 Stand-in (positioning only), 04 Lower thirds, 05 Graphics, 06 Scenes, 07 Audio
+- Preview of the template as published (placeholder text, AI stand-in): https://share.descript.com/view/2eawKykTd8Q
+
+**When a real clip arrives:** drop it on the presenter's scene, remove its background, and match it to the stand-in (same position and size). Then delete the stand-in and warm the colour slightly toward the lamps. Keep the table-edge layer above the presenter.
+**Before publishing:** the music bed loops every 63.5 s without a crossfade, so smooth the seams in the app. Delete every stand-in layer and check that the "Draft · placeholder text" tag is gone. It disappears when `content.json` has `"draft": false` and the graphics are re-rendered.
