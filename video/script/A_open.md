@@ -1,11 +1,15 @@
-# A_open · Turky (Group 3) · 23 s · ready to record
+# A_open · Turky (Group 3) · 23–24 s · ready to record
 
-Based on Saja's v0 draft. Title-independent: the guide title is shown on screen, not spoken, so this clip can be recorded before the Pay Council.
+Saja's v0 draft, word for word.
 
-> Thank you for joining us. First item on the agenda: how we pay people in the age of AI.
+> Hi, and thanks for joining us. First item today: how we pay people in the age of AI.
 >
-> Four groups. One week of debate. One playbook, written by executives who've lived these problems.
+> Four groups spent a week arguing about it, and we've landed on five resolutions.
 >
-> **[LENS]** You're the CEO. We're asking for your approval.
+> You're the CEO. We'd love your sign-off.
+>
+> **[LENS]** Because here's the thing: speeches don't change behaviour. Pay does.
 
-42 words · about 21 s at 140 words per minute.
+49 words · about 23–24 s at a calm pace.
+
+Depends on the Pay Council in one place: "five resolutions". If the count changes, Turky re-records only that sentence (or the editor cuts "and we've landed on five resolutions").

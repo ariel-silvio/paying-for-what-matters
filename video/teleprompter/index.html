@@ -247,9 +247,9 @@ const P = (lead, n, seed) => (lead ? lead + ' ' : '') + (n ? blas(n, seed) : '')
 const CLIPS = [
   { id: 'a-test', spk: 'A', grp: 'Turky Abumadini · Group 3 · The Storytellers', title: 'Test clip (setup check)', file: 'A_test', target: 14,
     paras: ["Hello, I'm Turky, from Group 3, the Storytellers.", "I'm Speaker A, and I open the board meeting.", "**[LENS]** This is my test clip: phone horizontal, eye level, window in front."] },
-  { id: 'a-open',   spk: 'A', grp: 'Turky Abumadini · Group 3 · The Storytellers', title: 'Open the meeting', file: 'A_open', target: 23,
+  { id: 'a-open',   spk: 'A', grp: 'Turky Abumadini · Group 3 · The Storytellers', title: 'Open the meeting', file: 'A_open', target: 24,
     ready: true,
-    paras: ["Thank you for joining us. First item on the agenda: how we pay people in the age of AI.", "Four groups. One week of debate. One playbook, written by executives who've lived these problems.", "**[LENS]** You're the CEO. We're asking for your approval."] },
+    paras: ["Hi, and thanks for joining us. First item today: how we pay people in the age of AI.", "Four groups spent a week arguing about it, and we've landed on five resolutions.", "You're the CEO. We'd love your sign-off.", "**[LENS]** Because here's the thing: speeches don't change behaviour. Pay does."] },
   { id: 'b-test', spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: 'Test clip (setup check)', file: 'B_test', target: 14,
     paras: ["Hello, I'm Shahenda, from Group 1, the Architects.", "I'm Speaker B, and I present our five resolutions.", "**[LENS]** This is my test clip, with the same light and sound as my real takes."] },
   ...[1, 2, 3, 4, 5].map((n) => ({ id: 'b-res' + n, spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: 'Resolution ' + n, file: 'B_res' + n, target: 28,

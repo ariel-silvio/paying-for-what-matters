@@ -48,7 +48,7 @@ Speaking pace: **140 words per minute**. Word counts are for spoken words only, 
 
 | Clip | Speaker | Time | Max words | Structure |
 |---|---|---|---|---|
-| `A_open` | A · Group 3 · Board Secretary | 23 s | **50** | Why pay matters now, in the AI era (≈15) → who we are: the EMBA 2025 S1 cohort, many companies and sectors (≈15) → **the ask**, to the lens: approval from the CEO. **Do not say GUIDE_TITLE or the number of rules**: the title is on screen, which keeps this clip independent of the Pay Council (≈15) |
+| `A_open` | A · Group 3 · Board Secretary | 23 s | **50** | Why pay matters now, in the AI era (≈15) → who we are: the EMBA 2025 S1 cohort, many companies and sectors (≈15) → **the ask**, to the lens: approval from the CEO. Don't say GUIDE_TITLE (it's on screen). If the number of rules is spoken, it must match the Pay Council's final count (≈15) |
 | `B_res1` … `B_res5` | B · Group 1 · Proposer | 28 s each | **60** each | "Resolution [one…five]: [HEADLINE]." → **why** it matters, tied to the case or the AI shift (≈25) → **what it looks like**: one concrete thing a leader does on Monday, from cohort experience, anonymous (≈25) |
 | `C_intro` | C · Group 2 · Chair | 10 s | **25** | "The board voted. Five resolutions passed. But they are not equal." (or close to it) |
 | `C_most` | C | 30 s | **70** | "The most relevant: Resolution [N], [HEADLINE]." → why. Strongest version: what goes wrong in a company that **ignores** this rule |
@@ -102,7 +102,7 @@ MISSING INPUTS: [none | list]
 
 | Clip | Words | Max | Fits | Headline status |
 |---|---|---|---|---|
-| A_open | 48 | 50 | ✓ | — |
+| A_open | 49 | 50 | ✓ | — |
 | B_res1 | 57 | 60 | ✓ | NEEDS APPROVAL |
 | ... | | | | |
 ```
