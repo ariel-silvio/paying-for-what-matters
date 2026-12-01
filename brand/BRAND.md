@@ -87,7 +87,8 @@ Light (print or document) variant: Paper `#F4F1EB`, Ink `#17171A`, Muted `#625E5
 ### 5.6 Close (4:45–4:58)
 - An empty CEO chair at the head of the table.
 - "Which rule would *your CEO* reject?"
-- Label: `EMBA 2025 S1 COHORT · PRODUCED BY GROUP 4, THE CHANGE MAKERS`
+- Label: `PRESENTED BY THE EMBA 2025 S1 COHORT`
+- The video speaks for the whole cohort. No group credit on screen.
 
 ### 5.7 Captions
 - Archivo, Bone colour, no box, a light shadow, bottom centre, max 2 lines, no word-by-word highlighting.
