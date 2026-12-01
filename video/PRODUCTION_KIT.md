@@ -83,3 +83,9 @@ Lessons from the L'Oréal video (17 versions, mixed audio, re-encodes):
 - [ ] Brand Studio: create the "Paying for What Matters" kit with the colors above, and upload Montserrat and Inter if your plan allows it.
 - [ ] Composition settings: switch from 3840×2160 to 1920×1080 at 30 fps. This is optional, since 4K publishes fine at 1080p.
 - [ ] Save the caption style above as a preset.
+
+## 7. Known issue: black video after an API import into Descript
+
+A composition created through the Descript API (or an AI agent) can hold the clip on the Script track **without a visual layer in the scene**. It then publishes as black with sound. Fix: in Descript, check that the video is visible on the canvas (or ask Agent Underlord to "make the video visible full-frame in every scene"), republish, and watch the published link once before sharing it.
+
+For exports to Descript or YouTube, encode with standard HD tags: H.264 High, level 4.1, yuv420p, bt709 colour (`-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`).
