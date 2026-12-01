@@ -93,7 +93,7 @@ For exports to Descript or YouTube, encode with standard HD tags: H.264 High, le
 ## 8. Descript master template
 
 - Project: **EMBA25 S1 · Paying for What Matters · MASTER (Measured template)**, https://web.descript.com/d2b72504-75e9-48ed-850d-594f434ec829 (General workspace, editable by the drive)
-- Composition **MASTER 16x9**, 4:48, ten scenes with markers: Cold open · Establishing · Title (Turky) · Resolution 1–5 (Shahenda) · Verdict (Raymond) · Close
+- Composition **MASTER 16x9**, 4:48, ten scenes with markers: Cold open · Establishing · Title (Turky) · Resolution 1–5 (Shahenda) · Verdict (Abdul) · Close
 - Media is in folders: 01 Plates, 02 Table edges, 03 Stand-in (positioning only), 04 Lower thirds, 05 Graphics, 06 Scenes, 07 Audio
 - Preview of the template as published (placeholder text, AI stand-in): https://share.descript.com/view/2eawKykTd8Q
 
