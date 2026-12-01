@@ -16,7 +16,7 @@ The EMBA 2025 S1 cohort's compensation playbook for the AI era. This repository 
 | [`video/scripter-handoff.html`](video/scripter-handoff.html) · [`.md`](video/SCRIPTER_HANDOFF.md) | **Scripter handoff for AI tools**: load it, fill in the inputs, get all 9 clips in teleprompter format |
 | [`brand/index.html`](brand/index.html) | **Brand sheet "Measured"**: video frames, design rules, LinkedIn post sketch |
 | [`brand/BRAND.md`](brand/BRAND.md) | **Brand kit as Markdown**: every rule in one file, to add to any AI tool as context |
-| [Watch on Descript](https://share.descript.com/view/F4Camk6RZS5) · [`animatic_v1.mp4`](video/sample/animatic_v1.mp4) · [live](video/sample/animatic.html) | **Sample video**: 31-second draft animatic of the plan, placeholder text |
+| [Watch on Descript](https://share.descript.com/view/gXlSlCyY8fy) · [`animatic_v1.mp4`](video/sample/animatic_v1.mp4) · [live](video/sample/animatic.html) | **Sample video**: 31-second draft animatic of the plan, placeholder text |
 | [`video/PRODUCTION_KIT.md`](video/PRODUCTION_KIT.md) | Production kit for Group 4: brief, timeline, brand tokens, edit workflow |
 
 All rule texts and vote counts are placeholders until the Pay Council agrees them.
