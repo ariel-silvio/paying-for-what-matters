@@ -81,117 +81,117 @@
    "id": "setup",
    "start": 27.94,
    "vo": 28.39,
-   "dur": 8.82,
-   "end": 37.96,
+   "dur": 9.88,
+   "end": 39.02,
    "caps": [
     [
      28.39,
-     32.42,
+     30.2,
+     "Sit on a low-backed chair."
+    ],
+    [
+     30.2,
+     33.89,
      "Phone horizontal, at eye level, about one metre away."
     ],
     [
-     32.42,
-     34.24,
+     33.89,
+     35.56,
      "A plain wall behind you."
     ],
     [
-     34.24,
-     37.21,
+     35.56,
+     38.27,
      "A window in front of you, never behind."
     ]
    ]
   },
   {
    "id": "sound",
-   "start": 37.96,
-   "vo": 38.41,
+   "start": 39.02,
+   "vo": 39.47,
    "dur": 8.2,
-   "end": 47.36,
+   "end": 48.42,
    "caps": [
     [
-     38.41,
-     40.99,
+     39.47,
+     42.05,
      "Quiet room, fan off, door closed."
     ],
     [
-     40.99,
-     44.11,
+     42.05,
+     45.17,
      "Use a wired mic, or the phone's own mic."
     ],
     [
-     44.11,
-     46.61,
+     45.17,
+     47.67,
      "No AirPods or Bluetooth earbuds."
     ]
    ]
   },
   {
    "id": "settings",
-   "start": 47.36,
-   "vo": 47.81,
+   "start": 48.42,
+   "vo": 48.87,
    "dur": 7.08,
-   "end": 55.64,
+   "end": 56.7,
    "caps": [
     [
-     47.81,
-     52.71,
+     48.87,
+     53.77,
      "Set the camera to ten-eighty p, at thirty frames per second, with HDR off."
     ],
     [
-     52.71,
-     54.89,
+     53.77,
+     55.95,
      "Then lock the focus on your face."
     ]
    ]
   },
   {
    "id": "takes",
-   "start": 55.64,
-   "vo": 56.09,
+   "start": 56.7,
+   "vo": 57.15,
    "dur": 7.04,
-   "end": 63.88,
+   "end": 64.94,
    "caps": [
     [
-     56.09,
-     59.01,
+     57.15,
+     60.07,
      "Leave two seconds of silence before and after."
     ],
     [
-     59.01,
-     60.91,
+     60.07,
+     61.97,
      "Record two takes of each clip."
     ],
     [
-     60.91,
-     63.13,
+     61.97,
+     64.19,
      "And remember to blink, and breathe."
     ]
    ]
   },
   {
    "id": "send",
-   "start": 63.88,
-   "vo": 64.33,
-   "dur": 6.77,
-   "end": 71.85,
+   "start": 64.94,
+   "vo": 65.39,
+   "dur": 7.73,
+   "end": 73.87,
    "caps": [
     [
-     64.33,
-     66.94,
-     "Upload the original file to the Group 4 folder."
+     65.39,
+     71.76,
+     "Record your test clip on Wednesday, and upload the original file to the Group 4 folder by Wednesday evening."
     ],
     [
-     66.94,
-     68.21,
+     71.76,
+     73.12,
      "Never through WhatsApp."
-    ],
-    [
-     68.21,
-     71.1,
-     "The full guide and the teleprompter are on our site."
     ]
    ]
   }
  ],
- "total": 76.45
+ "total": 78.47
 }
