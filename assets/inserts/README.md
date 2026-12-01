@@ -7,9 +7,14 @@ Hands-only close-ups for transitions between presenters. AI-generated with Googl
 | `insert_cup_down_veo_6s.mp4` | Cup and saucer set down, steam rises: after the cold open, as the meeting starts |
 | `insert_cup_start.jpg` | Start frame used for it |
 | `insert_pen_tick_omni_6s.mp4` | Hand picks up the fountain pen and ticks the box: the first "Motion carried" (Gemini Omni 1.2 Flash, image-to-video) |
-| `insert_pen_start.jpg` | Start frame used for it |
+| `insert_pen_start.jpg` | Start frame used for it (also for the page turn) |
+| `insert_page_turn_omni_6s.mp4` | Hand turns one page in the open folder: into the vote. Page lifts at 2.3–3.2 s |
+| `insert_pen_down_omni_6s.mp4` | Hand lays the pen on the closed folder: before the close. Use from 0.9 s (the first second is unstable); pen touches at 1.6 s |
+| `insert_pendown_start.jpg` | Start frame used for it |
 
-Veo Lite renders at 720p (this copy is upscaled to 1080p). Planned: pen tick (first "Motion carried"), page turn (into the vote), pen down (before the close).
+Veo Lite and Omni render at 720p (these copies are upscaled to 1080p/30 fps). A "room life" loop on the props plate (steam, lamp) was tried and rejected: Omni drew cartoon smoke rising in front of the presenter. Lamp breathing is done in the compositor instead (`video/scripts/v2/composite_seat.py`).
+
+Sound sync points: cup settles 1.4 s (`sfx_cup_clink.wav`), page lifts ~2.3 s (`sfx_paper_slide.wav`), tick 2.9 s (`sfx_pen_stroke.wav`), pen down 1.6 s (`sfx_pen_tap.wav`).
 
 ## How to generate more (no Higgsfield credits needed)
 
