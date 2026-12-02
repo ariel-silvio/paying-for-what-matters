@@ -106,11 +106,11 @@ Paying for What Matters · EMBA 2025 S1 cohort · for all four deliverables: the
 - **Room:** wood-panelled boardroom at dusk. Warm brass table lamps with amber shades, a tall window with dark curtains and cool dusk light, a polished dark-oak table. Calm, premium documentary look, shallow depth of field.
 - **Camera = the CEO.** Presenters sit across the table and speak to the lens. The table edge is always in front of them.
 - **One seat per presenter**, so the film never looks static:
-  - **Seat A** (Speaker A, opens): high-back black leather chair with brass studs, right third, lamp in the foreground.
+  - **Seat A** (Speaker A, opens): high-back black leather chair with brass studs, facing the camera, right third, lamp in the foreground.
   - **Seat B** (Speaker B, resolutions): wing-back chairman's chair, centre, folder with pen and a white cup in the foreground.
   - **Seat C** (Speaker C, verdict): dark brown Chesterfield wing chair, left third, by the window.
-- **Presenter size:** head 16–21% of the frame height in the wide shot, 24–31% in the close-up. Shoulders at most about 0.85 of the chair width.
-- **Grade:** presenters about −0.45 stop, warm; cool side toward the window, warm side toward the lamps; contact shadow on the chair; the same film grain as the room.
+- **Presenter size:** head 16–21% of the frame height in the wide shot, 24–31% in the close-up. Shoulders at most about 0.85 of the chair width. Hair top just under the chair's top rail (about 3 head heights above the table), never sunk into the seat. The chair faces the camera when the presenter does.
+- **Grade:** presenters about −0.45 stop, warm (dark clothes: less, with shadows lifted and a faint warm rim from the lamp side so they don't merge with the leather); cool side toward the window, warm side toward the lamps; contact shadow on the chair; the same film grain as the room.
 - **Wardrobe:** navy, charcoal or black jacket over a plain shirt. No logos, stripes or bright colours.
 - **Props:** dark leather folder, black fountain pen, white cup and saucer, water carafe. Nothing branded.
 - **Inserts (between speakers):** hands-only close-ups at the table: cup set down, page turn, pen ticks the box ("Motion carried"), pen laid down. Navy sleeve, white cuff. Never a face.
@@ -119,7 +119,7 @@ Paying for What Matters · EMBA 2025 S1 cohort · for all four deliverables: the
 ## 7. Motion and sound
 
 - **Graphics (video frames, infographic, cover images):** only **fades** and **line draws**. 0.4–1.1 s, ease-out (cubic-bezier .22,.61,.36,1). No bounce, zoom, spin, whoosh, glitch or kinetic typography.
-- **Camera (photo scenes only):** about 4 s wide, then a cut to a 1.5× close-up on a pause between sentences, with a slow push from 1.00 to 1.03. No other camera moves.
+- **Camera (photo scenes only):** about 4 s wide, then a cut to a 1.5× close-up on a pause between sentences, with a slow push from 1.00 to 1.03 (up to 1.12 on a take longer than 15 s, eased and landing on the last line). No other camera moves.
 - **Sound:** voices at −16 LUFS (cleaned: high-pass, noise reduction, de-esser, light compression). Room tone under everything. A quiet piano and strings bed, no drums, no vocals, about 24 dB under the voice and fuller between voices. Real-world effects on the frame: cup clink, page turn, pen stroke on "Motion carried", pen tap. A touch of room echo on effects. No whooshes, risers or hits.
 
 ## 8. Voice and copy
