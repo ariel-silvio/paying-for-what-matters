@@ -7,7 +7,7 @@
 <link rel="alternate icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Board Meeting Branding Options</title>
+<title>Measured Brand Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Archivo:wght@400;500;600&display=swap">
 <style>
@@ -72,6 +72,35 @@ td:first-child{color:var(--muted)}
   background:repeating-linear-gradient(to bottom,var(--v-hair) 0 .12cqw,transparent .12cqw 1.6cqw)}
 .ruler::after{content:"";position:absolute;left:0;width:1.6cqw;height:.18cqw;background:var(--v-copper);top:var(--mark,40%)}
 .hair{position:absolute;z-index:3;height:.14cqw;background:var(--v-copper)}
+/* deliverable mock-ups: Guide pages (paper), infographic (graphite), article cover */
+.dlv{display:grid;grid-template-columns:1fr 1fr 1fr 1.9fr;gap:16px;align-items:end}
+@media (max-width:900px){.dlv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg{position:relative;aspect-ratio:210/297;container-type:inline-size;background:#F4F1EB;color:#17171A;border:1px solid #D9D3C8;overflow:hidden;font-family:var(--ui)}
+.pg *{margin:0}
+.pg .k{position:absolute;font:600 2.6cqw/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#625E58}
+.pg .k .c,.pg em{color:#9A5B2E}
+.pg .t{position:absolute;font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+.pg .t em{font-style:italic}
+.pg .hl{position:absolute;height:max(2px,.6cqw);background:#9A5B2E}
+.pg .rl{position:absolute;left:5cqw;top:10cqw;bottom:10cqw;width:2.4cqw;background:repeating-linear-gradient(to bottom,#D9D3C8 0 .3cqw,transparent .3cqw 3cqw)}
+.pg .rl::after{content:"";position:absolute;left:0;width:3.2cqw;height:.45cqw;background:#9A5B2E;top:var(--m,30%)}
+.pg ol{position:absolute;left:14cqw;right:10cqw;list-style:none;padding:0;display:grid;gap:5cqw}
+.pg li{display:grid;grid-template-columns:9cqw 1fr;gap:1cqw}
+.pg li b{font:500 3cqw/1.3 var(--ui);color:#625E58;font-variant-numeric:tabular-nums}
+.pg li span{font:400 4.2cqw/1.2 var(--serif)}
+.pg li small{display:block;font:400 2.7cqw/1.45 var(--ui);color:#625E58;margin-top:1.2cqw}
+.ig{position:relative;aspect-ratio:4/5;container-type:inline-size;background:#141417;color:#ECE7DF;overflow:hidden;font-family:var(--ui)}
+.ig *{margin:0}
+.ig::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.ig .k{position:absolute;font:500 2.5cqw/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:#A39E96}
+.ig .k .c{color:#C2814F}
+.ig .t{position:absolute;font-family:var(--serif);font-weight:400;line-height:1.02}
+.ig .t em{font-style:italic;color:#C2814F}
+.ig ol{position:absolute;left:14cqw;right:8cqw;top:44cqw;list-style:none;padding:0;display:grid;gap:5.2cqw}
+.ig li{display:grid;grid-template-columns:8cqw 1fr;font:400 4.3cqw/1.15 var(--serif);color:#ECE7DF}
+.ig li b{font:500 2.8cqw/1.6 var(--ui);color:#A39E96;font-variant-numeric:tabular-nums}
+.ig li.top b,.ig li.top{color:#C2814F}
+.ig .rl{position:absolute;left:6cqw;top:44cqw;bottom:14cqw;width:2cqw;background:repeating-linear-gradient(to bottom,#34343B 0 .3cqw,transparent .3cqw 2.6cqw)}
 /* boardroom photo frames: real plate behind, graphite fall-off on the text side */
 .photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,20,23,.88) 0%,rgba(20,20,23,.55) 34%,rgba(20,20,23,0) 58%)}
@@ -115,15 +144,72 @@ td:first-child{color:var(--muted)}
 <div class="wrap">
 <header>
   <p style="margin:0 0 18px"><a href="../index.html" style="color:var(--muted);text-decoration:none;font-size:.85rem">← All materials</a></p>
-  <p class="eyebrow">Option C, refined · Class video brand</p>
+  <p class="eyebrow">Brand kit · The Guide, the video, the infographic and the article</p>
   <h1>Measured. <em>Because measurement</em> changes behaviour.</h1>
   <p class="lede">This is Option C with everything that looked like a generic tech template taken out. The look now comes from Murphy's line in the case: <i>"speeches don't change behavior; measurement does."</i> A thin ruler, precise hairlines and a vote shown as a measured scale carry the "AI era" idea. Gadget graphics, glow and dot grids are gone. The type is editorial, the colour is warm, and copper is the one human accent.</p>
   <div class="dl" role="group" aria-label="Brand kit for AI tools">
-    <div class="dl-txt"><b>Brand kit for AI tools</b><span>One Markdown file with every rule: colours, fonts, layout, components, motion, copy and a ready-made prompt. Add it to ChatGPT, Claude, Gemini, Canva or Gamma as context.</span></div>
+    <div class="dl-txt"><b>Brand kit for AI tools</b><span>One Markdown file with every rule for all four deliverables: colours, fonts, layout, components, the boardroom, motion, sound, copy and ready-made prompts. Add it to ChatGPT, Claude, Gemini, Canva or Gamma as context.</span></div>
     <div class="dl-act"><a class="dl-btn primary" href="BRAND.md" download="Measured-brand-kit.md">Download BRAND.md</a><button class="dl-btn" type="button" id="copyMd">Copy text</button><a class="dl-btn" href="BRAND.md" target="_blank" rel="noopener">View</a></div>
     <p class="dl-msg" id="copyMsg" aria-live="polite"></p>
   </div>
 </header>
+
+<section id="deliverables">
+  <h2>One look, four deliverables</h2>
+  <p class="sub">The Guide, the video, the infographic and the article are one piece. They share the title wording, the rule wording and numbering, the fonts and the single copper accent. Paper for the Guide; graphite for the screen pieces. Rule texts below are Saja's draft and stay placeholders until the Pay Council agrees them.</p>
+  <div class="dlv">
+    <figure><div class="pg">
+      <p class="k" style="left:10cqw;top:10cqw">The EMBA 2025 S1 cohort</p>
+      <p class="t" style="left:10cqw;right:10cqw;top:30cqw;font-size:12cqw">Paying for <em>What Matters</em></p>
+      <div class="hl" style="left:10cqw;top:63cqw;width:30cqw"></div>
+      <p style="position:absolute;left:10cqw;right:12cqw;top:67cqw;font:400 4cqw/1.4 var(--ui);color:#625E58">The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era</p>
+      <p class="k" style="left:10cqw;bottom:10cqw">IE Business School <span class="c">·</span> 2026</p>
+    </div><figcaption><b>Guide · cover</b><span>A4</span></figcaption></figure>
+    <figure><div class="pg">
+      <div class="rl" style="--m:12%"></div>
+      <p class="k" style="left:14cqw;top:10cqw">The Golden Rules</p>
+      <p class="t" style="left:14cqw;right:10cqw;top:16cqw;font-size:7cqw">Five rules, <em>agreed</em> by the cohort.</p>
+      <ol style="top:40cqw">
+        <li><b>01</b><span>Know who loses before anyone else does.<small>Run the numbers, then talk to the biggest losers one-on-one.</small></span></li>
+        <li><b>02</b><span>Let the affected design the change.</span></li>
+        <li><b>03</b><span>Sell a bigger pie, not a new split.</span></li>
+        <li><b>04</b><span>Assume people will game it.</span></li>
+      </ol>
+    </div><figcaption><b>Guide · rules page</b><span>A4</span></figcaption></figure>
+    <figure><div class="ig">
+      <p class="k" style="left:8cqw;top:8cqw">Golden Rules <span class="c">·</span> EMBA 2025 S1</p>
+      <p class="t" style="left:8cqw;right:8cqw;top:15cqw;font-size:9.4cqw">Paying for <i>What Matters</i></p>
+      <p style="position:absolute;left:8cqw;right:14cqw;top:34cqw;font:400 3.2cqw/1.4 var(--ui);color:#A39E96">The cohort's compensation playbook for the AI era</p>
+      <div class="rl"></div>
+      <ol>
+        <li class="top"><b>01</b><span>Know who loses before anyone else does.<span style="display:block;margin-top:1cqw;font:500 2.3cqw/1.2 var(--ui);letter-spacing:.2em;text-transform:uppercase">Most relevant</span></span></li>
+        <li><b>02</b>Let the affected design the change.</li>
+        <li><b>03</b>Sell a bigger pie, not a new split.</li>
+        <li><b>04</b>Assume people will game it.</li>
+        <li><b>05</b>AI explains and detects. Humans judge.</li>
+      </ol>
+      <p class="k" style="left:8cqw;bottom:7cqw">Which rule would your CEO reject?</p>
+    </div><figcaption><b>LinkedIn infographic</b><span>1080 × 1350</span></figcaption></figure>
+    <figure><div class="f">
+      <img class="photo" src="img/f_close_chair.jpg" alt="Article cover: the empty chair with the guide title"><div class="shade"></div>
+      <div class="ruler" style="--mark:30%"></div>
+      <p class="ab lbl" style="left:8cqw;top:9cqw">The EMBA 2025 S1 cohort</p>
+      <p class="ab disp" style="left:8cqw;top:16cqw;width:44cqw;font-size:6.4cqw">Paying for<br><em>What Matters</em></p>
+      <div class="ab hair" style="left:8cqw;top:35cqw;width:30cqw"></div>
+      <p class="ab body" style="left:8cqw;top:37.5cqw;width:36cqw">The cohort's compensation playbook for the AI era</p>
+    </div><figcaption><b>LinkedIn article · cover image</b><span>1920 × 1080</span></figcaption></figure>
+  </div>
+  <div class="cmp" style="margin-top:22px"><table>
+    <thead><tr><th>Deliverable</th><th>Owner</th><th>Format</th><th>How the brand applies</th></tr></thead>
+    <tbody>
+      <tr><td>The Guide</td><td>Group 1</td><td>A4 portrait, PDF (built in Google Docs or Word)</td><td>Paper <b>#F4F1EB</b> or white, Ink text, one copper accent per page. Cover: small label, title in Newsreader with "What Matters" in copper italic, copper hairline, subtitle. Chapters open with a label (<code>CHAPTER 01 · WHAT SHOULD WE REWARD?</code>) and a serif headline. Rules numbered <code>1.1</code>–<code>1.5</code> per chapter; the Golden Rules <code>01</code>–<code>05</code> on their own page, the most relevant marked in copper after the vote. Headlines 24–40 pt Newsreader, body 10.5 pt Archivo, 1.45 line spacing, 25 mm margins.</td></tr>
+      <tr><td>The video</td><td>Group 4</td><td>16:9, 1920×1080, 5 min</td><td>Everything on this page: the six frames, the boardroom, motion and sound.</td></tr>
+      <tr><td>LinkedIn infographic</td><td>Group 3</td><td>4:5 portrait, 1080×1350 PNG</td><td>Graphite with grain. Label, title, one line of subtitle, then the five rules down the ruler spine, numbered <code>01</code>–<code>05</code>. The copper goes to the most relevant rule only, labelled "Most relevant"; the title stays Bone italic here. The CEO question at the foot. Text at least 30 px; 8% margins; no photos of people, no logos.</td></tr>
+      <tr><td>LinkedIn article</td><td>Group 3</td><td>300–400 words, cover 1920×1080</td><td>Cover: the empty-chair still with the title (above), or the video's title card. Text: open with the Grand Central story, then the main lesson, three of the rules in the same wording and numbers as the Guide, and close with "Which rule would your CEO reject?" Same title wording as the Guide and video.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Fonts: Newsreader and Archivo are free on Google Fonts. In Google Docs use Font → More fonts. If a tool doesn't have them, use Georgia for headlines and Arial for text, never a third font.</p>
+</section>
 
 <section>
   <h2>The six frames, in order</h2>
@@ -271,7 +357,7 @@ td:first-child{color:var(--muted)}
       </ul>
     </div>
   </div>
-  <p class="note">Group 3 can reuse this palette and type for the portrait LinkedIn infographic: Bone on Graphite, five rules down a measured ruler, with the most relevant marked in copper. That way the video and the post look like one piece.</p>
+  <p class="note">The same palette and type carry the Guide (on paper), the infographic and the article cover: see <a href="#deliverables">One look, four deliverables</a>.</p>
 </section>
 
 <section id="linkedin">
