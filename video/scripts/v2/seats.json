@@ -33,10 +33,10 @@
     120
    ]
   ],
-  "scale": 0.38,
+  "scale": 0.337,
   "cx": 1430,
-  "headtop": 400,
-  "sh": 1300,
+  "headtop": 455,
+  "sh": 1240,
   "mcu": [
    1280,
    640
@@ -69,13 +69,13 @@
     140
    ]
   ],
-  "scale": 0.39,
+  "scale": 0.345,
   "cx": 1228,
-  "headtop": 305,
+  "headtop": 325,
   "sh": 1200,
   "mcu": [
    1228,
-   580
+   590
   ]
  },
  "C_abdurahman": {
@@ -107,5 +107,6 @@
    640,
    540
   ]
- }
+ },
+ "_sizes": "Checked: head height 16-21% of frame in the wide, 24-31% in the close-up; shoulders 0.83-0.85 of the chair width (above ~0.9 the chair looks too small)."
 }
