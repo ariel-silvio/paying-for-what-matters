@@ -72,6 +72,14 @@ td:first-child{color:var(--muted)}
   background:repeating-linear-gradient(to bottom,var(--v-hair) 0 .12cqw,transparent .12cqw 1.6cqw)}
 .ruler::after{content:"";position:absolute;left:0;width:1.6cqw;height:.18cqw;background:var(--v-copper);top:var(--mark,40%)}
 .hair{position:absolute;z-index:3;height:.14cqw;background:var(--v-copper)}
+/* boardroom photo frames: real plate behind, graphite fall-off on the text side */
+.photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,20,23,.88) 0%,rgba(20,20,23,.55) 34%,rgba(20,20,23,0) 58%)}
+.room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.room figure{margin:0}.room img{width:100%;height:auto;display:block;border-radius:3px}
+.room figcaption{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}.room figcaption b{color:var(--text,inherit);display:block}
+.ins{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.room,.ins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* presenter area: full-bleed right side, faded into the ground */
 .pres{position:absolute;z-index:1;top:0;bottom:0;right:0;width:46%;
   background:linear-gradient(90deg,var(--v-ground) 0%,rgba(20,20,23,0) 38%),linear-gradient(180deg,#2B2A2E,#232227)}
@@ -132,24 +140,24 @@ td:first-child{color:var(--muted)}
 
     <!-- 2 Title -->
     <figure><div class="f">
-      <div class="pres"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#3A383D"/><path d="M8 110c0-28 18-46 42-46s42 18 42 46z" fill="#3A383D"/></svg><span>Speaker A</span></div>
+      <img class="photo" src="img/f_title_seatA.jpg" alt="Seat A in the boardroom: studded leather chair on the right, lamp in the foreground"><div class="shade"></div>
       <div class="ruler" style="--mark:18%"></div>
       <p class="ab lbl" style="left:8cqw;top:9cqw">Board meeting <span class="c">·</span> Item 01</p>
       <p class="ab disp" style="left:8cqw;top:16cqw;width:46cqw;font-size:6.4cqw">Paying for<br><em>What Matters</em></p>
       <div class="ab hair draw" style="left:8cqw;top:35cqw;width:30cqw"></div>
       <p class="ab body" style="left:8cqw;top:37.5cqw;width:38cqw">The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era</p>
-    </div><figcaption><b>Title</b><span class="num">0:12 – 0:35</span></figcaption></figure>
+    </div><figcaption><b>Title · Speaker A in seat A</b><span class="num">0:12 – 0:35</span></figcaption></figure>
 
     <!-- 3 Resolution -->
     <figure><div class="f">
-      <div class="pres"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#3A383D"/><path d="M8 110c0-28 18-46 42-46s42 18 42 46z" fill="#3A383D"/></svg><span>Speaker B</span></div>
+      <img class="photo" src="img/f_res_shahenda.jpg" alt="Shahenda Talaat seated in the wing-back chair, seat B"><div class="shade"></div>
       <div class="ruler" style="--mark:52%"></div>
       <p class="ab lbl num" style="left:8cqw;top:9cqw">Resolution <span class="c">03</span> / 05</p>
       <p class="ab disp" style="left:8cqw;top:15cqw;width:44cqw;font-size:4.4cqw">Reward the <em>judgement</em>, not just the output.</p>
       <p class="ab body" style="left:8cqw;top:32cqw;width:38cqw">When AI does the work, people are paid for the calls only they can make.</p>
       <div class="ab hair draw" style="left:8cqw;top:44.5cqw;width:30cqw"></div>
       <p class="ab lbl" style="left:8cqw;top:46.6cqw;color:var(--v-copper)">Motion carried</p>
-    </div><figcaption><b>Golden Rule · ×5</b><span class="num">0:35 – 3:20</span></figcaption></figure>
+    </div><figcaption><b>Golden Rule ×5 · Speaker B in seat B</b><span class="num">0:35 – 3:20</span></figcaption></figure>
 
     <!-- 4 Verdict -->
     <figure><div class="f">
@@ -173,21 +181,44 @@ td:first-child{color:var(--muted)}
     </div><figcaption><b>Verdict · Speaker C</b><span class="num">3:20 – 4:45</span></figcaption></figure>
 
     <!-- 5 Lower third -->
-    <figure><div class="f" style="background:linear-gradient(180deg,#2E2D31,#211F24)">
-      <svg class="ab" viewBox="0 0 100 110" aria-hidden="true" style="left:50%;transform:translateX(-50%);bottom:0;width:30cqw;opacity:.45"><circle cx="50" cy="34" r="20" fill="#3E3C41"/><path d="M8 110c0-28 18-46 42-46s42 18 42 46z" fill="#3E3C41"/></svg>
-      <div class="ab" style="left:0;right:0;bottom:0;height:22cqw;background:linear-gradient(0deg,rgba(14,14,16,.85),transparent)"></div>
-      <p class="ab disp" style="left:8cqw;bottom:9.4cqw;font-size:3cqw">[Presenter name]</p>
-      <div class="ab hair draw" style="left:8cqw;bottom:8cqw;width:14cqw"></div>
-      <p class="ab lbl" style="left:8cqw;bottom:5.4cqw">Group 1 <span class="c">·</span> The Architects</p>
-    </div><figcaption><b>Lower third · on first appearance</b><span>4 s</span></figcaption></figure>
+    <figure><div class="f">
+      <img class="photo" src="img/f_lt_abdurahman.jpg" alt="Abdurahman Azzahrani in seat C, close-up, with his lower third">
+    </div><figcaption><b>Lower third · close-up, first appearance</b><span>about 5 s</span></figcaption></figure>
 
     <!-- 6 Close -->
-    <figure><div class="f" style="background:radial-gradient(80% 70% at 50% 60%,#232227,#141417)">
-      <svg class="ab" viewBox="0 0 120 120" aria-hidden="true" style="left:50%;transform:translateX(-50%);top:9cqw;width:16cqw;opacity:.7"><rect x="30" y="8" width="60" height="62" rx="10" fill="#2E2D32"/><rect x="22" y="66" width="76" height="16" rx="6" fill="#36353A"/><rect x="56" y="82" width="8" height="24" fill="#2A292E"/><rect x="36" y="104" width="48" height="5" rx="2.5" fill="#2A292E"/></svg>
-      <p class="ab disp" style="left:0;right:0;top:33cqw;text-align:center;font-size:4cqw">Which rule would <em>your CEO</em> reject?</p>
-      <p class="ab lbl" style="left:0;right:0;top:44cqw;text-align:center">Presented by the <span class="c">EMBA 2025 S1 cohort</span></p>
+    <figure><div class="f">
+      <img class="photo" src="img/f_close_chair.jpg" alt="The empty CEO chair at the head of the table"><div class="ab" style="inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,20,23,.92) 18%,rgba(20,20,23,.35) 60%,rgba(20,20,23,.1))"></div>
+      <p class="ab disp" style="left:0;right:0;top:38cqw;text-align:center;font-size:4cqw">Which rule would <em>your CEO</em> reject?</p>
+      <p class="ab lbl" style="left:0;right:0;top:48cqw;text-align:center">Presented by the <span class="c">EMBA 2025 S1 cohort</span></p>
     </div><figcaption><b>Close · the empty chair</b><span class="num">4:45 – 4:58</span></figcaption></figure>
   </div>
+</section>
+
+<section>
+  <h2>The boardroom</h2>
+  <p class="sub">The graphics sit on top of one photographic world: a wood-panelled boardroom at dusk, warm lamps, a cool window. Every presenter is seated at the table, facing the camera, which is the CEO. Each has their own seat, chair and angle, so the film never looks static.</p>
+  <div class="room">
+    <figure><img src="img/seat_A_turky.jpg" alt="Seat A: studded black leather chair, right third" loading="lazy"><figcaption><b>Seat A · Turky Abumadini</b>Studded black leather chair, right third, lamp in the foreground. Opens the meeting.</figcaption></figure>
+    <figure><img src="img/seat_B_shahenda.jpg" alt="Seat B: wing-back chairman's chair, centre" loading="lazy"><figcaption><b>Seat B · Shahenda Talaat</b>Wing-back chairman's chair, centre, folder and cup in front. The five resolutions.</figcaption></figure>
+    <figure><img src="img/seat_C_abdurahman.jpg" alt="Seat C: Chesterfield wing chair by the window" loading="lazy"><figcaption><b>Seat C · Abdurahman Azzahrani</b>Chesterfield wing chair, left third, by the window. The verdict.</figcaption></figure>
+  </div>
+  <div class="room ins">
+    <figure><img src="img/ins_cup.jpg" alt="Hand sets a coffee cup down" loading="lazy"><figcaption><b>Cup down</b>The meeting starts</figcaption></figure>
+    <figure><img src="img/ins_turn.jpg" alt="Hand turns a page in the folder" loading="lazy"><figcaption><b>Page turn</b>Into the vote</figcaption></figure>
+    <figure><img src="img/ins_tick.jpg" alt="Pen ticks the box, Motion carried" loading="lazy"><figcaption><b>Pen tick</b>"Motion carried"</figcaption></figure>
+    <figure><img src="img/ins_down.jpg" alt="Pen laid on the closed folder" loading="lazy"><figcaption><b>Pen down</b>Before the close</figcaption></figure>
+  </div>
+  <div class="cmp"><table>
+    <thead><tr><th>Element</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Grade</td><td>Warm and slightly dark: presenters graded −0.45 stop toward the lamps, cool light from the window side, warm from the lamp side, matching film grain.</td></tr>
+      <tr><td>Presenter size</td><td>Head 16–21% of the frame height in the wide, 24–31% in the close-up. Shoulders no more than about 0.85 of the chair width, so the chair never looks too small.</td></tr>
+      <tr><td>Camera</td><td>About 4 s wide, then a cut to a 1.5× close-up with a slow push (1.00 → 1.03). Cut on a pause between sentences.</td></tr>
+      <tr><td>Wardrobe</td><td>Navy, charcoal or black jacket over a plain shirt. No logos, stripes or bright colours. Light shirts alone look flat in the dark room.</td></tr>
+      <tr><td>Inserts</td><td>Hands only, never a face. A navy sleeve and white cuff, no readable text, no logos, natural hands. AI-generated from our own start frames, checked frame by frame.</td></tr>
+      <tr><td>Sound</td><td>Voices at −16 LUFS. Music bed about 24 dB under voices, fuller between them. Sound effects with a touch of room echo, never louder than the voice.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section>
@@ -200,7 +231,7 @@ td:first-child{color:var(--muted)}
       <tr><td>Labels</td><td>Pill-shaped chips</td><td>Small capitals with wide spacing, no boxes</td><td>Pills are UI furniture. Small caps are how printed minutes and reports label things.</td></tr>
       <tr><td>Approval</td><td>Copper "Approved" chip</td><td>A copper hairline draws under the rule, then <b>"Motion carried"</b></td><td>"Carried" is the real phrase used in board minutes. A draw-on line is quieter and more confident than a stamp.</td></tr>
       <tr><td>Vote</td><td>Segmented progress bar</td><td>A measured scale with 22 ticks, one per member, and a marker</td><td>Puts the "measurement does" idea into the graphic. The least relevant rule is in steel, not red, because it's still an approved rule.</td></tr>
-      <tr><td>Presenter</td><td>Rounded box</td><td>Full-height on the right, fading into the background</td><td>Feels filmed, not pasted into a slide. It also hides the edges if the background removal isn't perfect.</td></tr>
+      <tr><td>Presenter</td><td>Rounded box</td><td>Seated at the board table: their own chair and camera angle, the table edge in front, the room's warm light on them</td><td>Feels filmed in one room, not pasted into a slide. The camera is the CEO, so the presenter speaks across the table to them.</td></tr>
       <tr><td>Signature detail</td><td>None</td><td>A thin ruler on the left edge, with a copper mark that moves down as the meeting progresses</td><td>A quiet progress bar for the whole video that only this subject would have.</td></tr>
     </tbody>
   </table></div>
@@ -233,8 +264,8 @@ td:first-child{color:var(--muted)}
       <ul>
         <li><b>One copper moment per frame.</b> If two things are copper, one of them is wrong.</li>
         <li><b>One left edge.</b> All text sits on the 8% margin line.</li>
-        <li><b>Motion:</b> fades and line draws only, 0.4–1.1 s, easing out. No bounce, zoom or spin.</li>
-        <li><b>Sound:</b> one soft paper-and-pen sound when a motion is carried. No whooshes.</li>
+        <li><b>Motion:</b> graphics only fade and draw, 0.4–1.1 s, easing out. No bounce, zoom or spin. The camera may cut from wide to close-up and push in slowly (3% max).</li>
+        <li><b>Sound:</b> room tone under everything, a quiet piano bed ducked under voices, and real-world sounds on the frame: cup, page, pen. No whooshes or hits.</li>
         <li><b>Captions:</b> Archivo in Bone, no box, a light shadow, 2 lines max, no word highlighting.</li>
         <li><b>Never:</b> glow, gradients on text, emojis, stock "AI brain" images, money imagery.</li>
       </ul>
