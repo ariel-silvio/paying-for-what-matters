@@ -11,7 +11,7 @@ How a presenter's phone clip becomes "seated at the board table". It was first u
    - The presenter, graded: −0.45 stop exposure, warm, cool window side on the left and warm lamp side on the right, gentle contrast, 0.6 px soften, the shirt bottom stretched so the table edge cuts it.
    - The table edge in front of the presenter.
    - Grain.
-   - Camera: wide for 4 s, then a 1.5× punch-in with a 1.00→1.03 push.
+   - Camera: wide for 4 s, then a 1.5× punch-in with a 1.00→1.03 push. On takes longer than 15 s the push can go up to 1.12, eased, landing on the last line.
    - Lower third in the close-up.
    - Placement: head top at y≈300 (1080p), shoulders inside the wings (scale 0.41 of a 1080p source).
 4. **Inserts**: `omni_request.py <start.jpg> "<prompt>" req.json`, then `omni_generate.py`, then `omni_extract.py`. See `assets/inserts/README.md`.
@@ -35,3 +35,14 @@ So the film doesn't look static, each presenter has their own seat, chair and ca
 | C | Abdurahman (verdict) | dark brown Chesterfield wing chair | left third, by the window |
 
 `composite_seat_any.py <config.json> <out.mp4> [preview frames]` takes one seat from `seats.json` plus the clip settings (`fg`, `src_cx`, `src_top`, `t0`, `dur`, `wide`, `lt`, `lt_out`, `pv`, `S`).
+
+## Clips framed too tight (Turky)
+
+When a presenter's clip ends at the shoulders, the body cannot reach the table edge. `composite_seat_ext.py <config.json> <out.mp4>` fixes that:
+
+1. Take one clean still from the clip and outpaint it down to the waist with `gemini-3-pro-image` (prompt: keep the face pixel-identical, shoulders continue their slope, arms hang straight, silhouette does not widen).
+2. Matte that still once with RVM and align it to the source by block matching.
+3. For each frame, blend the live matte into the still's torso across a seam (rows 985–1065), re-centred on the shoulder line so it follows small sways.
+4. Grade for a dark shirt: shadow lift (gamma 0.88), a faint warm rim from the lamp side (0.2) and a defringe that pulls the light wall colour out of the edges.
+
+Placement rule: the hair top sits just under the chair's top rail, about 3 head heights above the table. Shoulders at most 0.85 of the chair back, and the chair faces the camera when the presenter does.
