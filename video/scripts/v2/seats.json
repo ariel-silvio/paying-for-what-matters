@@ -1,0 +1,111 @@
+{
+ "_note": "Geometry in 1080p pixels. edge = two points on the far table edge (the occluder line). cx/headtop = where the presenter's face centre and hair top go. scale = presenter size for a 1080p head-and-shoulders source. mcu = centre of the 1.5x close-up crop.",
+ "A_turky": {
+  "plate": "assets/plates/seat_A_turky_full.jpg",
+  "chair": "high-back black leather, brass studs, 3/4 to camera",
+  "edge": [
+   [
+    1300,
+    772
+   ],
+   [
+    1550,
+    800
+   ]
+  ],
+  "lamps": [
+   [
+    470,
+    360,
+    120,
+    100
+   ],
+   [
+    60,
+    430,
+    80,
+    80
+   ],
+   [
+    1840,
+    240,
+    140,
+    120
+   ]
+  ],
+  "scale": 0.38,
+  "cx": 1430,
+  "headtop": 400,
+  "sh": 1300,
+  "mcu": [
+   1280,
+   640
+  ]
+ },
+ "B_shahenda": {
+  "plate": "assets/plates/seat_B_shahenda_full.jpg",
+  "chair": "wing-back chairman's chair, centre",
+  "edge": [
+   [
+    900,
+    681
+   ],
+   [
+    1900,
+    701
+   ]
+  ],
+  "lamps": [
+   [
+    850,
+    370,
+    170,
+    140
+   ],
+   [
+    1708,
+    355,
+    180,
+    140
+   ]
+  ],
+  "scale": 0.39,
+  "cx": 1228,
+  "headtop": 305,
+  "sh": 1200,
+  "mcu": [
+   1228,
+   580
+  ]
+ },
+ "C_abdurahman": {
+  "plate": "assets/plates/seat_C_abdurahman_full.jpg",
+  "chair": "dark brown Chesterfield wing chair, left, by the window",
+  "edge": [
+   [
+    200,
+    728
+   ],
+   [
+    900,
+    687
+   ]
+  ],
+  "lamps": [
+   [
+    226,
+    340,
+    140,
+    120
+   ]
+  ],
+  "scale": 0.41,
+  "cx": 588,
+  "headtop": 300,
+  "sh": 1260,
+  "mcu": [
+   640,
+   540
+  ]
+ }
+}
