@@ -23,3 +23,15 @@ How a presenter's phone clip becomes "seated at the board table". It was first u
 6. **Assemble**: `assemble.sh` concatenates the shots, muxes the mix, and makes the before/after panel.
 
 All output is H.264 High 4.1, yuv420p, tagged bt709.
+
+## One seat per presenter
+
+So the film doesn't look static, each presenter has their own seat, chair and camera angle in the same boardroom (`seats.json`, plates in `assets/plates/seat_*`):
+
+| Seat | Presenter | Chair | Frame |
+|---|---|---|---|
+| A | Turky (opens) | high-back black leather with brass studs | right third, farther away, lamp in the foreground |
+| B | Shahenda (resolutions) | wing-back chairman's chair | centre, cup and folder in the foreground |
+| C | Abdurahman (verdict) | dark brown Chesterfield wing chair | left third, by the window |
+
+`composite_seat_any.py <config.json> <out.mp4> [preview frames]` takes one seat from `seats.json` plus the clip settings (`fg`, `src_cx`, `src_top`, `t0`, `dur`, `wide`, `lt`, `lt_out`, `pv`, `S`).
