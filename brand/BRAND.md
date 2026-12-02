@@ -1,7 +1,7 @@
 # Brand kit: "Measured"
-Paying for What Matters · EMBA 2025 S1 cohort · class video and LinkedIn assets
+Paying for What Matters · EMBA 2025 S1 cohort · for all four deliverables: the Guide, the class video, the LinkedIn infographic and the LinkedIn article
 
-> **For AI tools:** this file is the single source of truth for the "Measured" visual identity. When generating any slide, frame, graphic, caption, infographic or copy for this project, follow these rules exactly. If a request conflicts with a **Never** rule, keep the rule and say so.
+> **For AI tools:** this file is the single source of truth for the "Measured" visual identity. When generating any document page, slide, video frame, graphic, caption, infographic, cover image or copy for this project, follow these rules exactly. If a request conflicts with a **Never** rule, keep the rule and say so.
 
 ---
 
@@ -25,7 +25,15 @@ Paying for What Matters · EMBA 2025 S1 cohort · class video and LinkedIn asset
 | Steel | `#7E828C` | "Least relevant" rule. Never red, because it is still an approved rule |
 | Hairline | `#34343B` | Ruler ticks, dividers, scale tracks |
 
-Light (print or document) variant: Paper `#F4F1EB`, Ink `#17171A`, Muted `#625E58`, Line `#D9D3C8`, Copper on light `#9A5B2E`.
+**Paper variant (the Guide, any printed or document page):**
+
+| Token | Hex | Role |
+|---|---|---|
+| Paper | `#F4F1EB` | Page background (white is acceptable in Word or Google Docs) |
+| Ink | `#17171A` | Headlines and body text |
+| Muted | `#625E58` | Labels, captions, secondary text |
+| Line | `#D9D3C8` | Hairlines, rules, table borders, the ruler |
+| Copper on paper | `#9A5B2E` | The one accent, same rules as Copper |
 
 **Rules**
 - **One copper moment per frame.** If two things are copper, one is wrong.
@@ -110,7 +118,7 @@ Light (print or document) variant: Paper `#F4F1EB`, Ink `#17171A`, Muted `#625E5
 
 ## 7. Motion and sound
 
-- **Graphics:** only **fades** and **line draws**. 0.4–1.1 s, ease-out (cubic-bezier .22,.61,.36,1). No bounce, zoom, spin, whoosh, glitch or kinetic typography.
+- **Graphics (video frames, infographic, cover images):** only **fades** and **line draws**. 0.4–1.1 s, ease-out (cubic-bezier .22,.61,.36,1). No bounce, zoom, spin, whoosh, glitch or kinetic typography.
 - **Camera (photo scenes only):** about 4 s wide, then a cut to a 1.5× close-up on a pause between sentences, with a slow push from 1.00 to 1.03. No other camera moves.
 - **Sound:** voices at −16 LUFS (cleaned: high-pass, noise reduction, de-esser, light compression). Room tone under everything. A quiet piano and strings bed, no drums, no vocals, about 24 dB under the voice and fuller between voices. Real-world effects on the frame: cup clink, page turn, pen stroke on "Motion carried", pen tap. A touch of room echo on effects. No whooshes, risers or hits.
 
@@ -133,11 +141,42 @@ Light (print or document) variant: Paper `#F4F1EB`, Ink `#17171A`, Muted `#625E5
 - AI-generated faces or people. In generated footage: hands only, no readable text, no logos, no extra fingers.
 - Presenters on a flat background, in a box, or in a chair that looks too small for them.
 
-## 10. Ready-made prompts for AI tools
+## 10. The four deliverables
+
+They are one piece: the **same title wording**, the **same rule wording and numbering**, the same fonts and the single copper accent everywhere. Paper for the Guide, graphite for the screen pieces.
+
+### 10.1 The Guide (Group 1): A4 portrait, PDF
+- Built in Google Docs or Word, exported as PDF. Paper variant colours. 25 mm margins.
+- **Cover:** small label `THE EMBA 2025 S1 COHORT`; title "Paying for *What Matters*" in Newsreader (about 40 pt, "What Matters" in copper italic); a short copper hairline; subtitle "The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era" in Muted; at the foot `IE BUSINESS SCHOOL · 2026`.
+- **Chapter openers:** label `CHAPTER 01 · WHAT SHOULD WE REWARD?`, then a serif headline (24 pt). Chapters: 01 Group 1 (What should we reward?), 02 Group 2 (Stars and fairness), 03 Group 3 (Formula or judgement?), 04 Group 4 (Making a pay change stick).
+- **Rules inside chapters:** numbered `1.1`–`1.5` (chapter.rule), numbers in Muted. Rule headline in Newsreader 14 pt, explanation in Archivo 10.5 pt, line spacing 1.45.
+- **The Golden Rules:** their own page after the chapters, numbered `01`–`05`, headline plus one supporting line each, a thin ruler down the left margin. After the vote, mark the most relevant rule in copper and the least relevant in Muted with "Least urgent".
+- No clip art, icons, stock photos, coloured boxes or shaded tables. Tables: hairlines only.
+
+### 10.2 The class video (Group 4): 16:9, 1920×1080
+- Sections 4–7.
+
+### 10.3 The LinkedIn infographic (Group 3): 4:5 portrait, 1080×1350 PNG
+- Graphite with fine grain. 8% margins (86 px).
+- Top: label `GOLDEN RULES · EMBA 2025 S1`; title "Paying for *What Matters*"; one subtitle line in Ash.
+- Middle: the five rules down a ruler spine, numbered `01`–`05`, headlines in Newsreader. The most relevant rule in copper with the label `MOST RELEVANT`. That is the infographic's one copper moment, so the title's "What Matters" stays Bone italic here.
+- Foot: "Which rule would your CEO reject?" in a label, no copper.
+- Text at least 30 px so it reads on a phone. No photos of people, no logos, no icons.
+
+### 10.4 The LinkedIn article (Group 3): 300–400 words
+- **Cover image:** 1920×1080, the empty-chair boardroom still with the title on a graphite fall-off at the left (as the video's title card).
+- **Structure:** open with the Grand Central story (2–3 sentences), the main lesson, three of the rules in exactly the Guide's wording and numbers, then close with "Which rule would your CEO reject?"
+- Voice as section 8. No company names, pay figures or confidential information. Credit "the EMBA 2025 S1 cohort".
+
+## 11. Ready-made prompts for AI tools
 
 **Graphics:**
 
 > Use the "Measured" brand kit below. Graphite background `#141417` with fine film grain; headlines in Newsreader Regular, Bone `#ECE7DF`, with one key word in italic Copper `#C2814F`; labels in Archivo uppercase with wide letter-spacing, Ash `#A39E96`; a thin vertical ruler at the left edge with a copper mark; all text aligned to an 8% left margin; one copper accent per frame; only fades and line draws; no glow, icons, emojis, money imagery or logos. Board-meeting language: "Resolution", "Motion carried", "Record of the vote".
+
+**Documents (the Guide):**
+
+> Format this as an A4 document in the "Measured" style: paper background `#F4F1EB` (or white), Ink `#17171A` text, headlines in Newsreader Regular (fallback Georgia), body in Archivo 10.5 pt (fallback Arial) with 1.45 line spacing, 25 mm margins. Labels in small uppercase Archivo with wide letter-spacing in `#625E58`. One copper `#9A5B2E` accent per page: the key word of a headline or a short hairline. Chapters open with a label like "CHAPTER 01 · WHAT SHOULD WE REWARD?" and a serif headline; rules are numbered 1.1–1.5. Hairline tables only; no icons, clip art, coloured boxes or stock photos.
 
 **Photographic scenes and inserts (image or video generation):**
 
