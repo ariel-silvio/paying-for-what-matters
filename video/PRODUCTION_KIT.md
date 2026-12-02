@@ -55,7 +55,7 @@ The idea comes from Murphy's line in the case: *"speeches don't change behavior;
 - Motion: fades and line draws only, 0.4–1.1 s, easing out. One soft pen sound when a motion is carried.
 - Captions: Archivo in Bone, no box, a light shadow, 2 lines max.
 - Never: glow, gradients on text, emojis, "AI brain" stock images, money imagery, company logos or confidential data.
-- Note: the Descript template is still in the first draft look (navy and gold). It will be rebuilt in "Measured" once the team confirms.
+- The Descript master template (section 8) is built in "Measured". Presenters sit in the boardroom, one seat each: see the brand sheet, section "The boardroom".
 
 ## 4. Recording rules for presenters (send by Wednesday)
 
