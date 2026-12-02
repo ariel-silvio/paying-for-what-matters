@@ -1,0 +1,280 @@
+{
+ "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB].",
+ "version": "v0",
+ "scenes": [
+  {
+   "id": "coldopen",
+   "src": "video/graphics/out/coldopen.mp4",
+   "dur": 8.0,
+   "music": "coldopen",
+   "fade_out": 0.8
+  },
+  {
+   "id": "corridor",
+   "src": "video/master/inserts/corridor_walk.mp4",
+   "dur": 9.0,
+   "sfx": [
+    [
+     "assets/audio/corridor/steps_close.mp3",
+     -2.0,
+     -8
+    ],
+    [
+     "assets/audio/corridor/steps_hollow.mp3",
+     -1.6,
+     -12
+    ],
+    [
+     "assets/audio/corridor/walla.mp3",
+     -1.0,
+     -20
+    ],
+    [
+     "assets/audio/corridor/door_open.mp3",
+     5.6,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "establish",
+   "src": "assets/motion/ots_ceo_pushin_6s.mp4",
+   "dur": 6.0
+  },
+  {
+   "id": "cup",
+   "src": "video/master/inserts/cup.mp4",
+   "dur": 4.0,
+   "sfx": [
+    [
+     "assets/audio/sfx_cup_clink.wav",
+     1.18,
+     -11
+    ]
+   ]
+  },
+  {
+   "id": "A_open",
+   "speaker": "Turky Abumadini",
+   "seat": "A",
+   "clip": "video/master/clips/A_open.mp4",
+   "audio": "video/master/clips/A_open.wav",
+   "dur": 23.2,
+   "overlays": [
+    [
+     "video/graphics/out/title.webm",
+     0.4,
+     7.6
+    ]
+   ]
+  },
+  {
+   "id": "turn",
+   "src": "video/master/inserts/page_turn.mp4",
+   "dur": 4.0,
+   "sfx": [
+    [
+     "assets/audio/sfx_paper_slide.wav",
+     1.2,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "B_res1",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": null,
+   "dur": 28.0,
+   "overlays": [
+    [
+     "video/graphics/out/res1.webm",
+     0.5,
+     9.0
+    ],
+    [
+     "video/graphics/out/carried.webm",
+     24.6,
+     27.8
+    ]
+   ],
+   "sfx": [
+    [
+     "assets/audio/sfx_pen_stroke.wav",
+     25.0,
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "B_res2",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": null,
+   "dur": 28.0,
+   "overlays": [
+    [
+     "video/graphics/out/res2.webm",
+     0.5,
+     9.0
+    ],
+    [
+     "video/graphics/out/carried.webm",
+     24.6,
+     27.8
+    ]
+   ],
+   "sfx": [
+    [
+     "assets/audio/sfx_pen_stroke.wav",
+     25.0,
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "B_res3",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": null,
+   "dur": 28.0,
+   "overlays": [
+    [
+     "video/graphics/out/res3.webm",
+     0.5,
+     9.0
+    ],
+    [
+     "video/graphics/out/carried.webm",
+     24.6,
+     27.8
+    ]
+   ],
+   "sfx": [
+    [
+     "assets/audio/sfx_pen_stroke.wav",
+     25.0,
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "B_res4",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": null,
+   "dur": 28.0,
+   "overlays": [
+    [
+     "video/graphics/out/res4.webm",
+     0.5,
+     9.0
+    ],
+    [
+     "video/graphics/out/carried.webm",
+     24.6,
+     27.8
+    ]
+   ],
+   "sfx": [
+    [
+     "assets/audio/sfx_pen_stroke.wav",
+     25.0,
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "B_res5",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": null,
+   "dur": 28.0,
+   "overlays": [
+    [
+     "video/graphics/out/res5.webm",
+     0.5,
+     9.0
+    ]
+   ]
+  },
+  {
+   "id": "tick",
+   "src": "video/master/inserts/tick_carried.mp4",
+   "dur": 4.8,
+   "sfx": [
+    [
+     "assets/audio/sfx_pen_stroke.wav",
+     2.9,
+     -11
+    ]
+   ]
+  },
+  {
+   "id": "C_intro",
+   "speaker": "Abdurahman Azzahrani",
+   "seat": "C",
+   "clip": null,
+   "dur": 10.0
+  },
+  {
+   "id": "C_most_vote",
+   "src": "video/graphics/out/verdict_most.mp4",
+   "dur": 9.0,
+   "voice_of": "C_most"
+  },
+  {
+   "id": "C_most",
+   "speaker": "Abdurahman Azzahrani",
+   "seat": "C",
+   "clip": null,
+   "dur": 21.0
+  },
+  {
+   "id": "C_least_vote",
+   "src": "video/graphics/out/verdict_least.mp4",
+   "dur": 9.0,
+   "voice_of": "C_least"
+  },
+  {
+   "id": "C_least",
+   "speaker": "Abdurahman Azzahrani",
+   "seat": "C",
+   "clip": null,
+   "dur": 21.0
+  },
+  {
+   "id": "pen_down",
+   "src": "video/master/inserts/pen_down.mp4",
+   "dur": 4.13,
+   "sfx": [
+    [
+     "assets/audio/sfx_pen_tap.wav",
+     1.6,
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "src": "video/graphics/out/close.mp4",
+   "dur": 10.0,
+   "music": "ending"
+  }
+ ],
+ "slate": {
+  "B": {
+   "plate": "assets/plates/seat_B_shahenda_1080p.jpg"
+  },
+  "C": {
+   "plate": "assets/plates/seat_C_abdurahman_1080p.jpg"
+  }
+ },
+ "music": {
+  "bed_in": 15.0,
+  "ending_offset": -1.5,
+  "coldopen_db": -6,
+  "bed_db": -7,
+  "ending_db": -6
+ }
+}
