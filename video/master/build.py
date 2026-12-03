@@ -76,7 +76,7 @@ def render_scene(n, s, edl):
     return out
 
 
-def build_mix(edl, starts, total, bed):
+def build_mix(edl, starts, total):
     S = edl['scenes']
     ins, parts, mixin = [], [], []
 
@@ -103,18 +103,28 @@ def build_mix(edl, starts, total, bed):
     # room tone, looped
     add('assets/audio/room_tone_30s.wav', f'aloop=loop=-1:size={48000 * 30},atrim=0:{total:.2f},', 0, 17)
     # music: cold-open cue, bed (looped with crossfades), ending cue
-    t_bed = edl['music']['bed_in']
-    t_end = starts[[x['id'] for x in S].index('close')] + edl['music']['ending_offset']
+    # Beds: music.beds = [[scene id where it starts, file], ...] (the first starts at music.bed_in),
+    # or a single music.bed. Each bed crossfades into the next over 5 s, centred 1 s into that scene,
+    # so a change should sit on an insert without speech (page turn, tick).
+    ids = [x['id'] for x in S]
+    t_end = starts[ids.index('close')] + edl['music']['ending_offset']
     add('assets/audio/music_coldopen_13s.wav', 'afade=t=out:st=11:d=2,', 0, edl['music']['coldopen_db'])
-    # The volume filter runs before adelay, so its t starts at 0 when the bed starts (t_bed).
-    # Speech times are absolute, so shift them into the bed's time base. Dip about 10 dB (0.68)
-    # with 2.5 s ramps that finish as the voice starts, so the music settles instead of dropping.
-    duck = '*'.join(f'(1-0.68*min(clip((t-{a - t_bed - 2.5:.2f})/2.5,0,1),clip(({b - t_bed + 2.5:.2f}-t)/2.5,0,1)))'
-                    for a, b in speech) or '1'
-    bed_len = t_end + 3 - t_bed
-    add(os.path.relpath(bed, ROOT),
-        f'atrim=0:{bed_len:.2f},afade=t=in:d=2.5,afade=t=out:st={bed_len - 3:.2f}:d=3,'
-        f'asetpts=PTS-STARTPTS,volume=\'{duck}\':eval=frame,', t_bed, edl['music']['bed_db'])
+    beds = edl['music'].get('beds') or [[None, edl['music'].get('bed', 'assets/audio/music_bed_63s.wav')]]
+    XF, MID = 5.0, 1.0                             # crossfade length, centred 1 s into the insert
+    for k, (sid, path) in enumerate(beds):
+        t0 = edl['music']['bed_in'] if k == 0 else starts[ids.index(sid)] + MID - XF / 2
+        t1 = t_end + 3 if k == len(beds) - 1 else starts[ids.index(beds[k + 1][0])] + MID + XF / 2
+        L = t1 - t0
+        fin = 2.5 if k == 0 else XF
+        fout = 3.0 if k == len(beds) - 1 else XF
+        # The volume filter runs before adelay, so its t starts at 0 when this bed starts (t0).
+        # Speech times are absolute, so shift them into the bed's time base. Dip about 10 dB (0.68)
+        # with 2.5 s ramps that finish as the voice starts, so the music settles instead of dropping.
+        duck = '*'.join(f'(1-0.68*min(clip((t-{a - t0 - 2.5:.2f})/2.5,0,1),clip(({b - t0 + 2.5:.2f}-t)/2.5,0,1)))'
+                        for a, b in speech) or '1'
+        add(os.path.relpath(bed_loop(path, t_end), ROOT),
+            f'atrim=0:{L:.2f},afade=t=in:d={fin},afade=t=out:st={L - fout:.2f}:d={fout},'
+            f'asetpts=PTS-STARTPTS,volume=\'{duck}\':eval=frame,', t0, edl['music']['bed_db'])
     add('assets/audio/music_ending_16s.wav', f'atrim=0:{total - t_end:.2f},afade=t=in:d=1.0,'
         f'afade=t=out:st={max(0, total - t_end - 2.5):.2f}:d=2.5,', t_end, edl['music']['ending_db'])
     g = ';'.join(parts) + ';' + ''.join(mixin) + \
@@ -133,8 +143,9 @@ def captions(edl, starts, total):
     """Collect scene captions at absolute times, write the SRT, render the PNGs."""
     caps = []
     for s, t in zip(edl['scenes'], starts):
-        for a, b, text in s.get('captions', []):
-            caps.append({'in': t + a, 'out': min(t + b, total), 'text': text})
+        for k, (a, b, text) in enumerate(s.get('captions', [])):
+            label = f"Seat {s['seat']} · {s['speaker']}" if k == 0 and s.get('speaker') else ''
+            caps.append({'in': t + a, 'out': min(t + b, total), 'text': text, 'label': label})
     caps.sort(key=lambda c: c['in'])
     json.dump(caps, open(os.path.join(BUILD, 'captions.json'), 'w'), indent=1)
     with open(os.path.join(OUT, f'SUBS_{edl["version"]}.srt'), 'w') as f:
@@ -147,10 +158,10 @@ def captions(edl, starts, total):
     return caps
 
 
-def bed_loop(edl, need):
-    """Loop the music bed (edl music.bed) long enough for the cut: each copy loses its last
-    4 s (the track's own fade-out) and the copies are joined with 3 s crossfades."""
-    src = A(edl['music'].get('bed', 'assets/audio/music_bed_63s.wav'))
+def bed_loop(path, need):
+    """Loop a music bed long enough for the cut: each copy loses its last 4 s (the track's own
+    fade-out) and the copies are joined with 3 s crossfades."""
+    src = A(path)
     name = os.path.splitext(os.path.basename(src))[0]
     p = os.path.join(BUILD, f'bedloop_{name}.wav')
     if os.path.exists(p):
@@ -185,8 +196,7 @@ def main():
     open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
     vid = os.path.join(BUILD, 'video.mp4')
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid])
-    bed = bed_loop(edl, total)
-    mix = build_mix(edl, starts, total, bed)
+    mix = build_mix(edl, starts, total)
     caps = captions(edl, starts, total)
     out = os.path.join(OUT, f'MASTER_{edl["version"]}.mp4')
     ins, g, cur = ['-i', vid, '-i', mix], '', '0:v'

@@ -46,6 +46,7 @@ python3 video/master/build.py --only A_open,B_res1
 - **Music:**
   - cold-open cue at the start
   - looped bed (`music.bed` in `edl.json`, 3 s crossfades), which settles about 10 dB under every spoken scene with 2.5 s ramps
+  - v2 changes bed by act: option 1 from the corridor (opening), option 2 from the page turn (the five resolutions), option 4 from the tick (the verdict). Each change is a 5 s crossfade on an insert with no speech. `music.beds` in `edl.json`.
   - bed choices: `assets/audio/music_bed_63s.wav` (the first one) and `assets/audio/music_options/bed_option1-4.mp3` (felt piano and low strings; minimal electronic pulse; neo-classical cello; pizzicato clock). All Lyria, all set to −18 LUFS. v1 uses option 1 until the team picks.
   - ending cue under the close
 - **Sound effects:** listed per scene in `edl.json` as `[file, start (s, may be negative to pre-lap), gain dB]`.
@@ -53,7 +54,7 @@ python3 video/master/build.py --only A_open,B_res1
 
 ## Captions
 
-Every spoken scene has `"captions": [[in, out, text], ...]` in `edl.json`, in seconds from the scene start. The build burns them in (Archivo, bone, soft shadow, bottom centre, no box) and writes `out/SUBS_<version>.srt` for YouTube's caption track.
+Every spoken scene has `"captions": [[in, out, text], ...]` in `edl.json`, in seconds from the scene start. The build burns them in, in the brand style (Newsreader in bone with a soft shadow, a short copper hairline, and a copper "Seat A · Name" label on each speaker's first line) and writes `out/SUBS_<version>.srt` for YouTube's caption track.
 
-- Captions are lightly cleaned, not verbatim. Turky says "speeches doesn't shape people behavior"; the caption reads "speeches don't shape people's behaviour."
+- Captions are verbatim: they follow what the presenter says, not the script (Turky: "speeches doesn't shape people behavior").
 - For each new presenter clip, add its captions when you set `"clip"`. Keep them to two lines, 1–3.5 s each, and cut at the speaker's pauses.
