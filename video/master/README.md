@@ -49,7 +49,7 @@ python3 video/master/build.py --only A_open,B_res1
   - v2 changes bed by act: option 1 from the corridor (opening), option 2 from the page turn (the five resolutions), option 4 from the tick (the verdict). Each change is a 5 s crossfade on an insert with no speech. `music.beds` in `edl.json`.
   - bed choices: `assets/audio/music_bed_63s.wav` (the first one) and `assets/audio/music_options/bed_option1-4.mp3` (felt piano and low strings; minimal electronic pulse; neo-classical cello; pizzicato clock). All Lyria, all set to −18 LUFS. v1 uses option 1 until the team picks.
   - ending cue under the close
-- **Sound effects:** listed per scene in `edl.json` as `[file, start (s, may be negative to pre-lap), gain dB]`.
+- **Sound effects:** listed per scene in `edl.json` as `[file, start (s, may be negative to pre-lap), gain dB, optional length (s)]`. With a length, the sound fades out over its last 1.8 s (the corridor steps fade as they go through the doors).
 - **Corridor sounds:** these are from Epidemic Sound, via Higgsfield, and go in `assets/audio/corridor/`. A sound file that's missing is skipped with a warning.
 
 ## Captions

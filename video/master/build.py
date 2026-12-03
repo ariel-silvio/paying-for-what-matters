@@ -95,9 +95,12 @@ def build_mix(edl, starts, total):
             add(s['audio'], '', t, 0)
         if 'speaker' in s or s.get('voice_of'):
             speech.append((t, t + s['dur']))
-        for path, at, gain in s.get('sfx', []):
+        for fx in s.get('sfx', []):
+            path, at, gain = fx[:3]
+            # optional 4th value: fade out so the sound ends this many seconds after it starts
+            cut = f'atrim=0:{fx[3]:.2f},afade=t=out:st={max(0, fx[3] - 1.8):.2f}:d=1.8,' if len(fx) > 3 else ''
             if os.path.exists(A(path)):
-                add(path, RV if path.endswith('.wav') else '', t + at, gain)
+                add(path, cut + (RV if path.endswith('.wav') else ''), t + at, gain)
             else:
                 print('  missing sfx, skipped:', path)
     # room tone, looped
