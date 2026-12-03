@@ -19,7 +19,7 @@ BUILD, OUT = os.path.join(HERE, 'build'), os.path.join(HERE, 'out')
 FPS = 30
 ENC_I = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p',
          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
-ENC_F = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '3200k', '-bufsize', '6400k',
+ENC_F = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '2400k', '-bufsize', '4800k',
          '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p',
          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
 A = lambda p: os.path.join(ROOT, p)

@@ -1,6 +1,6 @@
 {
  "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB, optional length in s (fades out over the last 1.8 s)].",
- "version": "v6",
+ "version": "v7",
  "scenes": [
   {
    "id": "coldopen",
@@ -129,7 +129,7 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res1.mp4",
-   "dur": 24.0,
+   "dur": 25.9,
    "overlays": [
     [
      "video/graphics/out/res1.webm",
@@ -138,14 +138,14 @@
     ],
     [
      "video/graphics/out/carried.webm",
-     22.3,
-     23.9
+     24.15,
+     25.75
     ]
    ],
    "sfx": [
     [
      "assets/audio/sfx_pen_stroke.wav",
-     22.7,
+     24.55,
      -13
     ]
    ],
@@ -223,7 +223,7 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res2.mp4",
-   "dur": 25.2,
+   "dur": 27.1,
    "overlays": [
     [
      "video/graphics/out/res2.webm",
@@ -232,14 +232,14 @@
     ],
     [
      "video/graphics/out/carried.webm",
-     23.5,
-     25.1
+     25.35,
+     26.95
     ]
    ],
    "sfx": [
     [
      "assets/audio/sfx_pen_stroke.wav",
-     23.9,
+     25.75,
      -13
     ]
    ],
@@ -327,7 +327,7 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res3.mp4",
-   "dur": 24.8,
+   "dur": 26.7,
    "overlays": [
     [
      "video/graphics/out/res3.webm",
@@ -336,14 +336,14 @@
     ],
     [
      "video/graphics/out/carried.webm",
-     23.1,
-     24.7
+     24.95,
+     26.55
     ]
    ],
    "sfx": [
     [
      "assets/audio/sfx_pen_stroke.wav",
-     23.5,
+     25.35,
      -13
     ]
    ],
@@ -426,7 +426,7 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res4.mp4",
-   "dur": 25.07,
+   "dur": 26.97,
    "overlays": [
     [
      "video/graphics/out/res4.webm",
@@ -435,14 +435,14 @@
     ],
     [
      "video/graphics/out/carried.webm",
-     23.37,
-     24.97
+     25.22,
+     26.82
     ]
    ],
    "sfx": [
     [
      "assets/audio/sfx_pen_stroke.wav",
-     23.77,
+     25.62,
      -13
     ]
    ],
