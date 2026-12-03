@@ -42,6 +42,18 @@ for i in frames:
     if SC != 1: im0 = im0.resize((int(W * SC), int(H * SC)), Image.LANCZOS)
     if C.get('soften'): im0 = im0.filter(ImageFilter.GaussianBlur(C['soften']))   # match the softer phone look of the other takes
     s0 = np.asarray(im0).astype(np.float32) / 255
+    if C.get('defringe'):                                   # kill the light fringe a bright original wall leaves in fine hair
+        A = im0.split()[3]
+        core = np.asarray(A.filter(ImageFilter.MinFilter(C.get('defringe_px', 15)))).astype(np.float32)[..., None] / 255
+        band = np.clip(s0[..., 3:] - core, 0, 1)
+        band = np.asarray(Image.fromarray((band[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))).astype(np.float32)[..., None] / 255
+        c = s0[..., :3]; l = c.mean(2, keepdims=True); sat = c.max(2, keepdims=True) - c.min(2, keepdims=True)
+        neutral = np.clip(1 - sat / 0.12, 0, 1)            # fringe is grey/white; skin stays saturated and untouched
+        tgt = C['defringe']
+        k = np.clip(band * 3, 0, 1) * neutral * (l > tgt)
+        if C.get('defringe_y'): k = k * (np.arange(k.shape[0])[:, None, None] < C['defringe_y'] * SC)   # head only, not a light sweater
+        c = c * (1 - k) + c * (tgt / np.maximum(l, 1e-3)) * k
+        s0 = np.concatenate([c, s0[..., 3:] * (1 - 0.35 * k)], 2)
     fg = np.zeros((H, W, 4), np.float32)                    # bottom-anchored; source centre lands on cx
     sh, sw = s0.shape[:2]; y0 = H - sh                      # y0 < 0 when scaled up: the top is cropped
     a0, a1 = max(0, DX), min(W, sw + DX)
