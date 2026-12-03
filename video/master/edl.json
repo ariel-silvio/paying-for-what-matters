@@ -1,5 +1,5 @@
 {
- "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB].",
+ "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB, optional length in s (fades out over the last 1.8 s)].",
  "version": "v2",
  "scenes": [
   {
@@ -16,17 +16,20 @@
     [
      "assets/audio/corridor/steps_close.mp3",
      -1.5,
-     -2
+     -10,
+     9.3
     ],
     [
      "assets/audio/corridor/steps_hollow.mp3",
      -1.2,
-     -6
+     -16,
+     9.0
     ],
     [
      "assets/audio/corridor/walla.mp3",
      -1.0,
-     -4
+     -6,
+     8.0
     ],
     [
      "assets/audio/corridor/door_open.mp3",
