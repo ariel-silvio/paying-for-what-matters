@@ -1,0 +1,448 @@
+1
+00:00:31,400 --> 00:00:33,200
+Hi, and thanks for joining.
+
+2
+00:00:33,600 --> 00:00:36,850
+First item today: how we pay people in the age of AI.
+
+3
+00:00:37,850 --> 00:00:40,750
+Four groups spent a week arguing about it.
+
+4
+00:00:41,400 --> 00:00:43,250
+We have landed on five resolutions.
+
+5
+00:00:44,100 --> 00:00:46,550
+You're the CEO. We'd love your sign-off.
+
+6
+00:00:47,400 --> 00:00:48,750
+Because here's the thing:
+
+7
+00:00:49,300 --> 00:00:51,050
+speeches don't change behavior,
+
+8
+00:00:51,300 --> 00:00:52,900
+pay does.
+
+9
+00:00:56,600 --> 00:00:57,410
+Resolution one:
+
+10
+00:00:57,410 --> 00:00:58,550
+reward winning together,
+
+11
+00:00:58,550 --> 00:00:59,780
+not winning alone.
+
+12
+00:00:59,940 --> 00:01:01,600
+Recognize individual achievements,
+
+13
+00:01:01,620 --> 00:01:03,510
+but also how people help others succeed.
+
+14
+00:01:03,510 --> 00:01:05,870
+That doesn't mean paying everyone equally.
+
+15
+00:01:05,870 --> 00:01:08,430
+Contributions and responsibilities still matter,
+
+16
+00:01:08,430 --> 00:01:11,980
+and rewards should reflect the difference.
+
+17
+00:01:11,980 --> 00:01:13,120
+Don't make people choose
+
+18
+00:01:13,120 --> 00:01:14,410
+between helping a colleague
+
+19
+00:01:14,410 --> 00:01:15,700
+and earning their bonus.
+
+20
+00:01:16,220 --> 00:01:16,940
+Monday morning:
+
+21
+00:01:16,940 --> 00:01:20,250
+check whether your incentives reward collaboration.
+
+22
+00:01:20,600 --> 00:01:21,640
+Resolution two:
+
+23
+00:01:21,720 --> 00:01:22,960
+reward value created,
+
+24
+00:01:22,960 --> 00:01:24,720
+not activity performed.
+
+25
+00:01:24,920 --> 00:01:26,580
+AI makes it easier to produce more,
+
+26
+00:01:26,580 --> 00:01:27,520
+but more output
+
+27
+00:01:27,620 --> 00:01:29,640
+doesn't always mean better results.
+
+28
+00:01:29,640 --> 00:01:32,150
+Reward expertise, critical thinking
+
+29
+00:01:32,150 --> 00:01:33,760
+and improvements
+
+30
+00:01:33,920 --> 00:01:34,770
+that help the whole team,
+
+31
+00:01:34,770 --> 00:01:36,300
+not just the individual.
+
+32
+00:01:36,320 --> 00:01:37,200
+Being busy
+
+33
+00:01:37,220 --> 00:01:39,400
+isn't the same as creating value.
+
+34
+00:01:39,840 --> 00:01:40,630
+Monday morning:
+
+35
+00:01:40,630 --> 00:01:42,460
+replace one activity metric
+
+36
+00:01:42,500 --> 00:01:45,450
+with an outcome metric.
+
+37
+00:01:45,800 --> 00:01:46,820
+Resolution three:
+
+38
+00:01:46,820 --> 00:01:48,270
+make the rules transparent,
+
+39
+00:01:48,270 --> 00:01:50,140
+and every decision explainable.
+
+40
+00:01:50,540 --> 00:01:52,460
+Publish the criteria and weights,
+
+41
+00:01:52,460 --> 00:01:53,750
+not individual salaries.
+
+42
+00:01:53,750 --> 00:01:55,420
+If you depart from the metrics,
+
+43
+00:01:55,600 --> 00:01:56,560
+explain why.
+
+44
+00:01:56,680 --> 00:01:57,740
+Apply the same principles
+
+45
+00:01:57,820 --> 00:01:59,780
+to senior leaders,
+
+46
+00:02:00,040 --> 00:02:01,960
+even when the outcome is uncomfortable.
+
+47
+00:02:02,320 --> 00:02:04,560
+Trust starts when people understand
+
+48
+00:02:04,560 --> 00:02:05,960
+how decisions are made.
+
+49
+00:02:06,380 --> 00:02:07,180
+Monday morning:
+
+50
+00:02:07,180 --> 00:02:10,250
+review whether your pay criteria are clear.
+
+51
+00:02:10,580 --> 00:02:12,100
+Resolution four:
+
+52
+00:02:12,140 --> 00:02:14,500
+stress-test before launch, engage your talent
+
+53
+00:02:14,500 --> 00:02:16,280
+and adapt transparently.
+
+54
+00:02:16,280 --> 00:02:17,460
+Simulate who gains and loses.
+
+55
+00:02:17,640 --> 00:02:19,460
+Listen to top performers
+
+56
+00:02:19,460 --> 00:02:21,140
+without giving them veto power.
+
+57
+00:02:21,160 --> 00:02:23,180
+Then watch for unintended behaviour
+
+58
+00:02:23,180 --> 00:02:24,020
+after launch
+
+59
+00:02:24,300 --> 00:02:25,490
+and explain adjustments
+
+60
+00:02:25,490 --> 00:02:26,560
+before they take effect.
+
+61
+00:02:26,940 --> 00:02:29,110
+People change their behaviour
+
+62
+00:02:29,110 --> 00:02:30,100
+when incentives change.
+
+63
+00:02:30,420 --> 00:02:32,160
+Monday morning:
+
+64
+00:02:32,180 --> 00:02:35,320
+ask your team how they'd game the new plan.
+
+65
+00:02:35,650 --> 00:02:36,630
+Resolution five,
+
+66
+00:02:36,630 --> 00:02:38,710
+use AI to inform decisions,
+
+67
+00:02:38,890 --> 00:02:40,510
+never to replace accountability.
+
+68
+00:02:40,670 --> 00:02:42,270
+AI can spot patterns,
+
+69
+00:02:42,290 --> 00:02:44,830
+simulate outcomes and flag potential bias.
+
+70
+00:02:45,070 --> 00:02:47,390
+But someone must own the final decision
+
+71
+00:02:47,550 --> 00:02:49,350
+and explain it to the people
+
+72
+00:02:49,770 --> 00:02:52,230
+that it affects. You can delegate the analysis,
+
+73
+00:02:52,250 --> 00:02:54,770
+not the responsibility.
+
+74
+00:02:54,770 --> 00:02:55,590
+Monday morning:
+
+75
+00:02:55,590 --> 00:02:57,010
+name the human accountable
+
+76
+00:02:57,010 --> 00:02:59,690
+for each AI-assisted pay decision.
+
+77
+00:03:04,900 --> 00:03:05,980
+The board voted.
+
+78
+00:03:06,800 --> 00:03:08,020
+Here is our most relevant
+
+79
+00:03:08,360 --> 00:03:09,220
+resolution,
+
+80
+00:03:09,320 --> 00:03:10,680
+and the original proposal
+
+81
+00:03:10,680 --> 00:03:11,660
+we consider least
+
+82
+00:03:11,860 --> 00:03:14,090
+relevant as a standalone rule.
+
+83
+00:03:23,440 --> 00:03:24,860
+The most relevant rule
+
+84
+00:03:25,000 --> 00:03:26,640
+is reward winning together,
+
+85
+00:03:26,800 --> 00:03:30,260
+not winning alone. In the case we studied,
+
+86
+00:03:30,260 --> 00:03:31,300
+individual incentives
+
+87
+00:03:31,580 --> 00:03:33,340
+could discourage people
+
+88
+00:03:33,540 --> 00:03:34,370
+from sharing expertise
+
+89
+00:03:34,370 --> 00:03:36,180
+and helping colleagues win business.
+
+90
+00:03:36,180 --> 00:03:39,200
+Collective rewards change that,
+
+91
+00:03:39,700 --> 00:03:42,300
+while still recognising individual contributions
+
+92
+00:03:42,300 --> 00:03:43,200
+and responsibilities.
+
+93
+00:03:43,820 --> 00:03:45,740
+If helping someone else succeed
+
+94
+00:03:45,800 --> 00:03:48,720
+costs you part of your bonus,
+
+95
+00:03:48,740 --> 00:03:51,890
+don't be surprised when collaboration disappears.
+
+96
+00:04:01,240 --> 00:04:02,200
+The least relevant
+
+97
+00:04:02,580 --> 00:04:03,570
+original proposal
+
+98
+00:04:03,570 --> 00:04:04,800
+is sell the business case,
+
+99
+00:04:05,400 --> 00:04:06,560
+not the HR initiative.
+
+100
+00:04:07,520 --> 00:04:08,840
+Strategy still matters:
+
+101
+00:04:09,000 --> 00:04:10,360
+annual financial rewards
+
+102
+00:04:10,360 --> 00:04:11,470
+can undermine long-term
+
+103
+00:04:11,470 --> 00:04:12,860
+transformation in energy,
+
+104
+00:04:13,340 --> 00:04:16,010
+while shared sales incentives in real estate
+
+105
+00:04:16,010 --> 00:04:19,220
+can encourage collaboration.
+
+106
+00:04:19,220 --> 00:04:21,060
+But those examples are already covered
+
+107
+00:04:21,060 --> 00:04:22,260
+by rewarding value
+
+108
+00:04:22,380 --> 00:04:23,300
+and collective success.
+
+109
+00:04:23,340 --> 00:04:25,840
+People prioritise
+
+110
+00:04:26,040 --> 00:04:26,880
+what determines their bonus,
+
+111
+00:04:26,980 --> 00:04:29,060
+not what appears
+
+112
+00:04:29,480 --> 00:04:30,490
+in the strategy.
+

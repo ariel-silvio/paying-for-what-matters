@@ -24,7 +24,7 @@ rng=np.random.default_rng(7)
 lt=np.asarray(Image.open(C['lt']).convert('RGBA')).astype(np.float32)/255
 T0=C['t0']; N=int(round(C['dur']*FPS)); WIDE=int(round(C['wide']*FPS))
 ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','30','-i','-',
-  '-c:v','libx264','-preset','medium','-crf','16','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',OUT],stdin=subprocess.PIPE)
+  '-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',OUT],stdin=subprocess.PIPE)
 frames=range(N) if not PREVIEW else [int(x) for x in sys.argv[3].split(',')]
 for i in frames:
   t=i/FPS
