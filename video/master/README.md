@@ -53,7 +53,7 @@ python3 video/master/build.py --only A_open,B_res1
 
 ## Captions
 
-Every spoken scene has `"captions": [[in, out, text], ...]` in `edl.json`, in seconds from the scene start. The build burns them in (Archivo, bone, soft shadow, bottom centre, no box) and writes `out/SUBS_<version>.srt` for YouTube's caption track.
+Every spoken scene has `"captions": [[in, out, text], ...]` in `edl.json`, in seconds from the scene start. The build burns them in, in the brand style (Newsreader in bone with a soft shadow, a short copper hairline, and a copper "Seat A · Name" label on each speaker's first line) and writes `out/SUBS_<version>.srt` for YouTube's caption track.
 
-- Captions are lightly cleaned, not verbatim. Turky says "speeches doesn't shape people behavior"; the caption reads "speeches don't shape people's behaviour."
+- Captions are verbatim: they follow what the presenter says, not the script (Turky: "speeches doesn't shape people behavior").
 - For each new presenter clip, add its captions when you set `"clip"`. Keep them to two lines, 1–3.5 s each, and cut at the speaker's pauses.

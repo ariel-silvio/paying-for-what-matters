@@ -46,3 +46,16 @@ When a presenter's clip ends at the shoulders, the body cannot reach the table e
 4. Grade for a dark shirt: shadow lift (gamma 0.88), a faint warm rim from the lamp side (0.2) and a defringe that pulls the light wall colour out of the edges.
 
 Placement rule: the hair top sits just under the chair's top rail, about 3 head heights above the table. Shoulders at most 0.85 of the chair back, and the chair faces the camera when the presenter does.
+
+## Matching the room (seat A, v2)
+
+The first composite of Turky looked pasted on: a cool, flat webcam face in a warm tungsten room, and a lavender glow along his arm. The glow was the cream wall behind him bleeding into the matte edge, plus the warm rim light. `composite_seat_ext.py` now has these settings (in `seats.json` under `grade`):
+
+- `decontam`: replaces the colour in the soft edge with the colour just inside the body, so wall spill can't glow.
+- `erode`: chokes the matte by 1 px.
+- `wb`, `sat`: white-balance the presenter into the room's light.
+- `side`: shade the window side darker than the lamp side.
+- `rim_rows`: limits the rim light to the head and shoulders.
+- `wrap`: blends a little of the blurred room into the outline, so the edge takes the room's colour.
+
+Also: centre the presenter on the chair, so the arms stay inside the chair's frame.
