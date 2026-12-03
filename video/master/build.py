@@ -104,16 +104,16 @@ def build_mix(edl, starts, total):
     add('assets/audio/room_tone_30s.wav', f'aloop=loop=-1:size={48000 * 30},atrim=0:{total:.2f},', 0, 17)
     # music: cold-open cue, bed (looped with crossfades), ending cue
     # Beds: music.beds = [[scene id where it starts, file], ...] (the first starts at music.bed_in),
-    # or a single music.bed. Each bed crossfades into the next over 3 s, centred on that scene's start,
+    # or a single music.bed. Each bed crossfades into the next over 5 s, centred 1 s into that scene,
     # so a change should sit on an insert without speech (page turn, tick).
     ids = [x['id'] for x in S]
     t_end = starts[ids.index('close')] + edl['music']['ending_offset']
     add('assets/audio/music_coldopen_13s.wav', 'afade=t=out:st=11:d=2,', 0, edl['music']['coldopen_db'])
     beds = edl['music'].get('beds') or [[None, edl['music'].get('bed', 'assets/audio/music_bed_63s.wav')]]
-    XF = 3.0
+    XF, MID = 5.0, 1.0                             # crossfade length, centred 1 s into the insert
     for k, (sid, path) in enumerate(beds):
-        t0 = edl['music']['bed_in'] if k == 0 else starts[ids.index(sid)] - XF / 2
-        t1 = t_end + 3 if k == len(beds) - 1 else starts[ids.index(beds[k + 1][0])] + XF / 2
+        t0 = edl['music']['bed_in'] if k == 0 else starts[ids.index(sid)] + MID - XF / 2
+        t1 = t_end + 3 if k == len(beds) - 1 else starts[ids.index(beds[k + 1][0])] + MID + XF / 2
         L = t1 - t0
         fin = 2.5 if k == 0 else XF
         fout = 3.0 if k == len(beds) - 1 else XF
