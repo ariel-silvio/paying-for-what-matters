@@ -7,7 +7,7 @@
 - **Altered or synthetic content:** Yes. Some scenes were made with AI.
 - **Subtitles:** already burned into the picture. Don't upload the `.srt`, or captions show twice.
 - **Thumbnail (1280×720):**
-  - `thumbnail_B_presenters.jpg` is recommended: classmates click on faces they know.
+  - `thumbnail_B_presenters.jpg` is recommended: classmates click on faces they know. Its faces were sharpened with AI from real frames, with a matched grade.
   - `thumbnail_A_ceo.jpg` is the alternative.
 
 ## Title
