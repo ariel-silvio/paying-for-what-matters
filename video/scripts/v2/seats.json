@@ -33,7 +33,7 @@
     120
    ]
   ],
-  "scale": 0.26,
+  "scale": 0.275,
   "cx": 1365,
   "headtop": 392,
   "mcu": [
@@ -41,12 +41,14 @@
    575
   ],
   "torso_ext": {
-   "note": "Source is framed to the shoulders: one still is outpainted to the waist (gemini-3-pro-image), matted, and blended under the live matte (seam rows 985-1065, re-centred per frame on row 1040).",
-   "srch": 1920,
+   "mode": "canvas",
+   "file": "assets/plates/seat_A_turky_body_seated.png",
    "seam": [
-    985,
+    900,
     1065
-   ]
+   ],
+   "ext_match": true,
+   "note": "v4: the lower body is generated inside the boardroom frame (gemini-3-pro-image), so it sits in the chair with the room's perspective and light: back against the chair, elbows bent, forearms on the armrest and table edge, long white sleeves. Aligned to the plate (ORB + similarity), matted with RVM, tapered 10% toward the elbows. Drawn under the live head and chest (165-row dissolve) and over the table edge; its colour follows the live chest per frame."
   },
   "grade": {
    "exposure": -0.3,
