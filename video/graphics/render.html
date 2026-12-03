@@ -79,23 +79,31 @@ for (let k = 1; k <= 5; k++) SCENES['res' + k] = { dur: 6, build() {
   const r = C.rules[k - 1];
   el('<div class="shade"></div>');
   up(el(`<p class="a lbl" style="left:154px;top:200px">Resolution <span class="c">${r.n}</span> / 05</p>`), 0.2);
-  up(el(`<p class="a disp" style="left:154px;top:262px;width:860px;font-size:88px">${em(r.headline)}</p>`), 0.4, 0.8, 22);
-  up(el(`<p class="a body" style="left:154px;top:520px;width:760px">${r.support}</p>`), 1.1);
+  const h = el(`<p class="a disp" style="left:154px;top:262px;width:860px;font-size:88px">${em(r.headline)}</p>`);
+  up(h, 0.4, 0.8, 22);
+  const sp = el(`<p class="a body" style="left:154px;top:520px;width:760px">${r.support}</p>`);
+  items.push(() => { sp.style.top = Math.max(520, 262 + h.offsetHeight + 34) + 'px'; });   // after fonts load
+  up(sp, 1.1);
 }};
 // verdict (full frame, on the darkened room)
 function verdict(which) { return { dur: 9, solid: true, build() {
   const v = C.verdict[which], most = which === 'most', col = most ? 'var(--cu)' : 'var(--steel)';
   const bg = el('<div class="bgimg" style="background-image:url(../../assets/plates/room_wood_wide_full.jpg);filter:blur(14px) brightness(.45) saturate(.8)"></div>');
   items.push((t) => { bg.style.transform = `scale(${1.04 + 0.02 * clamp(t / 9)})`; });
-  up(el(`<p class="a lbl" style="left:154px;top:250px">Record of the vote <span class="c">·</span> ${C.members} members</p>`), 0.2);
-  up(el(`<p class="a lbl" style="left:154px;top:330px;color:${col}">${most ? 'Most relevant' : 'Least urgent'}</p>`), 0.5);
-  up(el(`<p class="a disp" style="left:154px;top:380px;font-size:96px;${most ? '' : 'color:#CFC9C0'}"><span style="color:${col}">${String(v.rule).padStart(2, '0')}</span>&nbsp; ${em(v.short)}</p>`), 0.8, 0.8, 20);
-  const sc = el(`<div class="a scale" style="left:154px;right:154px;top:610px"><div class="track"></div><div class="ticks"></div><div class="fill" style="background:${col}"></div><div class="pin" style="background:${col}"></div></div>`);
-  const ticks = sc.querySelector('.ticks'); ticks.style.background = `repeating-linear-gradient(to right,var(--hair) 0 2px,transparent 2px calc(100%/${C.members}))`;
-  const fill = sc.querySelector('.fill'), pin = sc.querySelector('.pin'), target = v.votes / C.members * 100;
-  fade(sc, 1.6, 0.4);
-  items.push((t) => { const f = ramp(t, 2.0, 1.6) * target; fill.style.width = f + '%'; pin.style.left = `calc(${f}% - 3px)`; });
-  up(el(`<p class="a lbl" style="left:154px;top:700px;color:${col};font-size:30px">${String(v.votes).padStart(2, '0')} / ${C.members}</p>`), 3.4, 0.5, 8);
+  const votes = v.votes != null;
+  up(el(`<p class="a lbl" style="left:154px;top:250px">Record of the vote${votes ? ` <span class="c">·</span> ${C.members} members` : ''}</p>`), 0.2);
+  up(el(`<p class="a lbl" style="left:154px;top:330px;color:${col}">${v.label || (most ? 'Most relevant' : 'Least urgent')}</p>`), 0.5);
+  const num = v.rule != null ? `<span style="color:${col}">${String(v.rule).padStart(2, '0')}</span>&nbsp; ` : '';
+  up(el(`<p class="a disp" style="left:154px;top:380px;width:1560px;font-size:96px;${most ? '' : 'color:#CFC9C0'}">${num}${em(v.short)}</p>`), 0.8, 0.8, 20);
+  if (v.support) { draw(el(`<div class="a hair" style="left:154px;top:640px;width:520px;background:${col}"></div>`), 1.6); up(el(`<p class="a body" style="left:154px;top:672px;width:1100px">${v.support}</p>`), 2.0); }
+  if (votes) {
+    const sc = el(`<div class="a scale" style="left:154px;right:154px;top:790px"><div class="track"></div><div class="ticks"></div><div class="fill" style="background:${col}"></div><div class="pin" style="background:${col}"></div></div>`);
+    const ticks = sc.querySelector('.ticks'); ticks.style.background = `repeating-linear-gradient(to right,var(--hair) 0 2px,transparent 2px calc(100%/${C.members}))`;
+    const fill = sc.querySelector('.fill'), pin = sc.querySelector('.pin'), target = v.votes / C.members * 100;
+    fade(sc, 2.4, 0.4);
+    items.push((t) => { const f = ramp(t, 2.8, 1.6) * target; fill.style.width = f + '%'; pin.style.left = `calc(${f}% - 3px)`; });
+    up(el(`<p class="a lbl" style="left:154px;top:880px;color:${col};font-size:30px">${String(v.votes).padStart(2, '0')} / ${C.members}</p>`), 4.2, 0.5, 8);
+  }
   items.push((t) => { st.style.opacity = Math.min(ramp(t, 0, 0.5), 1 - ramp(t, 8.4, 0.6)); });
 }}; }
 SCENES.verdict_most = verdict('most'); SCENES.verdict_least = verdict('least');

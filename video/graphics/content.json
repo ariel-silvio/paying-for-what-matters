@@ -1,19 +1,49 @@
 {
-  "draft": true,
-  "title_plain": "Paying for What Matters",
-  "title_html": "Paying for<br><em>What Matters</em>",
-  "subtitle": "The EMBA 2025 S1 Cohort Compensation Playbook for the AI Era",
+  "draft": false,
+  "title_plain": "Reward What Matters",
+  "title_html": "Reward<br><em>What Matters</em>",
+  "subtitle": "Five Golden Rules for the Future of Pay",
   "members": 22,
   "rules": [
-    {"n": "01", "headline": "Pay the team before the star.", "support": "Rewards that only follow the person who “got the call” build lone wolves."},
-    {"n": "02", "headline": "Reward the *judgement*, not just the output.", "support": "When AI does the work, people are paid for the calls only they can make."},
-    {"n": "03", "headline": "Make the formula visible. Keep the final call *human*.", "support": "People accept a system they can see, and a person they can talk to."},
-    {"n": "04", "headline": "Name who *loses* before the change, not after.", "support": "Every pay change has losers. Meet them first, in person."},
-    {"n": "05", "headline": "Explain it face to face, then watch for *gaming*.", "support": "A pay change sticks when people hear it from a leader, not a memo."}
+    {
+      "n": "01",
+      "headline": "Reward winning *together*, not winning alone.",
+      "support": "Recognize collective contributions without diluting individual accountability."
+    },
+    {
+      "n": "02",
+      "headline": "Reward *value* created, not activity performed.",
+      "support": "Measure outcomes, expertise, critical thinking and the value AI helps create."
+    },
+    {
+      "n": "03",
+      "headline": "Make pay rules *transparent* and decisions explainable.",
+      "support": "Publish criteria and weights, protect salary privacy and justify exceptions at every level."
+    },
+    {
+      "n": "04",
+      "headline": "*Stress-test*, engage talent and adapt transparently.",
+      "support": "Simulate impacts, listen without granting veto power, monitor behaviour and explain changes."
+    },
+    {
+      "n": "05",
+      "headline": "AI informs decisions. *Humans* remain accountable.",
+      "support": "Use AI to spot patterns and potential bias; name the human decision-maker."
+    }
   ],
   "verdict": {
-    "most":  {"rule": 2, "votes": 22, "short": "Reward the *judgement*"},
-    "least": {"rule": 5, "votes": 9,  "short": "Explain it, then watch for gaming"}
+    "most": {
+      "rule": 1,
+      "label": "Most relevant",
+      "short": "Reward winning *together*, not winning alone.",
+      "support": "Reward collaboration while preserving individual accountability."
+    },
+    "least": {
+      "rule": null,
+      "label": "Least urgent · Original proposal",
+      "short": "Sell the *business* case, not HR.",
+      "support": "Important principle, already reflected in the final rules."
+    }
   },
   "close_question_html": "Which rule would <em>your CEO</em> reject?",
   "credit": "Presented by the <span class=\"c\">EMBA 2025 S1 cohort</span>"
