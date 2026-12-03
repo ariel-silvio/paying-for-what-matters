@@ -70,3 +70,15 @@ Turky's phone re-take is sharp, but he wears a white T-shirt against a cream wal
 - `erode: 3` removes the halo of wall colour in the hair.
 
 Recolouring the shirt (tested) looked blotchy, so it's not used.
+
+## Seated body (seat A, v4)
+
+When the extended body was made against a plain wall, Turky looked like he was standing: his arms hung straight down. v4 generates the lower body inside the boardroom frame instead:
+
+1. Dump a full-canvas frame of the composite (`dump_canvas`).
+2. Ask the image model to make him sit, keeping head, room and framing.
+3. Align the result back onto the plate (ORB features, similarity transform).
+4. Matte it with RVM and taper it.
+5. Save it as a canvas-sized layer (`ext_canvas`).
+
+The compositor draws that layer under the live head and chest and over the table edge, so the forearms sit in front of it. `ext_match` keeps its colour locked to the live chest frame by frame. The join is a 165-row dissolve (`seam: [900, 1065]`). A faint join can still show at the shoulders, because the live T-shirt and the generated long sleeves are different garments.
