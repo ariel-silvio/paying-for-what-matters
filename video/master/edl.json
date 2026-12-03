@@ -1,6 +1,6 @@
 {
  "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB, optional length in s (fades out over the last 1.8 s)].",
- "version": "v2",
+ "version": "v3",
  "scenes": [
   {
    "id": "coldopen",
@@ -61,7 +61,7 @@
    "seat": "A",
    "clip": "video/master/clips/A_open.mp4",
    "audio": "video/master/clips/A_open.wav",
-   "dur": 23.2,
+   "dur": 21.3,
    "overlays": [
     [
      "video/graphics/out/title.webm",
@@ -71,44 +71,44 @@
    ],
    "captions": [
     [
-     0.5,
-     3.3,
-     "Hi, and thanks for joining us."
+     0.4,
+     2.2,
+     "Hi, and thanks for joining."
     ],
     [
-     3.55,
-     6.8,
-     "First item today, how we pay people in the age of AI."
+     2.6,
+     5.85,
+     "First item today: how we pay people in the age of AI."
     ],
     [
-     7.65,
-     11.0,
-     "Four groups spent a week arguing about it,"
+     6.85,
+     9.75,
+     "Four groups spent a week arguing about it."
     ],
     [
-     11.5,
-     14.15,
-     "and we have landed on five resolutions."
+     10.4,
+     12.25,
+     "We have landed on five resolutions."
     ],
     [
-     14.45,
-     17.35,
-     "You are the CEO, and we'd love your sign-off."
+     13.1,
+     15.55,
+     "You're the CEO. We'd love your sign-off."
     ],
     [
-     18.6,
-     19.8,
+     16.4,
+     17.75,
      "Because here's the thing:"
     ],
     [
-     19.9,
-     22.25,
-     "speeches doesn't shape people behavior."
+     18.3,
+     20.05,
+     "speeches don't change behavior,"
     ],
     [
-     22.3,
-     23.9,
-     "Pay does."
+     20.3,
+     21.9,
+     "pay does."
     ]
    ]
   },

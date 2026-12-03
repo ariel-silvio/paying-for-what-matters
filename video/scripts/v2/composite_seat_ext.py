@@ -19,7 +19,7 @@ s=C['scale']*K; PW,PH=int(1920*s),int(SH*s); ox=int(C['cx']*K-C['src_cx']*s); oy
 gx=np.linspace(0,1,PW,dtype=np.float32)[None,:,None]
 L0,L1=C.get('side',[0.93,1.07]); side=(1-gx)*np.array([L0,L0*1.03,L0*1.1],np.float32)+gx*np.array([L1,L1*0.95,L1*0.82],np.float32)
 gy=np.linspace(0,1,PH,dtype=np.float32)[:,None,None]
-vert=1-0.18*np.clip((gy-0.55)/0.45,0,1)   # lower torso falls off toward the table
+vert=1-C.get('vert',0.18)*np.clip((gy-0.45)/0.55,0,1)   # lower torso falls off toward the table
 gain=(2**C.get('exposure',-0.45))*np.array([1.05,1.0,0.93],np.float32)*side*vert
 rng=np.random.default_rng(7)
 lt=np.asarray(Image.open(C['lt']).convert('RGBA')).astype(np.float32)/255
@@ -49,8 +49,15 @@ for i in frames:
     rgb=rgb*(1-ew)+fill*ew
   else:
     ew=np.clip((0.97-a)/0.7,0,1)*(a>0.01); rgb=rgb*(1-C.get('defringe',0.0)*ew)
+  if C.get('shirt_tint'):                              # tone a white shirt: low-chroma bright pixels below the neck
+    mx,mn=rgb.max(2),rgb.min(2); lum0=rgb.mean(2)
+    m=np.clip((0.10-(mx-mn))/0.05,0,1)*np.clip((lum0-0.30)/0.15,0,1)*np.clip((gy[...,0]-C['neck'])/0.02,0,1)
+    m=np.asarray(Image.fromarray((m*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)[...,None]/255
+    rgb=rgb*(1-m)+lum0[...,None]*np.array(C['shirt_tint'],np.float32)*m
   rgb=np.clip(rgb*gain,0,1)
-  wb=np.array(C.get('wb',[1,1,1]),np.float32); rgb=np.clip(rgb*wb,0,1)   # white balance into the room's tungsten
+  wb=np.array(C.get('wb',[1,1,1]),np.float32); rgb=np.clip(rgb*wb,0,1)
+  if C.get('hi_roll'):                                 # roll off highlights (white clothes) toward hi_roll[0]
+    k,r=C['hi_roll']; lum=rgb.max(2,keepdims=True); f=np.where(lum>k,(k+(lum-k)*r)/np.maximum(lum,1e-4),1.0); rgb=rgb*f   # white balance into the room's tungsten
   lum=rgb.mean(2,keepdims=True); rgb=np.clip(lum+(rgb-lum)*C.get('sat',1.12),0,1)
   rgb=np.clip(rgb+(rgb-rgb*rgb)*(rgb-0.42)*0.55,0,1)
   rgb=rgb+(1-rgb)*0.04*np.array([0.25,0.12,0.0])     # lift blacks warm, like the plate
