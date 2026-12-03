@@ -1,0 +1,27 @@
+# Master v7 timeline (4:56.2)
+
+| Start | Scene | Length | Status |
+|---|---|---|---|
+| 0:00.0 | coldopen | 12.0 s | insert / graphic |
+| 0:12.0 | corridor | 9.4 s | insert / graphic |
+| 0:21.4 | establish | 6.0 s | insert / graphic |
+| 0:27.4 | cup | 4.0 s | insert / graphic |
+| 0:31.4 | A_open | 21.3 s | final |
+| 0:52.7 | turn | 4.0 s | insert / graphic |
+| 0:56.7 | B_res1 | 24.2 s | final |
+| 1:21.0 | beat_res1 | 1.9 s | insert / graphic |
+| 1:22.9 | B_res2 | 25.4 s | final |
+| 1:48.3 | beat_res2 | 1.9 s | insert / graphic |
+| 1:50.2 | B_res3 | 25.1 s | final |
+| 2:15.3 | beat_res3 | 1.9 s | insert / graphic |
+| 2:17.2 | B_res4 | 25.3 s | final |
+| 2:42.5 | beat_res4 | 1.9 s | insert / graphic |
+| 2:44.4 | B_res5 | 24.4 s | final |
+| 3:08.7 | tick | 4.8 s | insert / graphic |
+| 3:13.5 | C_intro | 9.6 s | final |
+| 3:23.1 | C_most_vote | 9.0 s | insert / graphic |
+| 3:32.1 | C_most | 28.8 s | final |
+| 4:00.9 | C_least_vote | 9.0 s | insert / graphic |
+| 4:09.9 | C_least | 29.6 s | final |
+| 4:39.5 | pen_down | 4.1 s | insert / graphic |
+| 4:43.7 | close | 12.5 s | insert / graphic |

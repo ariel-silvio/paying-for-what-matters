@@ -43,12 +43,12 @@ for i in frames:
   sh=Image.fromarray((a[...,0]*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(28))
   sha=np.zeros((WH,WW,1),np.float32); x0,y0=ox+22,oy+14
   sha[y0:y0+PH,x0:x0+PW]=(np.asarray(sh).astype(np.float32)/255)[...,None]
-  base=base*(1-0.5*sha)
+  table=base; base=base*(1-0.5*sha)
   # presenter
   fr=base.copy(); reg=fr[oy:oy+PH,ox:ox+PW]
   reg[:]=reg*(1-a)+rgb*a
   # table edge in front
-  fr=fr*(1-occ)+base*occ
+  fr=fr*(1-occ)+table*occ   # table from the unshadowed plate (no shadow box on the table top)
   # grain (matches plate)
   fr=np.clip(fr+rng.normal(0,0.009,(WH//2,WW//2,1)).repeat(2,0).repeat(2,1).astype(np.float32),0,1)
   # camera
