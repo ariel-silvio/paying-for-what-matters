@@ -1,13 +1,12 @@
 {
  "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB].",
- "version": "v0",
+ "version": "v1",
  "scenes": [
   {
    "id": "coldopen",
    "src": "video/graphics/out/coldopen.mp4",
-   "dur": 8.0,
-   "music": "coldopen",
-   "fade_out": 0.8
+   "dur": 12.0,
+   "music": "coldopen"
   },
   {
    "id": "corridor",
@@ -65,6 +64,48 @@
      "video/graphics/out/title.webm",
      0.4,
      7.6
+    ]
+   ],
+   "captions": [
+    [
+     0.5,
+     3.3,
+     "Hi, and thanks for joining us."
+    ],
+    [
+     3.55,
+     6.8,
+     "First item today: how we pay people in the age of AI."
+    ],
+    [
+     7.65,
+     11.0,
+     "Four groups spent a week arguing about it,"
+    ],
+    [
+     11.5,
+     14.15,
+     "and we've landed on five resolutions."
+    ],
+    [
+     14.45,
+     17.35,
+     "You're the CEO, and we'd love your sign-off."
+    ],
+    [
+     18.6,
+     19.8,
+     "Because here's the thing:"
+    ],
+    [
+     19.9,
+     22.25,
+     "speeches don't shape people's behaviour."
+    ],
+    [
+     22.3,
+     23.9,
+     "Pay does."
     ]
    ]
   },
@@ -271,10 +312,12 @@
   }
  },
  "music": {
-  "bed_in": 15.0,
+  "bed_in": 19.0,
   "ending_offset": -1.5,
   "coldopen_db": -6,
   "bed_db": -7,
-  "ending_db": -6
- }
+  "ending_db": -6,
+  "bed": "assets/audio/music_options/bed_option1.mp3"
+ },
+ "_captions": "captions: [in, out, text] in seconds from scene start, may run past the scene end. Burned in at the bottom centre and exported as out/SUBS_<version>.srt for YouTube."
 }

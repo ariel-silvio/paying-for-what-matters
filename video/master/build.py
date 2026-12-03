@@ -76,7 +76,7 @@ def render_scene(n, s, edl):
     return out
 
 
-def build_mix(edl, starts, total):
+def build_mix(edl, starts, total, bed):
     S = edl['scenes']
     ins, parts, mixin = [], [], []
 
@@ -106,10 +106,13 @@ def build_mix(edl, starts, total):
     t_bed = edl['music']['bed_in']
     t_end = starts[[x['id'] for x in S].index('close')] + edl['music']['ending_offset']
     add('assets/audio/music_coldopen_13s.wav', 'afade=t=out:st=11:d=2,', 0, edl['music']['coldopen_db'])
-    duck = '*'.join(f'(1-0.888*min(clip((t-{a - 0.6:.2f})/0.8,0,1),clip(({b + 0.3:.2f}-t)/1.0,0,1)))'
+    # The volume filter runs before adelay, so its t starts at 0 when the bed starts (t_bed).
+    # Speech times are absolute, so shift them into the bed's time base. Dip about 10 dB (0.68)
+    # with 2.5 s ramps that finish as the voice starts, so the music settles instead of dropping.
+    duck = '*'.join(f'(1-0.68*min(clip((t-{a - t_bed - 2.5:.2f})/2.5,0,1),clip(({b - t_bed + 2.5:.2f}-t)/2.5,0,1)))'
                     for a, b in speech) or '1'
     bed_len = t_end + 3 - t_bed
-    add('video/master/build/bed_loop.wav',
+    add(os.path.relpath(bed, ROOT),
         f'atrim=0:{bed_len:.2f},afade=t=in:d=2.5,afade=t=out:st={bed_len - 3:.2f}:d=3,'
         f'asetpts=PTS-STARTPTS,volume=\'{duck}\':eval=frame,', t_bed, edl['music']['bed_db'])
     add('assets/audio/music_ending_16s.wav', f'atrim=0:{total - t_end:.2f},afade=t=in:d=1.0,'
@@ -121,14 +124,46 @@ def build_mix(edl, starts, total):
     return mix
 
 
-def bed_loop():
-    p = os.path.join(BUILD, 'bed_loop.wav')
+def srt_time(t):
+    ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+    return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
+
+
+def captions(edl, starts, total):
+    """Collect scene captions at absolute times, write the SRT, render the PNGs."""
+    caps = []
+    for s, t in zip(edl['scenes'], starts):
+        for a, b, text in s.get('captions', []):
+            caps.append({'in': t + a, 'out': min(t + b, total), 'text': text})
+    caps.sort(key=lambda c: c['in'])
+    json.dump(caps, open(os.path.join(BUILD, 'captions.json'), 'w'), indent=1)
+    with open(os.path.join(OUT, f'SUBS_{edl["version"]}.srt'), 'w') as f:
+        for k, c in enumerate(caps, 1):
+            f.write(f"{k}\n{srt_time(c['in'])} --> {srt_time(c['out'])}\n{c['text']}\n\n")
+    if caps:
+        r = subprocess.run(['node', os.path.join(HERE, 'captions.js')], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit('captions.js failed:\n' + r.stderr[-2000:])
+    return caps
+
+
+def bed_loop(edl, need):
+    """Loop the music bed (edl music.bed) long enough for the cut: each copy loses its last
+    4 s (the track's own fade-out) and the copies are joined with 3 s crossfades."""
+    src = A(edl['music'].get('bed', 'assets/audio/music_bed_63s.wav'))
+    name = os.path.splitext(os.path.basename(src))[0]
+    p = os.path.join(BUILD, f'bedloop_{name}.wav')
     if os.path.exists(p):
-        return
-    b = A('assets/audio/music_bed_63s.wav')
-    run(['ffmpeg', '-v', 'error', '-y', *(['-i', b] * 6), '-filter_complex',
-         '[0][1]acrossfade=d=2[x1];[x1][2]acrossfade=d=2[x2];[x2][3]acrossfade=d=2[x3];'
-         '[x3][4]acrossfade=d=2[x4];[x4][5]acrossfade=d=2[out]', '-map', '[out]', p])
+        return p
+    L = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
+                             capture_output=True, text=True).stdout) - 4
+    n = max(2, int(need // (L - 3)) + 2)
+    g = ''.join(f'[{i}:a]atrim=0:{L:.2f}[t{i}];' for i in range(n))
+    cur = 't0'
+    for i in range(1, n):
+        g += f'[{cur}][t{i}]acrossfade=d=3[x{i}];'; cur = f'x{i}'
+    run(['ffmpeg', '-v', 'error', '-y', *(['-i', src] * n), '-filter_complex', g.rstrip(';'), '-map', f'[{cur}]', p])
+    return p
 
 
 def main():
@@ -150,11 +185,20 @@ def main():
     open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
     vid = os.path.join(BUILD, 'video.mp4')
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid])
-    bed_loop()
-    mix = build_mix(edl, starts, total)
+    bed = bed_loop(edl, total)
+    mix = build_mix(edl, starts, total, bed)
+    caps = captions(edl, starts, total)
     out = os.path.join(OUT, f'MASTER_{edl["version"]}.mp4')
-    run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', *ENC_F,
-         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out])
+    ins, g, cur = ['-i', vid, '-i', mix], '', '0:v'
+    for k, c in enumerate(caps):                     # burned-in captions, 0.12 s fades
+        d = c['out'] - c['in']
+        ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{d:.3f}', '-i', os.path.join(BUILD, f'cap_{k:03d}.png')]
+        g += (f'[{k + 2}:v]format=rgba,fade=in:st=0:d=0.12:alpha=1,fade=out:st={d - 0.12:.3f}:d=0.12:alpha=1,'
+              f'setpts=PTS-STARTPTS+{c["in"]:.3f}/TB[c{k}];[{cur}][c{k}]overlay=eof_action=pass[x{k}];')
+        cur = f'x{k}'
+    vmap = ['-filter_complex', g.rstrip(';'), '-map', f'[{cur}]'] if caps else ['-map', '0:v']
+    run(['ffmpeg', '-v', 'error', '-y', *ins, *vmap, '-map', '1:a', *ENC_F,
+         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', f'{total:.3f}', out])
     m, s_ = divmod(total, 60)
     print(f'done {out}  {int(m)}:{s_:05.2f}')
     # timeline table for the README

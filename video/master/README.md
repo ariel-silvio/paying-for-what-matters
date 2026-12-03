@@ -14,12 +14,12 @@ python3 video/master/build.py
 python3 video/master/build.py --only A_open,B_res1
 ```
 
-## The cut (v0)
+## The cut (v1)
 
 | # | Scene | Length | What it is |
 |---|---|---|---|
-| 1 | Cold open | 8 s | Murphy's line on graphite. The footsteps start under it. |
-| 2 | Corridor | 9 s | The CEO's point of view, walking behind the three presenters (backs only, never faces) to the boardroom doors. Footsteps, an indistinct conversation, the door. |
+| 1 | Cold open | 12 s | Murphy's line on graphite. His name holds for about 4 s so it can be read. |
+| 2 | Corridor | 9 s | The CEO's point of view, walking behind the three presenters (backs only, never faces) to the boardroom doors, which they push open into the room. Abdurahman (left, tallest) has his beard. Footsteps, an indistinct conversation, the door. |
 | 3 | Establishing | 6 s | Over the CEO's shoulder: the empty boardroom. |
 | 4 | Cup | 4 s | The CEO sets down a cup. |
 | 5 | A_open | 23.2 s | Turky, seat A. The title fades in over the wide shot as he says "First item today". Slow push to "Pay does." **Final.** |
@@ -31,7 +31,7 @@ python3 video/master/build.py --only A_open,B_res1
 | 16–17 | Least relevant | 9 + 21 s | The same. |
 | 18 | Pen down | 4.1 s | The CEO puts the pen down. |
 | 19 | Close | 10 s | The empty chair and "Which rule would your CEO reject?" |
-| | **Total** | **4:39** | Leaves about 20 s for longer real takes. |
+| | **Total** | **4:47** | Leaves about 13 s for longer real takes. |
 
 ## When something arrives
 
@@ -45,7 +45,15 @@ python3 video/master/build.py --only A_open,B_res1
 - **Room tone:** under everything.
 - **Music:**
   - cold-open cue at the start
-  - looped bed (2 s crossfades), which dips by 19 dB under every spoken scene
+  - looped bed (`music.bed` in `edl.json`, 3 s crossfades), which settles about 10 dB under every spoken scene with 2.5 s ramps
+  - bed choices: `assets/audio/music_bed_63s.wav` (the first one) and `assets/audio/music_options/bed_option1-4.mp3` (felt piano and low strings; minimal electronic pulse; neo-classical cello; pizzicato clock). All Lyria, all set to −18 LUFS. v1 uses option 1 until the team picks.
   - ending cue under the close
 - **Sound effects:** listed per scene in `edl.json` as `[file, start (s, may be negative to pre-lap), gain dB]`.
 - **Corridor sounds:** these are from Epidemic Sound, via Higgsfield, and go in `assets/audio/corridor/`. A sound file that's missing is skipped with a warning.
+
+## Captions
+
+Every spoken scene has `"captions": [[in, out, text], ...]` in `edl.json`, in seconds from the scene start. The build burns them in (Archivo, bone, soft shadow, bottom centre, no box) and writes `out/SUBS_<version>.srt` for YouTube's caption track.
+
+- Captions are lightly cleaned, not verbatim. Turky says "speeches doesn't shape people behavior"; the caption reads "speeches don't shape people's behaviour."
+- For each new presenter clip, add its captions when you set `"clip"`. Keep them to two lines, 1–3.5 s each, and cut at the speaker's pauses.
