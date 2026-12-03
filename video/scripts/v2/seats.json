@@ -33,9 +33,9 @@
     120
    ]
   ],
-  "scale": 0.25,
+  "scale": 0.26,
   "cx": 1365,
-  "headtop": 398,
+  "headtop": 392,
   "mcu": [
    1330,
    575
@@ -49,7 +49,7 @@
    ]
   },
   "grade": {
-   "exposure": -0.25,
+   "exposure": -0.3,
    "gamma": 0.88,
    "wb": [
     1.06,
@@ -58,17 +58,22 @@
    ],
    "sat": 1.0,
    "side": [
-    0.76,
-    1.1
+    0.62,
+    1.05
+   ],
+   "vert": 0.5,
+   "hi_roll": [
+    0.36,
+    0.25
    ],
    "rim": 0.08,
    "rim_rows": 0.35,
    "rim_px": 4,
-   "a_lo": 0.12,
-   "erode": 1,
+   "a_lo": 0.2,
+   "erode": 3,
    "decontam": 1.0,
    "wrap": 0.35,
-   "note": "v2: white-balanced into the room's tungsten, darker on the window side, edge colour replaced by the shirt's own colour (kills the cream-wall spill), rim on head and shoulders only, 35% light wrap. Centred on the chair."
+   "note": "v3, phone re-take in a white T-shirt: highlight roll-off (hi_roll) and stronger window-side and downward shading keep the white shirt from glowing; erode 3 removes the wall halo in his hair."
   },
   "camera": {
    "push": 0.12,
@@ -76,12 +81,11 @@
    "note": "long take (23 s): slow push 1.00->1.12 in the close-up, landing on the last line"
   },
   "clip": {
-   "src_cx": 864,
-   "src_top": 318,
-   "t0": 2.6,
-   "dur": 23.2,
-   "wide": 5.0,
-   "lt_out": 6.4
+   "take": "phone re-take, 1920x1080 30 fps",
+   "src_cx": 965,
+   "src_top": 236,
+   "t0": 2.4,
+   "dur": 21.3
   }
  },
  "B_shahenda": {

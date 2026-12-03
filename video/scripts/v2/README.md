@@ -59,3 +59,14 @@ The first composite of Turky looked pasted on: a cool, flat webcam face in a war
 - `wrap`: blends a little of the blurred room into the outline, so the edge takes the room's colour.
 
 Also: centre the presenter on the chair, so the arms stay inside the chair's frame.
+
+## White clothes (seat A, v3)
+
+Turky's phone re-take is sharp, but he wears a white T-shirt against a cream wall. In a dark, lamp-lit room a white shirt glows and looks pasted on. Settings that fix it:
+
+- `hi_roll: [knee, ratio]` compresses everything brighter than the knee.
+- `vert` darkens the lower torso toward the table.
+- `side` shades the window side darker.
+- `erode: 3` removes the halo of wall colour in the hair.
+
+Recolouring the shirt (tested) looked blotchy, so it's not used.
