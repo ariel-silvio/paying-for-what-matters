@@ -1,6 +1,6 @@
 {
  "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB, optional length in s (fades out over the last 1.8 s)].",
- "version": "v4",
+ "version": "v5",
  "scenes": [
   {
    "id": "coldopen",
