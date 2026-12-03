@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const { execFileSync, spawn } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.resolve(__dirname, '../..'), OUT = path.join(__dirname, 'out');
-const ALPHA = ['title', 'res1', 'res2', 'res3', 'res4', 'res5', 'carried', 'close_text'];
+const ALPHA = ['title', 'res1', 'res2', 'res3', 'res4', 'res5', 'carried', 'close_text', 'card_m1', 'card_m2', 'card_m3', 'card_l1', 'card_l2', 'card_l3'];
 const FULL = ['coldopen', 'verdict_most', 'verdict_least', 'close'];
 const want = process.argv.slice(2).length ? process.argv.slice(2) : [...ALPHA, ...FULL];
 (async () => {

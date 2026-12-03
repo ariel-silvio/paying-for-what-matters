@@ -46,5 +46,43 @@
     }
   },
   "close_question_html": "Which rule would <em>your CEO</em> reject?",
-  "credit": "Presented by the <span class=\"c\">EMBA 2025 S1 cohort</span>"
+  "credit": "Presented by the <span class=\"c\">EMBA 2025 S1 cohort</span>",
+  "abdu_cards": [
+    {
+      "id": "card_m1",
+      "label": "The case we studied",
+      "h": "Individual bonuses stopped people *sharing* expertise.",
+      "sup": "Helping a colleague win business did not pay."
+    },
+    {
+      "id": "card_m2",
+      "label": "The fix",
+      "h": "Collective rewards, *individual* accountability.",
+      "sup": "Contributions and responsibilities still count."
+    },
+    {
+      "id": "card_m3",
+      "label": "The warning",
+      "h": "Make helping cost a bonus, and collaboration *disappears*.",
+      "sup": ""
+    },
+    {
+      "id": "card_l1",
+      "label": "Why strategy still matters",
+      "h": "Pay can pull *against* the strategy.",
+      "sup": "Energy: annual rewards undermine long-term change. Real estate: shared sales incentives build collaboration."
+    },
+    {
+      "id": "card_l2",
+      "label": "Why it is least urgent",
+      "h": "Already covered by rewarding *value* and *collective* success.",
+      "sup": "Rules 01 and 02 do this work."
+    },
+    {
+      "id": "card_l3",
+      "label": "The takeaway",
+      "h": "People follow their *bonus*, not the strategy deck.",
+      "sup": ""
+    }
+  ]
 }
