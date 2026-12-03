@@ -183,7 +183,7 @@ select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min
 </header>
 
 <div class="pending" id="pending" hidden role="status">
-  <p><b>Script not final</b>Waiting for the Pay Council decision. The title and the Golden Rules are agreed on Thursday at 12:00, and the verdict comes on Thursday evening. Until then this text is a placeholder. <b style="display:inline;color:var(--text);letter-spacing:0;text-transform:none;font-size:inherit">Record your test clip on Wednesday and upload it by Wednesday evening.</b></p>
+  <p><b>Script v2 · draft</b>This is the scripter's v2 text. The headlines and the verdict still need approval from the Pay Council and Group 2, so lines can change. Rehearse with it, but wait for Group 4 to confirm before you record your final take.</p>
   <button class="btn" id="toTest">Go to my test clip</button>
 </div>
 <section class="intro" id="intro" role="dialog" aria-labelledby="introTitle" hidden>
@@ -231,6 +231,7 @@ select{background:var(--raise);border:1px solid var(--hair);padding:8px 10px;min
 
 <script>
 /* ---- placeholder script: generic "bla" text sized to each clip's word budget ---- */
+/* script v2 draft (Saja, Group 4) loaded below; headlines and verdict pending approval */
 function blas(n, seed) {
   const out = []; let k = seed || 0;
   for (let w = 0; w < n; w++) {
@@ -250,18 +251,28 @@ const CLIPS = [
   { id: 'a-open',   spk: 'A', grp: 'Turky Abumadini · Group 3 · The Storytellers', title: 'Open the meeting', file: 'A_open', target: 24,
     ready: true,
     paras: ["Hi, and thanks for joining us. First item today: how we pay people in the age of AI.", "Four groups spent a week arguing about it, and we've landed on five resolutions.", "You're the CEO. We'd love your sign-off.", "**[LENS]** Because here's the thing: speeches don't change behaviour. Pay does."] },
+  { id: 'a-open-v2', spk: 'A', grp: 'Turky Abumadini · Group 3 · The Storytellers', title: "Open the meeting (v2 draft, only if re-record is approved)", file: 'A_open', target: 23, draft: true,
+    paras: ["Hi, thanks for joining us. Today's agenda: how we reward people in the age of AI.", "Four groups have agreed on five resolutions for the future of pay. You're the CEO, and we're asking for your sign-off.", "**[LENS]** What we reward shapes how people work, and how businesses grow."] },
   { id: 'b-test', spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: 'Test clip (setup check)', file: 'B_test', target: 14,
     paras: ["Hello, I'm Shahenda, from Group 1, the Architects.", "I'm Speaker B, and I present our five resolutions.", "**[LENS]** This is my test clip, with the same light and sound as my real takes."] },
-  ...[1, 2, 3, 4, 5].map((n) => ({ id: 'b-res' + n, spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: 'Resolution ' + n, file: 'B_res' + n, target: 28,
-    paras: [`Resolution ${['one','two','three','four','five'][n - 1]}: [rule headline].`, P('Why it matters:', 27, n), P('**[LENS]** On Monday morning, a leader', 23, n + 2)] })),
+  { id: 'b-res1', spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: "Resolution 1", file: 'B_res1', target: 28, draft: true,
+    paras: ["Resolution one: reward winning together, not winning alone.", "Recognize individual achievements, but also how people help others succeed. That doesn't mean paying everyone equally. Contributions and responsibilities still matter, and rewards should reflect the difference.", "**[LENS]** Don't make people choose between helping a colleague and earning their bonus.", "Monday morning: check whether your incentives reward collaboration."] },
+  { id: 'b-res2', spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: "Resolution 2", file: 'B_res2', target: 28, draft: true,
+    paras: ["Resolution two: reward value created, not activity performed.", "AI makes it easier to produce more, but more output doesn't always mean better results. Reward expertise, critical thinking and improvements that help the whole team, not just the individual.", "**[LENS]** Being busy isn't the same as creating value.", "Monday morning: replace one activity metric with an outcome metric."] },
+  { id: 'b-res3', spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: "Resolution 3", file: 'B_res3', target: 28, draft: true,
+    paras: ["Resolution three: make the rules transparent, and every decision explainable.", "Publish the criteria and weights, not individual salaries. If you depart from the metrics, explain why. Apply the same principles to senior leaders, even when the outcome is uncomfortable.", "**[LENS]** Trust starts when people understand how decisions are made.", "Monday morning: review whether your pay criteria are clear."] },
+  { id: 'b-res4', spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: "Resolution 4", file: 'B_res4', target: 28, draft: true,
+    paras: ["Resolution four: stress-test before launch, engage your talent, and adapt transparently.", "Simulate who gains and loses. Listen to top performers without giving them veto power. Then watch for unintended behaviour after launch and explain adjustments before they take effect.", "**[LENS]** People change their behaviour when incentives change.", "Monday morning: ask your team how they'd game the new plan."] },
+  { id: 'b-res5', spk: 'B', grp: 'Shahenda Talaat · Group 1 · The Architects', title: "Resolution 5", file: 'B_res5', target: 28, draft: true,
+    paras: ["Resolution five: use AI to inform decisions, never to replace accountability.", "AI can spot patterns, simulate outcomes and flag potential bias. But someone must own the final decision and explain it to the people it affects.", "**[LENS]** You can delegate the analysis, not the responsibility.", "Monday morning: name the human accountable for each AI-assisted pay decision."] },
   { id: 'c-test', spk: 'C', grp: 'Abdurahman Azzahrani · Group 2 · The Challengers', title: 'Test clip (setup check)', file: 'C_test', target: 14,
     paras: ["Hello, I'm Abdurahman, from Group 2, the Challengers.", "I'm Speaker C, and I call the board's vote.", "**[LENS]** This is my test clip, so Group 4 can check my framing and sound."] },
-  { id: 'c-intro', spk: 'C', grp: 'Abdurahman Azzahrani · Group 2 · The Challengers', title: 'The vote', file: 'C_intro', target: 10,
-    paras: ['The board voted. Five resolutions passed.', P('**[LENS]** But they are not equal.', 9, 2)] },
-  { id: 'c-most', spk: 'C', grp: 'Abdurahman Azzahrani · Group 2 · The Challengers', title: 'Most relevant', file: 'C_most', target: 30,
-    paras: ['The most relevant: Resolution [N], [headline].', P('Why:', 36, 5), P('**[LENS]** Without it,', 22, 7)] },
-  { id: 'c-least', spk: 'C', grp: 'Abdurahman Azzahrani · Group 2 · The Challengers', title: 'Least urgent', file: 'C_least', target: 30,
-    paras: ['The least urgent: Resolution [N], [headline].', P('Why it can wait:', 36, 6), P('**[LENS]** It still matters when', 20, 8)] },
+  { id: 'c-intro', spk: 'C', grp: 'Abdurahman Azzahrani · Group 2 · The Challengers', title: "The vote", file: 'C_intro', target: 10, draft: true,
+    paras: ["The board voted. Here's our most relevant resolution, and the original proposal we consider least relevant as a standalone rule."] },
+  { id: 'c-most', spk: 'C', grp: 'Abdurahman Azzahrani · Group 2 · The Challengers', title: "Most relevant", file: 'C_most', target: 30, draft: true,
+    paras: ["The most relevant rule is reward winning together, not winning alone.", "In the case we studied, individual incentives could discourage people from sharing expertise and helping colleagues win business. Collective rewards change that, while still recognising individual contributions and responsibilities.", "**[LENS]** If helping someone else succeed costs you part of your bonus, don't be surprised when collaboration disappears."] },
+  { id: 'c-least', spk: 'C', grp: 'Abdurahman Azzahrani · Group 2 · The Challengers', title: "Least urgent", file: 'C_least', target: 30, draft: true,
+    paras: ["The least relevant original proposal is sell the business case, not the HR initiative.", "Strategy still matters: annual financial rewards can undermine long-term transformation in energy, while shared sales incentives in real estate can encourage collaboration. But those examples are already covered by rewarding value and collective success.", "**[LENS]** People prioritise what determines their bonus, not what appears in the strategy."] },
 ];
 
 const $ = (id) => document.getElementById(id);
