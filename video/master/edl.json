@@ -1,6 +1,6 @@
 {
  "_note": "Master timeline. Each scene is rendered to 1920x1080 30 fps and concatenated in order. A scene with \"clip\": null shows a placeholder slate of the target length until the presenter's composite is ready. Paths are relative to the repo root. Rebuild: python3 video/master/build.py sfx: [file, seconds from scene start (may be negative to pre-lap), gain dB, optional length in s (fades out over the last 1.8 s)].",
- "version": "v7",
+ "version": "v8",
  "scenes": [
   {
    "id": "coldopen",
@@ -129,7 +129,7 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res1.mp4",
-   "dur": 24.25,
+   "dur": 23.35,
    "overlays": [
     [
      "video/graphics/out/res1.webm",
@@ -232,7 +232,7 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res2.mp4",
-   "dur": 25.45,
+   "dur": 25.05,
    "overlays": [
     [
      "video/graphics/out/res2.webm",
@@ -561,7 +561,7 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res5.mp4",
-   "dur": 24.37,
+   "dur": 23.9,
    "overlays": [
     [
      "video/graphics/out/res5.webm",
@@ -764,6 +764,23 @@
      28.75,
      "don't be surprised when collaboration disappears."
     ]
+   ],
+   "overlays": [
+    [
+     "video/graphics/out/card_m1.webm",
+     3.66,
+     12.639999999999999
+    ],
+    [
+     "video/graphics/out/card_m2.webm",
+     13.04,
+     20.28
+    ],
+    [
+     "video/graphics/out/card_m3.webm",
+     20.68,
+     28.5
+    ]
    ]
   },
   {
@@ -864,6 +881,23 @@
      28.54,
      29.55,
      "in the strategy."
+    ]
+   ],
+   "overlays": [
+    [
+     "video/graphics/out/card_l1.webm",
+     6.58,
+     17.880000000000003
+    ],
+    [
+     "video/graphics/out/card_l2.webm",
+     18.28,
+     22.0
+    ],
+    [
+     "video/graphics/out/card_l3.webm",
+     22.4,
+     29.3
     ]
    ]
   },

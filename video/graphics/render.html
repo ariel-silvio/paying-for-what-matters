@@ -92,6 +92,15 @@ for (let k = 1; k <= 5; k++) SCENES['res' + k] = { dur: 6, build() {
   items.push(() => { sp.style.top = Math.max(520, 262 + h.offsetHeight + 34) + 'px'; });   // after fonts load
   up(sp, 1.1);
 }};
+// Abdurahman's follow-up cards (left side, he sits on the right third)
+function cardScene(k) { return { dur: 2.5, build() {
+  el('<div class="shade"></div>');
+  up(el(`<p class="a lbl" style="left:154px;top:300px">${k.label}</p>`), 0.2);
+  const h = el(`<p class="a disp" style="left:154px;top:356px;width:760px;font-size:72px">${em(k.h)}</p>`);
+  up(h, 0.4, 0.8, 22);
+  if (k.sup) { const sp = el(`<p class="a body" style="left:154px;top:600px;width:700px">${k.sup}</p>`);
+    items.push(() => { sp.style.top = Math.max(560, 356 + h.offsetHeight + 30) + 'px'; }); up(sp, 1.1); }
+}}; }
 // verdict (full frame, on the darkened room)
 function verdict(which) { return { dur: 9, solid: true, build() {
   const v = C.verdict[which], most = which === 'most', col = most ? 'var(--cu)' : 'var(--steel)';
@@ -116,7 +125,8 @@ function verdict(which) { return { dur: 9, solid: true, build() {
 SCENES.verdict_most = verdict('most'); SCENES.verdict_least = verdict('least');
 
 window.ready = fetch('content.json').then((r) => r.json()).then((c) => {
-  C = c; const S = SCENES[SCENE]; S.build();
+  C = c; for (const k of (C.abdu_cards || [])) SCENES[k.id] = cardScene(k);
+  const S = SCENES[SCENE]; S.build();
   if (!ALPHA) { el('<div class="vig"></div>'); el('<div class="grain"></div>'); }
   if (C.draft) el('<div class="draft">Draft · placeholder text</div>');
   window.DUR = S.dur; window.render = (t) => items.forEach((f) => f(t)); window.render(0);
