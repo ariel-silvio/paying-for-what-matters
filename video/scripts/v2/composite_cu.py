@@ -1,0 +1,67 @@
+"""Close-up composite: presenter at 1:1 over a soft, out-of-focus crop of the room plate.
+
+The source frame's top and bottom land on the output frame's edges, so a phone take
+framed chest-up (head touching the top) reads as a normal close-up. The presenter sits
+on the right third (cx), leaving the left for on-screen text.
+
+    python3 composite_cu.py config.json out.mp4 [preview frames]
+Config: fg (RGBA png dir), t0, dur, plate, bg_box [x0, y0, w] in plate px, cx (output x of the
+presenter's centre), src_cx (source x of her centre), push (end zoom, e.g. 0.04), blur (bg px),
+lt + lt_in/lt_out (lower third, optional), exposure, pv (preview prefix).
+"""
+import numpy as np, subprocess, sys, math, json
+from PIL import Image, ImageFilter
+
+C = json.load(open(sys.argv[1])); OUT = sys.argv[2]; PREVIEW = len(sys.argv) > 3
+W, H, FPS = 1920, 1080, 30
+x0, y0, bw = C['bg_box']; bh = bw * H / W
+plate = Image.open(C['plate']).convert('RGB')
+pk = plate.size[0] / 1920                                   # plate may be the full-res file
+bg = plate.crop(tuple(int(v * pk) for v in (x0, y0, x0 + bw, y0 + bh))).resize((W, H), Image.LANCZOS)
+bg = np.asarray(bg.filter(ImageFilter.GaussianBlur(C.get('blur', 7)))).astype(np.float32) / 255
+bg = bg * 0.92                                              # keep the background a touch under the face
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+vign = (1 - 0.28 * np.clip(((xx - W * 0.62) / W) ** 2 + ((yy - H * 0.45) / H) ** 2, 0, 1) * 2.2)[..., None]
+bg = bg * np.clip(vign, 0.6, 1)
+gx = np.linspace(0, 1, W, dtype=np.float32)[None, :, None]
+side = (1 - gx) * np.array([0.95, 0.98, 1.03], np.float32) + gx * np.array([1.06, 1.0, 0.88], np.float32)
+gain = (2 ** C.get('exposure', -0.35)) * np.array([1.04, 1.0, 0.94], np.float32) * side
+lt = np.asarray(Image.open(C['lt']).convert('RGBA')).astype(np.float32) / 255 if C.get('lt') else None
+rng = np.random.default_rng(7)
+DX = int(C['cx'] - C['src_cx'])
+N = int(round(C['dur'] * FPS))
+ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-',
+                       '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709',
+                       '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', OUT], stdin=subprocess.PIPE)
+frames = range(N) if not PREVIEW else [int(x) for x in sys.argv[3].split(',')]
+for i in frames:
+    t = i / FPS
+    s0 = np.asarray(Image.open(f"{C['fg']}/{int(round((C['t0'] + t) * 30)):04d}.png").convert('RGBA')).astype(np.float32) / 255
+    fg = np.zeros((H, W, 4), np.float32)                    # shift horizontally, keep rows 1:1
+    a0, a1 = max(0, DX), min(W, W + DX); fg[:, a0:a1] = s0[:, a0 - DX:a1 - DX]
+    rgb, a = fg[..., :3], fg[..., 3:]
+    a = np.clip((a - 0.04) / 0.92, 0, 1)
+    rgb = np.clip(rgb * gain, 0, 1)
+    lum = rgb.mean(2, keepdims=True); rgb = np.clip(lum + (rgb - lum) * 1.08, 0, 1)
+    rgb = rgb + (1 - rgb) * 0.035 * np.array([0.25, 0.12, 0.0])
+    br = 1 + 0.03 * math.sin(2 * math.pi * t / 3.7)           # lamp breathing on the soft background
+    base = bg * br
+    sh = np.asarray(Image.fromarray((a[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(30))).astype(np.float32)[..., None] / 255
+    sh = np.roll(sh, (10, 24), (0, 1))
+    base = base * (1 - 0.45 * sh)
+    fr = base * (1 - a) + rgb * a
+    fr = np.clip(fr + rng.normal(0, 0.008, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.float32), 0, 1)
+    img = Image.fromarray((fr * 255 + 0.5).astype(np.uint8))
+    u = i / max(1, N - 1); u = u * u * (3 - 2 * u); z = 1 + C.get('push', 0.04) * u
+    if z > 1.0001:                                          # slow push toward the face (anchored low so edges stay off)
+        cw, ch = W / z, H / z; cx = C['cx'] + (W / 2 - C['cx']) * 0.3; cy = H - ch / 2
+        cx = min(max(cx, cw / 2), W - cw / 2)
+        img = img.resize((W, H), Image.LANCZOS, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    o = np.asarray(img).astype(np.float32) / 255
+    if lt is not None and C.get('lt_in', 0.6) < t < C['lt_out']:
+        f = min(1, (t - C.get('lt_in', 0.6)) / 0.5, (C['lt_out'] - t) / 0.5); la = lt[..., 3:] * f
+        o = o * (1 - la) + lt[..., :3] * la
+    frame = (np.clip(o, 0, 1) * 255 + 0.5).astype(np.uint8)
+    if PREVIEW: Image.fromarray(frame).save(C['pv'] + f'_{i}.jpg', quality=90)
+    else: ff.stdin.write(frame.tobytes())
+ff.stdin.close(); ff.wait()

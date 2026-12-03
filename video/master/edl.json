@@ -11,7 +11,7 @@
   {
    "id": "corridor",
    "src": "video/master/inserts/corridor_walk.mp4",
-   "dur": 9.0,
+   "dur": 9.4,
    "sfx": [
     [
      "assets/audio/corridor/steps_close.mp3",
@@ -129,26 +129,15 @@
    "speaker": "Shahenda Talaat",
    "seat": "B",
    "clip": "video/master/clips/B_res1.mp4",
-   "dur": 25.9,
+   "dur": 24.25,
    "overlays": [
     [
      "video/graphics/out/res1.webm",
      0.5,
      9.0
-    ],
-    [
-     "video/graphics/out/carried.webm",
-     24.15,
-     25.75
     ]
    ],
-   "sfx": [
-    [
-     "assets/audio/sfx_pen_stroke.wav",
-     24.55,
-     -13
-    ]
-   ],
+   "sfx": [],
    "audio": "video/master/clips/B_res1.wav",
    "captions": [
     [
@@ -219,30 +208,39 @@
    ]
   },
   {
-   "id": "B_res2",
-   "speaker": "Shahenda Talaat",
-   "seat": "B",
-   "clip": "video/master/clips/B_res2.mp4",
-   "dur": 27.1,
+   "id": "beat_res1",
+   "src": "assets/motion/room_wood_drift_6s.mp4",
+   "in": 0.3,
+   "dur": 1.9,
    "overlays": [
     [
-     "video/graphics/out/res2.webm",
-     0.5,
-     9.0
-    ],
-    [
      "video/graphics/out/carried.webm",
-     25.35,
-     26.95
+     0.1,
+     1.75
     ]
    ],
    "sfx": [
     [
      "assets/audio/sfx_pen_stroke.wav",
-     25.75,
+     0.5,
      -13
     ]
+   ]
+  },
+  {
+   "id": "B_res2",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": "video/master/clips/B_res2.mp4",
+   "dur": 25.45,
+   "overlays": [
+    [
+     "video/graphics/out/res2.webm",
+     0.5,
+     9.0
+    ]
    ],
+   "sfx": [],
    "audio": "video/master/clips/B_res2.wav",
    "captions": [
     [
@@ -323,30 +321,39 @@
    ]
   },
   {
-   "id": "B_res3",
-   "speaker": "Shahenda Talaat",
-   "seat": "B",
-   "clip": "video/master/clips/B_res3.mp4",
-   "dur": 26.7,
+   "id": "beat_res2",
+   "src": "assets/motion/ots_ceo_pushin_6s.mp4",
+   "in": 3.6,
+   "dur": 1.9,
    "overlays": [
     [
-     "video/graphics/out/res3.webm",
-     0.5,
-     9.0
-    ],
-    [
      "video/graphics/out/carried.webm",
-     24.95,
-     26.55
+     0.1,
+     1.75
     ]
    ],
    "sfx": [
     [
      "assets/audio/sfx_pen_stroke.wav",
-     25.35,
+     0.5,
      -13
     ]
+   ]
+  },
+  {
+   "id": "B_res3",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": "video/master/clips/B_res3.mp4",
+   "dur": 25.05,
+   "overlays": [
+    [
+     "video/graphics/out/res3.webm",
+     0.5,
+     9.0
+    ]
    ],
+   "sfx": [],
    "audio": "video/master/clips/B_res3.wav",
    "captions": [
     [
@@ -422,30 +429,39 @@
    ]
   },
   {
-   "id": "B_res4",
-   "speaker": "Shahenda Talaat",
-   "seat": "B",
-   "clip": "video/master/clips/B_res4.mp4",
-   "dur": 26.97,
+   "id": "beat_res3",
+   "src": "assets/motion/room_wood_drift_6s.mp4",
+   "in": 3.6,
+   "dur": 1.9,
    "overlays": [
     [
-     "video/graphics/out/res4.webm",
-     0.5,
-     9.0
-    ],
-    [
      "video/graphics/out/carried.webm",
-     25.22,
-     26.82
+     0.1,
+     1.75
     ]
    ],
    "sfx": [
     [
      "assets/audio/sfx_pen_stroke.wav",
-     25.62,
+     0.5,
      -13
     ]
+   ]
+  },
+  {
+   "id": "B_res4",
+   "speaker": "Shahenda Talaat",
+   "seat": "B",
+   "clip": "video/master/clips/B_res4.mp4",
+   "dur": 25.32,
+   "overlays": [
+    [
+     "video/graphics/out/res4.webm",
+     0.5,
+     9.0
+    ]
    ],
+   "sfx": [],
    "audio": "video/master/clips/B_res4.wav",
    "captions": [
     [
@@ -517,6 +533,26 @@
      21.88,
      25.02,
      "ask your team how they'd game the new plan."
+    ]
+   ]
+  },
+  {
+   "id": "beat_res4",
+   "src": "assets/motion/close_chair_pushin_10s.mp4",
+   "in": 2.0,
+   "dur": 1.9,
+   "overlays": [
+    [
+     "video/graphics/out/carried.webm",
+     0.1,
+     1.75
+    ]
+   ],
+   "sfx": [
+    [
+     "assets/audio/sfx_pen_stroke.wav",
+     0.5,
+     -13
     ]
    ]
   },
@@ -845,9 +881,16 @@
   },
   {
    "id": "close",
-   "src": "video/graphics/out/close.mp4",
-   "dur": 10.0,
-   "music": "ending"
+   "src": "video/master/inserts/close_ceo.mp4",
+   "dur": 12.5,
+   "fade_out": 1.2,
+   "overlays": [
+    [
+     "video/graphics/out/close_text.webm",
+     0,
+     12.5
+    ]
+   ]
   }
  ],
  "slate": {
@@ -859,25 +902,16 @@
   }
  },
  "music": {
-  "bed_in": 15.0,
-  "ending_offset": -1.5,
+  "bed_in": 29.0,
+  "ending_offset": -1.0,
   "coldopen_db": -6,
   "bed_db": -7,
   "ending_db": -6,
-  "beds": [
-   [
-    "corridor",
-    "assets/audio/music_options/bed_option1.mp3"
-   ],
-   [
-    "turn",
-    "assets/audio/music_options/bed_option2.mp3"
-   ],
-   [
-    "tick",
-    "assets/audio/music_options/bed_option4.mp3"
-   ]
-  ]
+  "bed": "assets/audio/score_bed.wav",
+  "coldopen": "assets/audio/score_open.wav",
+  "coldopen_out": 33.0,
+  "ending": "assets/audio/score_end.wav",
+  "ending_fade_in": 0.3
  },
  "_captions": "captions: [in, out, text] in seconds from scene start, may run past the scene end. Burned in at the bottom centre and exported as out/SUBS_<version>.srt for YouTube."
 }

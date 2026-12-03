@@ -73,6 +73,13 @@ const SCENES = {
     up(el(`<p class="a lbl" style="left:0;right:0;top:900px;text-align:center">${C.credit}</p>`), 3.2, 0.8, 8);
     items.push((t) => { st.style.opacity = 1 - ramp(t, 9.2, 0.8); });
   }},
+  // alpha overlay for the CEO end shot: the question lands when he looks up into the lens
+  close_text: { dur: 12.5, build() {
+    const g = el('<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,20,23,.88) 0%,rgba(20,20,23,.5) 30%,rgba(20,20,23,0) 55%)"></div>');
+    items.push((t) => { g.style.opacity = ramp(t, 7.2, 1.2); });
+    up(el(`<p class="a disp" style="left:0;right:0;top:790px;text-align:center;font-size:84px">${C.close_question_html}</p>`), 8.0, 1.0, 16);
+    up(el(`<p class="a lbl" style="left:0;right:0;top:920px;text-align:center">${C.credit}</p>`), 9.6, 0.8, 8);
+  }},
 };
 // five resolution overlays
 for (let k = 1; k <= 5; k++) SCENES['res' + k] = { dur: 6, build() {

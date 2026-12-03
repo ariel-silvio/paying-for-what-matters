@@ -111,7 +111,9 @@ def build_mix(edl, starts, total):
     # so a change should sit on an insert without speech (page turn, tick).
     ids = [x['id'] for x in S]
     t_end = starts[ids.index('close')] + edl['music']['ending_offset']
-    add('assets/audio/music_coldopen_13s.wav', 'afade=t=out:st=11:d=2,', 0, edl['music']['coldopen_db'])
+    M = edl['music']
+    co, co_out = M.get('coldopen', 'assets/audio/music_coldopen_13s.wav'), M.get('coldopen_out', 13.0)
+    add(co, f'atrim=0:{co_out:.2f},afade=t=out:st={co_out - 2.5:.2f}:d=2.5,', 0, M['coldopen_db'])
     beds = edl['music'].get('beds') or [[None, edl['music'].get('bed', 'assets/audio/music_bed_63s.wav')]]
     XF, MID = 5.0, 1.0                             # crossfade length, centred 1 s into the insert
     for k, (sid, path) in enumerate(beds):
@@ -128,7 +130,7 @@ def build_mix(edl, starts, total):
         add(os.path.relpath(bed_loop(path, t_end), ROOT),
             f'atrim=0:{L:.2f},afade=t=in:d={fin},afade=t=out:st={L - fout:.2f}:d={fout},'
             f'asetpts=PTS-STARTPTS,volume=\'{duck}\':eval=frame,', t0, edl['music']['bed_db'])
-    add('assets/audio/music_ending_16s.wav', f'atrim=0:{total - t_end:.2f},afade=t=in:d=1.0,'
+    add(M.get('ending', 'assets/audio/music_ending_16s.wav'), f'atrim=0:{total - t_end:.2f},afade=t=in:d={M.get("ending_fade_in", 1.0)},'
         f'afade=t=out:st={max(0, total - t_end - 2.5):.2f}:d=2.5,', t_end, edl['music']['ending_db'])
     g = ';'.join(parts) + ';' + ''.join(mixin) + \
         f'amix=inputs={len(mixin)}:normalize=0:duration=longest,atrim=0:{total:.3f},alimiter=limit=0.89[out]'
