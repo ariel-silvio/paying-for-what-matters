@@ -23,6 +23,25 @@ ENC_F = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '2400k'
          '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p',
          '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
 A = lambda p: os.path.join(ROOT, p)
+# --final: the YouTube upload master. Near-transparent picture (about 10-14 Mbps for 1080p30),
+# 320k audio, written to out/MASTER_FINAL.mp4 (too big for GitHub; delivered via Descript).
+FINAL = '--final' in sys.argv
+if FINAL:
+    ENC_F = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', '16M', '-bufsize', '32M',
+             '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-g', '15', '-bf', '2',
+             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
+DLG_LUFS, MIX_LUFS = -16.5, -14.0                  # each presenter's speech level; programme level (YouTube)
+DLG_FX = 'highpass=f=80,acompressor=threshold=-24dB:ratio=2:attack=8:release=180,'
+BED_FX = 'acompressor=threshold=-30dB:ratio=3:attack=400:release=2500:makeup=2,'   # flattens the bed's swell
+
+
+def loudness(path):
+    """Integrated loudness (LUFS) and true peak (dBTP) of a file."""
+    r = subprocess.run(['ffmpeg', '-nostats', '-i', path, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    tail = r[r.rfind('Summary:'):]
+    i = float(tail.split('I:')[1].split('LUFS')[0]); tp = float(tail.split('Peak:')[1].split('dBFS')[0])
+    return i, tp
 
 
 def run(cmd):
@@ -92,7 +111,9 @@ def build_mix(edl, starts, total):
     speech = []                                      # (start, end) for ducking the bed
     for s, t in zip(S, starts):
         if s.get('audio') and os.path.exists(A(s['audio'])):
-            add(s['audio'], '', t, 0)
+            # same level for every phone, gentle leveling, short fades so cuts never click
+            add(s['audio'], DLG_FX + 'afade=t=in:d=0.04,areverse,afade=t=in:d=0.25,areverse,', t,
+                DLG_LUFS - loudness(A(s['audio']))[0])
         if 'speaker' in s or s.get('voice_of'):
             speech.append((t, t + s['dur']))
         for fx in s.get('sfx', []):
@@ -129,13 +150,24 @@ def build_mix(edl, starts, total):
                         for a, b in speech) or '1'
         add(os.path.relpath(bed_loop(path, t_end), ROOT),
             f'atrim=0:{L:.2f},afade=t=in:d={fin},afade=t=out:st={L - fout:.2f}:d={fout},'
-            f'asetpts=PTS-STARTPTS,volume=\'{duck}\':eval=frame,', t0, edl['music']['bed_db'])
+            f'asetpts=PTS-STARTPTS,{BED_FX}volume=\'{duck}\':eval=frame,', t0, edl['music']['bed_db'])
     add(M.get('ending', 'assets/audio/music_ending_16s.wav'), f'atrim=0:{total - t_end:.2f},afade=t=in:d={M.get("ending_fade_in", 1.0)},'
         f'afade=t=out:st={max(0, total - t_end - 2.5):.2f}:d=2.5,', t_end, edl['music']['ending_db'])
     g = ';'.join(parts) + ';' + ''.join(mixin) + \
-        f'amix=inputs={len(mixin)}:normalize=0:duration=longest,atrim=0:{total:.3f},alimiter=limit=0.89[out]'
+        f'amix=inputs={len(mixin)}:normalize=0:duration=longest,atrim=0:{total:.3f}[out]'
+    raw = os.path.join(BUILD, 'mix_raw.wav')
+    run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', g, '-map', '[out]', '-c:a', 'pcm_f32le', raw])
+    # master to -14 LUFS integrated, true peak under -1 dBTP: linear gain, then a 4x-oversampled limiter
     mix = os.path.join(BUILD, 'mix.wav')
-    run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', g, '-map', '[out]', '-c:a', 'pcm_s16le', mix])
+    gain = MIX_LUFS - loudness(raw)[0]
+    for _ in range(3):
+        run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
+             f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=2:release=60:level=0,aresample=48000',
+             '-c:a', 'pcm_s24le', mix])
+        i, tp = loudness(mix)
+        print(f'  mix {i:.1f} LUFS, true peak {tp:.1f} dBTP')
+        if abs(i - MIX_LUFS) < 0.3: break
+        gain += MIX_LUFS - i
     return mix
 
 
@@ -203,17 +235,24 @@ def main():
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid])
     mix = build_mix(edl, starts, total)
     caps = captions(edl, starts, total)
-    out = os.path.join(OUT, f'MASTER_{edl["version"]}.mp4')
+    out = os.path.join(OUT, 'MASTER_FINAL.mp4' if FINAL else f'MASTER_{edl["version"]}.mp4')
     ins, g, cur = ['-i', vid, '-i', mix], '', '0:v'
+    # name cards sit bottom-left; while one is up, nudge a long caption right so they never touch
+    cards = [(t + s['name_card'][0] - 0.3, t + s['name_card'][1] + 0.3)
+             for s, t in zip(edl['scenes'], starts) if s.get('name_card')]
+    from PIL import Image
     for k, c in enumerate(caps):                     # burned-in captions, 0.12 s fades
         d = c['out'] - c['in']
+        dx = 0
+        if any(c['in'] < b and c['out'] > a for a, b in cards):
+            dx = max(0, 680 - Image.open(os.path.join(BUILD, f'cap_{k:03d}.png')).getbbox()[0])
         ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{d:.3f}', '-i', os.path.join(BUILD, f'cap_{k:03d}.png')]
         g += (f'[{k + 2}:v]format=rgba,fade=in:st=0:d=0.12:alpha=1,fade=out:st={d - 0.12:.3f}:d=0.12:alpha=1,'
-              f'setpts=PTS-STARTPTS+{c["in"]:.3f}/TB[c{k}];[{cur}][c{k}]overlay=eof_action=pass[x{k}];')
+              f'setpts=PTS-STARTPTS+{c["in"]:.3f}/TB[c{k}];[{cur}][c{k}]overlay=x={dx}:eof_action=pass[x{k}];')
         cur = f'x{k}'
     vmap = ['-filter_complex', g.rstrip(';'), '-map', f'[{cur}]'] if caps else ['-map', '0:v']
     run(['ffmpeg', '-v', 'error', '-y', *ins, *vmap, '-map', '1:a', *ENC_F,
-         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', f'{total:.3f}', out])
+         '-c:a', 'aac', '-b:a', '320k' if FINAL else '192k', '-ar', '48000', '-movflags', '+faststart', '-t', f'{total:.3f}', out])
     m, s_ = divmod(total, 60)
     print(f'done {out}  {int(m)}:{s_:05.2f}')
     # timeline table for the README
