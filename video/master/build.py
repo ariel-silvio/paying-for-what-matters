@@ -237,11 +237,18 @@ def main():
     caps = captions(edl, starts, total)
     out = os.path.join(OUT, 'MASTER_FINAL.mp4' if FINAL else f'MASTER_{edl["version"]}.mp4')
     ins, g, cur = ['-i', vid, '-i', mix], '', '0:v'
+    # name cards sit bottom-left; while one is up, nudge a long caption right so they never touch
+    cards = [(t + s['name_card'][0] - 0.3, t + s['name_card'][1] + 0.3)
+             for s, t in zip(edl['scenes'], starts) if s.get('name_card')]
+    from PIL import Image
     for k, c in enumerate(caps):                     # burned-in captions, 0.12 s fades
         d = c['out'] - c['in']
+        dx = 0
+        if any(c['in'] < b and c['out'] > a for a, b in cards):
+            dx = max(0, 680 - Image.open(os.path.join(BUILD, f'cap_{k:03d}.png')).getbbox()[0])
         ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{d:.3f}', '-i', os.path.join(BUILD, f'cap_{k:03d}.png')]
         g += (f'[{k + 2}:v]format=rgba,fade=in:st=0:d=0.12:alpha=1,fade=out:st={d - 0.12:.3f}:d=0.12:alpha=1,'
-              f'setpts=PTS-STARTPTS+{c["in"]:.3f}/TB[c{k}];[{cur}][c{k}]overlay=eof_action=pass[x{k}];')
+              f'setpts=PTS-STARTPTS+{c["in"]:.3f}/TB[c{k}];[{cur}][c{k}]overlay=x={dx}:eof_action=pass[x{k}];')
         cur = f'x{k}'
     vmap = ['-filter_complex', g.rstrip(';'), '-map', f'[{cur}]'] if caps else ['-map', '0:v']
     run(['ffmpeg', '-v', 'error', '-y', *ins, *vmap, '-map', '1:a', *ENC_F,

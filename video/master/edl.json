@@ -118,7 +118,11 @@
    "seat": "A",
    "clip": "video/master/clips/A_cu.mp4",
    "dur": 13.3,
-   "_note": "close-up from 8.0 s; dialog and captions run on from A_open"
+   "_note": "close-up from 8.0 s; dialog and captions run on from A_open",
+   "name_card": [
+    0.6,
+    6.0
+   ]
   },
   {
    "id": "turn",
@@ -213,6 +217,10 @@
      23.95,
      "check whether your incentives reward collaboration."
     ]
+   ],
+   "name_card": [
+    0.6,
+    6.0
    ]
   },
   {
@@ -691,6 +699,10 @@
      9.55,
      "relevant as a standalone rule."
     ]
+   ],
+   "name_card": [
+    0.6,
+    6.0
    ]
   },
   {
